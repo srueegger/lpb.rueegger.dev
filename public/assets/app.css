@@ -388,3 +388,40 @@ tr.expired td { opacity: .5; }
         transition-duration: .001ms !important; scroll-behavior: auto !important;
     }
 }
+
+/* ---------- Research, tools ---------- */
+.userbox > a { color: var(--driftwood); }
+.userbox > a:hover, .userbox > a.active { color: var(--bone); }
+.welcome {
+    border: 1px solid rgba(226, 182, 90, .45); background: linear-gradient(180deg, rgba(226, 182, 90, .1), rgba(226, 182, 90, .03));
+    border-radius: var(--radius); padding: 1.1rem 1.3rem; margin-bottom: 1.2rem; max-width: 760px;
+}
+.welcome h2 { margin-bottom: .35rem; }
+.welcome p { margin: 0; max-width: 68ch; }
+.research-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem 1.5rem; }
+.research-form fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: .6rem; }
+.research-form legend { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; margin-bottom: .4rem; color: var(--bone); }
+.research-form label { display: flex; justify-content: space-between; align-items: center; gap: .8rem; }
+.research-form input { width: 5rem; text-align: right; }
+.form-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.small-num { font-size: .75rem; }
+
+.intel-tools { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; justify-content: space-between; margin: .5rem 0 .9rem; }
+.probes { display: flex; flex-wrap: wrap; gap: .35rem .7rem; align-items: baseline; font-size: .88rem; }
+.probes strong { font-family: var(--serif); font-weight: 600; }
+.probe { white-space: nowrap; color: var(--driftwood); }
+.probe-n { color: var(--brass); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.combat-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.2rem; }
+.combat-columns .card { margin-bottom: 0; }
+.combat-form > .button { margin-top: 1.2rem; }
+.count-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .55rem .8rem; margin-bottom: .8rem; }
+.count-grid label { font-size: .84rem; }
+.count-grid input { display: block; width: 100%; margin-top: .2rem; text-align: right; }
+.result { border-left-width: 4px; }
+.result-attacker { border-left-color: var(--green); }
+.result-defender { border-left-color: var(--red); }
+.result-draw { border-left-color: var(--orange); }
+.result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem 2rem; margin-top: .6rem; }
+td.loss { color: var(--red); }
+td.gain { color: var(--green); }

@@ -14,6 +14,8 @@ use App\Controller\AnomalyController;
 use App\Controller\AuthController;
 use App\Controller\HomeController;
 use App\Controller\MapController;
+use App\Controller\ProfileController;
+use App\Controller\ToolController;
 use App\Controller\PlanetController;
 use App\Controller\PlayerController;
 use App\Controller\ReportController;
@@ -31,6 +33,8 @@ use App\Repository\AllianceRepository;
 use App\Repository\AnomalyRepository;
 use App\Repository\AuditLog;
 use App\Repository\MapRepository;
+use App\Repository\ResearchRepository;
+use App\Game\UnitCatalog;
 use App\Repository\PlanetRepository;
 use App\Repository\PlayerRepository;
 use App\Repository\RateLimiter;
@@ -57,6 +61,8 @@ final class App
     public readonly AuditLog $audit;
     public readonly AnomalyRepository $anomalies;
     public readonly MapRepository $map;
+    public readonly ResearchRepository $research;
+    public readonly UnitCatalog $units;
     public readonly DiscordWebhook $webhook;
     public readonly RateLimiter $rateLimiter;
     public readonly ReportImporter $importer;
@@ -76,6 +82,8 @@ final class App
         $this->audit = new AuditLog($this->db);
         $this->anomalies = new AnomalyRepository($this->db);
         $this->map = new MapRepository($this->db);
+        $this->research = new ResearchRepository($this->db);
+        $this->units = new UnitCatalog();
         $this->webhook = new DiscordWebhook($config);
         $this->rateLimiter = new RateLimiter($this->db);
         $this->parser = new SpyReportParser();
@@ -84,6 +92,7 @@ final class App
         $this->view->share('freighters', $this->freighters);
         $this->view->share('currentUser', null);
         $this->view->share('currentPath', '/');
+        $this->view->share('myResearch', null);
         $this->importer = new ReportImporter(
             $this->db, $config, $this->players, $this->planets, $this->alliances, $this->reports, $this->audit
         );
@@ -106,6 +115,8 @@ final class App
         $admin = new AdminController($this);
         $anomalies = new AnomalyController($this);
         $map = new MapController($this);
+        $profile = new ProfileController($this);
+        $tools = new ToolController($this);
 
         $r->get('/login', $auth->loginPage(...), public: true);
         $r->get('/auth/discord', $auth->redirectToDiscord(...), public: true);
@@ -137,6 +148,10 @@ final class App
         $r->post('/alliances/{id}', $alliances->update(...));
 
         $r->get('/map', $map->show(...));
+        $r->get('/me', $profile->show(...));
+        $r->post('/me', $profile->update(...));
+        $r->get('/tools/ships', $tools->ships(...));
+        $r->get('/tools/combat', $tools->combat(...));
         $r->get('/anomalies', $anomalies->index(...));
         $r->post('/anomalies', $anomalies->store(...));
         $r->post('/anomalies/{id}/delete', $anomalies->delete(...));
@@ -158,6 +173,7 @@ final class App
             $user = $this->auth->user();
             $this->view->share('currentUser', $user);
             $this->view->share('currentPath', $request->path);
+            $this->view->share('myResearch', $user === null ? null : $this->research->forUser((int) $user['id']));
             if (!$route['public'] && $user === null) {
                 if ($request->method === 'GET' && $request->path !== '/') {
                     Session::set('after_login', $request->path);

@@ -1,0 +1,14 @@
+-- Own research levels per member, used by the calculators.
+
+CREATE TABLE user_research (
+    user_id INT UNSIGNED NOT NULL PRIMARY KEY,
+    weapons TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    shields TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    armor TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    espionage TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    drive TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    impulse TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    hyperspace TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    updated_at DATETIME NOT NULL,
+    CONSTRAINT fk_user_research_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

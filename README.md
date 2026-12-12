@@ -44,6 +44,25 @@ Text, den ein Mensch im Spiel kopiert und hier einfügt (Spielregeln: keine Auto
 Ein Bericht wie `Spionagebericht Artos (70:46:3)` bedeutet: Sonnensystem `70:46`, Position `3`.
 Die Galaxie steht nicht im Bericht und wird aus `DEFAULT_GALAXY` übernommen (Standard 1).
 
+## Eigene Forschung und Rechner
+
+Beim ersten Login führt die Anwendung auf **Meine Forschung**. Dort trägt jedes Mitglied seine Stufen ein:
+Waffensysteme, Schildsysteme, Materialforschung, Spionagetechnik, Triebwerktechnik, Impulstriebwerk und
+Hyperraumantrieb. Solange nichts eingetragen ist, erscheint oben ein Hinweis.
+
+- **Sonden-Rechner** auf jeder Planetenseite: Aus deiner Spionagetechnik und der Zieltechnik im letzten Bericht
+  wird berechnet, wie viele Sonden für Gebäude, Flotte, Verteidigung und Forschung nötig sind
+  (Bonus `floor(log2(Sonden))`, Schwellen 0 / 1 / 4 / 5).
+- **Schiffe:** Alle Schiffe und Verteidigungsanlagen mit deinen effektiven Werten (+10 % pro Stufe).
+- **Kampf schätzen:** Flotte, Verteidigung und Forschung des Ziels werden aus dem letzten bekannten Bericht
+  übernommen. Gerechnet wird nach den Regeln im Wiki (bis 6 Runden, Schilde absorbieren zuerst, Schaden wird
+  nach Strukturanteil verteilt, Teilschaden verfällt, 60 % der Verteidigung wird repariert). Das Spiel würfelt
+  zusätzlich, das Ergebnis ist eine Schätzung.
+
+Die Grundwerte stammen aus dem [Void Pioneers Wiki](https://voidpioneers.miraheze.org/wiki/Ships) und stehen in
+`src/Game/UnitCatalog.php`. Deutsche Namen, die noch in keinem Bericht vorkamen (z.B. Schlachtschiff,
+Imperialer Kreuzer), sind Annahmen und können dort ergänzt werden.
+
 ## Voraussetzungen
 
 - PHP 8.3 mit `pdo_mysql`, `curl`, `mbstring`, `sodium`

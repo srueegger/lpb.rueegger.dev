@@ -45,15 +45,21 @@ final class AuthController extends Controller
         }
         $target = Session::get('after_login');
         Session::remove('after_login');
+        if ($this->app->research->forUser((int) $this->app->auth->id()) === null) {
+            return $this->redirect('/me');
+        }
         return $this->redirect(is_string($target) && str_starts_with($target, '/') ? $target : '/');
     }
 
     public function devLogin(Request $request): Response
     {
         try {
-            $this->app->auth->devLogin();
+            $userId = $this->app->auth->devLogin();
         } catch (AuthDenied $e) {
             return $this->redirect('/login', $e->getMessage(), 'error');
+        }
+        if ($this->app->research->forUser($userId) === null) {
+            return $this->redirect('/me');
         }
         return $this->redirect('/', 'Lokal als Entwickler angemeldet.');
     }

@@ -10,6 +10,8 @@ $nav = [
     '/alliances' => 'Allianzen',
     '/anomalies' => 'Anomalien',
     '/map' => 'Karte',
+    '/tools/combat' => 'Kampf',
+    '/tools/ships' => 'Schiffe',
 ];
 ?><!DOCTYPE html>
 <html lang="de-CH">
@@ -18,7 +20,7 @@ $nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title><?= e(($title ?? '') !== '' ? $title . ' · ' : '') ?>LPB Allianzdatenbank</title>
-    <link rel="stylesheet" href="/assets/app.css?v=9">
+    <link rel="stylesheet" href="/assets/app.css?v=10">
     <script src="/assets/app.js?v=4" defer></script>
 </head>
 <body>
@@ -43,12 +45,17 @@ $nav = [
                 <img class="avatar" alt="" title="<?= e(user_name($currentUser['display_name'], $currentUser['username'])) ?>" src="https://cdn.discordapp.com/avatars/<?= e($currentUser['discord_id']) ?>/<?= e($currentUser['avatar']) ?>.png?size=64">
             <?php endif; ?>
             <span class="username"><?= e(user_name($currentUser['display_name'], $currentUser['username'])) ?></span>
+            <a href="/me" class="<?= $currentPath === '/me' ? 'active' : '' ?>">Meine Forschung</a>
             <form action="/logout" method="post"><?= csrf_field() ?><button class="link" type="submit">Abmelden</button></form>
         </div>
     <?php endif; ?>
 </div>
 </header>
 <main class="container">
+    <?php if ($currentUser !== null && $myResearch === null && $currentPath !== '/me'): ?>
+        <div class="flash flash-info research-hint">Du hast deine Forschung noch nicht eingetragen. Die Rechner nehmen sonst Stufe 0 an.
+            <a href="/me">Jetzt eintragen</a></div>
+    <?php endif; ?>
     <?php foreach ($flashes as $flash): ?>
         <div class="flash flash-<?= e($flash['type']) ?>"><?= e($flash['message']) ?></div>
     <?php endforeach; ?>
