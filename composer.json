@@ -1,6 +1,6 @@
 {
     "name": "lpb/allianzdatenbank",
-    "description": "LPB Allianzdatenbank fuer Void Pioneers",
+    "description": "LPB Allianzdatenbank für Void Pioneers",
     "type": "project",
     "license": "proprietary",
     "require": {
