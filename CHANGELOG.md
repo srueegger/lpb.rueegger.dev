@@ -2,6 +2,14 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.4.0 (13.12.2026)
+
+- Galaxiekarte zeigt beim Darüberfahren die Koordinate und was dort bekannt ist
+- Klick auf ein System zeigt alle 16 Positionen mit Spieler, Allianz, Bericht und Anomalien
+- Mit Pfeiltasten oder Knöpfen zu den Nachbarsystemen wechseln
+- Link «Im Spiel öffnen» für jedes System
+- Anomalien mit Position (X:Y:Position)
+
 ## 1.3.1 (12.12.2026)
 
 - Piratenflagge als Favicon und App-Symbol

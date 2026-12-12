@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Support;
+
+use PHPUnit\Framework\TestCase;
+
+final class HelpersTest extends TestCase
+{
+    public function testGameSystemUrlPadsCoordinates(): void
+    {
+        unset($_ENV['GAME_SYSTEM_URL']);
+
+        self::assertSame('https://g1.void-pioneers.de/sonnensystem/?pos=43:53', game_system_url(1, 43, 53));
+        self::assertSame('https://g1.void-pioneers.de/sonnensystem/?pos=06:89', game_system_url(1, 6, 89));
+        self::assertSame('https://g666.void-pioneers.de/sonnensystem/?pos=70:04', game_system_url(666, 70, 4));
+    }
+
+    public function testGameSystemLinkIsEscapedAndOpensNewTab(): void
+    {
+        $_ENV['GAME_SYSTEM_URL'] = 'https://example.test/?a=1&pos={x}:{y}';
+
+        $html = game_system_link(1, 1, 2);
+
+        self::assertStringContainsString('href="https://example.test/?a=1&amp;pos=01:02"', $html);
+        self::assertStringContainsString('rel="noopener noreferrer"', $html);
+        unset($_ENV['GAME_SYSTEM_URL']);
+    }
+
+    public function testAnomalyCoords(): void
+    {
+        self::assertSame('66:29:6', anomaly_coords(['sys_x' => 66, 'sys_y' => 29, 'position' => 6]));
+        self::assertSame('66:29', anomaly_coords(['sys_x' => 66, 'sys_y' => 29, 'position' => null]));
+    }
+}

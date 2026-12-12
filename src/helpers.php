@@ -177,3 +177,36 @@ function expiry_badge(?string $utc): string
         e($text)
     );
 }
+
+/** @param array<string, mixed> $anomaly */
+function anomaly_coords(array $anomaly): string
+{
+    $text = $anomaly['sys_x'] . ':' . $anomaly['sys_y'];
+    return $anomaly['position'] === null ? $text : $text . ':' . $anomaly['position'];
+}
+
+/**
+ * Link to the solar system in the game. It only opens in the member's own browser;
+ * the application itself never contacts the game.
+ */
+function game_system_url(int $galaxy, int $x, int $y): string
+{
+    $template = $_ENV['GAME_SYSTEM_URL'] ?? '';
+    if (!is_string($template) || $template === '') {
+        $template = 'https://g{g}.void-pioneers.de/sonnensystem/?pos={x}:{y}';
+    }
+    return strtr($template, [
+        '{g}' => (string) $galaxy,
+        '{x}' => str_pad((string) $x, 2, '0', STR_PAD_LEFT),
+        '{y}' => str_pad((string) $y, 2, '0', STR_PAD_LEFT),
+    ]);
+}
+
+function game_system_link(int $galaxy, int $x, int $y, string $label = 'Im Spiel öffnen'): string
+{
+    return sprintf(
+        '<a class="game-link" href="%s" target="_blank" rel="noopener noreferrer">%s<span aria-hidden="true"> ↗</span><span class="visually-hidden"> (neuer Tab)</span></a>',
+        e(game_system_url($galaxy, $x, $y)),
+        e($label)
+    );
+}

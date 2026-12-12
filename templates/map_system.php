@@ -1,0 +1,65 @@
+<?php
+/** @var int $galaxy @var int $x @var int $y @var array<int, array{planet: ?array, anomalies: list<array>}> $rows */
+$systemKey = $x . ':' . $y;
+$occupied = count(array_filter($rows, static fn (array $r): bool => $r['planet'] !== null));
+?>
+<div class="system-view" data-system="<?= e($systemKey) ?>">
+    <div class="dialog-head system-head">
+        <h2 id="system-title">System <span class="coords"><?= e($systemKey) ?></span></h2>
+        <div class="system-nav" role="group" aria-label="Nachbarsysteme">
+            <button type="button" class="system-step" data-go="<?= e(($x - 1) . ':' . $y) ?>" aria-label="System links"<?= $x <= 0 ? ' disabled' : '' ?>>←</button>
+            <button type="button" class="system-step" data-go="<?= e(($x + 1) . ':' . $y) ?>" aria-label="System rechts">→</button>
+            <button type="button" class="system-step" data-go="<?= e($x . ':' . ($y - 1)) ?>" aria-label="System oben"<?= $y <= 0 ? ' disabled' : '' ?>>↑</button>
+            <button type="button" class="system-step" data-go="<?= e($x . ':' . ($y + 1)) ?>" aria-label="System unten">↓</button>
+        </div>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="Schliessen">×</button>
+    </div>
+    <div class="dialog-body">
+        <div class="system-links">
+            <span class="meta"><?= $occupied === 0 ? 'Keine Planeten bekannt.' : $occupied . ' von 16 Positionen bekannt.' ?></span>
+            <?= game_system_link($galaxy, $x, $y) ?>
+        </div>
+        <table class="system-table">
+            <thead><tr><th class="num">Nr.</th><th>Planet</th><th>Spieler</th><th>Allianz</th><th>Bericht</th></tr></thead>
+            <tbody>
+            <?php foreach ($rows as $pos => $row):
+                $pl = $row['planet'];
+                $classes = [];
+                if ($pl === null && $row['anomalies'] === []) {
+                    $classes[] = 'is-empty';
+                }
+                if ($pl !== null && in_array($pl['diplomacy'] ?? null, ['ally', 'nap', 'enemy'], true)) {
+                    $classes[] = 'dip-row-' . $pl['diplomacy'];
+                } ?>
+                <tr class="<?= e(implode(' ', $classes)) ?>">
+                    <td class="num pos"><?= e($pos) ?></td>
+                    <td>
+                        <?php if ($pl !== null): ?>
+                            <a href="/planets/<?= e($pl['id']) ?>" class="coords"><?= e("{$x}:{$y}:{$pos}") ?></a>
+                            <?php if ($pl['name']): ?><span class="muted"><?= e($pl['name']) ?></span><?php endif; ?>
+                            <?php if ($pl['note']): ?><div class="note-inline"><?= e($pl['note']) ?></div><?php endif; ?>
+                        <?php endif; ?>
+                        <?php foreach ($row['anomalies'] as $an): ?>
+                            <div><span class="tag tag-anomaly"><?= e($an['type']) ?></span> <?= expiry_badge($an['valid_until']) ?></div>
+                        <?php endforeach; ?>
+                    </td>
+                    <td><?php if ($pl !== null && $pl['player_id'] !== null): ?>
+                            <a href="/players/<?= e($pl['player_id']) ?>"><?= e($pl['player_name']) ?></a> <?= $pl['player_status'] !== null ? status_badge($pl['player_status']) : '' ?>
+                        <?php endif; ?></td>
+                    <td><?php if ($pl !== null && $pl['alliance_id'] !== null): ?>
+                            <a href="/alliances/<?= e($pl['alliance_id']) ?>"><?= e($pl['alliance_tag']) ?></a> <?= diplomacy_badge($pl['diplomacy']) ?>
+                        <?php endif; ?></td>
+                    <td><?= $pl !== null && $pl['last_report_at'] ? age_badge($pl['last_report_at']) : '' ?></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+        <?php if ($unplacedAnomalies !== []): ?>
+            <p class="meta">Anomalien ohne Position:
+                <?php foreach ($unplacedAnomalies as $an): ?>
+                    <span class="tag tag-anomaly"><?= e($an['type']) ?></span>
+                <?php endforeach; ?></p>
+        <?php endif; ?>
+        <p class="hint">Position 8 ist der Übergangspunkt: Flüge in andere Systeme laufen immer über Position 8.</p>
+    </div>
+</div>

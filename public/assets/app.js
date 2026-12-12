@@ -276,3 +276,171 @@ document.querySelectorAll('[data-open-dialog]').forEach((button) => {
         }
     });
 });
+
+// Galaxy map: live coordinates under the pointer, click opens the 16 positions of a system.
+const mapWrap = document.querySelector('[data-map]');
+if (mapWrap) {
+    const svg = mapWrap.querySelector('svg');
+    const cursor = svg.querySelector('.map-cursor');
+    const tip = mapWrap.querySelector('.map-tip');
+    const size = parseInt(mapWrap.dataset.size, 10);
+    const galaxy = mapWrap.dataset.galaxy;
+    const data = JSON.parse(document.getElementById('map-data')?.textContent || '{}');
+    const dialog = document.getElementById('system-dialog');
+    const content = dialog.querySelector('.system-content');
+    let current = null;
+
+    const cellAt = (event) => {
+        const point = svg.createSVGPoint();
+        point.x = event.clientX;
+        point.y = event.clientY;
+        const local = point.matrixTransform(svg.getScreenCTM().inverse());
+        const x = Math.floor(local.x);
+        const y = Math.floor(local.y);
+        return x >= 0 && y >= 0 && x < size && y < size ? { x, y } : null;
+    };
+
+    const pad = (n) => String(n).padStart(2, '0');
+
+    const showTip = (cell, event) => {
+        const key = `${cell.x}:${cell.y}`;
+        const info = data[key];
+        tip.replaceChildren();
+        const title = document.createElement('strong');
+        title.textContent = `${pad(cell.x)}:${pad(cell.y)}`;
+        tip.append(title);
+        const lines = [];
+        if (info?.planets) {
+            lines.push(`${info.planets} Planet${info.planets === 1 ? '' : 'en'}: ${info.players}`);
+        }
+        if (info?.alliances) {
+            lines.push(`Allianzen: ${info.alliances}`);
+        }
+        (info?.anomalies || []).forEach((a) => lines.push(`Anomalie: ${a}`));
+        lines.forEach((text) => {
+            const line = document.createElement('span');
+            line.textContent = text;
+            tip.append(line);
+        });
+        tip.hidden = false;
+        const box = mapWrap.getBoundingClientRect();
+        let left = event.clientX - box.left + mapWrap.scrollLeft + 14;
+        let top = event.clientY - box.top + mapWrap.scrollTop + 14;
+        const maxLeft = mapWrap.scrollLeft + mapWrap.clientWidth - tip.offsetWidth - 6;
+        if (left > maxLeft) {
+            left = event.clientX - box.left + mapWrap.scrollLeft - tip.offsetWidth - 14;
+        }
+        tip.style.transform = `translate(${Math.max(0, left)}px, ${Math.max(0, top)}px)`;
+    };
+
+    svg.addEventListener('pointermove', (event) => {
+        const cell = cellAt(event);
+        if (!cell) {
+            cursor.setAttribute('visibility', 'hidden');
+            tip.hidden = true;
+            svg.style.cursor = 'default';
+            return;
+        }
+        cursor.setAttribute('x', cell.x);
+        cursor.setAttribute('y', cell.y);
+        cursor.setAttribute('visibility', 'visible');
+        svg.style.cursor = 'pointer';
+        showTip(cell, event);
+    });
+    svg.addEventListener('pointerleave', () => {
+        cursor.setAttribute('visibility', 'hidden');
+        tip.hidden = true;
+    });
+
+    const openSystem = async (x, y) => {
+        if (x < 0 || y < 0) {
+            return;
+        }
+        current = { x, y };
+        if (!dialog.open) {
+            dialog.showModal();
+        }
+        content.classList.add('is-loading');
+        try {
+            const response = await fetch(`/map/system?g=${encodeURIComponent(galaxy)}&x=${x}&y=${y}`, {
+                headers: { Accept: 'text/html' },
+            });
+            if (!response.ok) {
+                throw new Error(String(response.status));
+            }
+            if (current.x === x && current.y === y) {
+                content.innerHTML = await response.text();
+            }
+        } catch (error) {
+            content.innerHTML = '<div class="dialog-body"><p class="flash flash-error">Das System konnte nicht geladen werden. Bitte versuche es noch einmal.</p></div>';
+        } finally {
+            content.classList.remove('is-loading');
+        }
+        const input = document.getElementById('goto-system');
+        if (input) {
+            input.value = `${x}:${y}`;
+        }
+        const url = new URL(window.location.href);
+        url.searchParams.set('system', `${x}:${y}`);
+        history.replaceState(null, '', url);
+    };
+
+    svg.addEventListener('click', (event) => {
+        const cell = cellAt(event);
+        if (cell) {
+            openSystem(cell.x, cell.y);
+        }
+    });
+
+    const parseSystem = (value) => {
+        const match = String(value).trim().match(/^\(?\s*(\d{1,3})\s*[:.\/]\s*(\d{1,3})/);
+        return match ? { x: parseInt(match[1], 10), y: parseInt(match[2], 10) } : null;
+    };
+
+    document.querySelector('[data-map-goto]')?.addEventListener('submit', (event) => {
+        const target = parseSystem(event.target.elements.system.value);
+        if (target) {
+            event.preventDefault();
+            openSystem(target.x, target.y);
+        }
+    });
+
+    dialog.addEventListener('click', (event) => {
+        const step = event.target.closest('[data-go]');
+        if (step) {
+            const target = parseSystem(step.dataset.go);
+            if (target) {
+                openSystem(target.x, target.y);
+            }
+            return;
+        }
+        if (event.target === dialog || event.target.closest('[data-close-dialog]')) {
+            closeDialog(dialog);
+        }
+    });
+    dialog.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        closeDialog(dialog);
+    });
+    dialog.addEventListener('close', () => {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('system');
+        history.replaceState(null, '', url);
+    });
+    dialog.addEventListener('keydown', (event) => {
+        if (!current || event.target.matches('input, select, textarea')) {
+            return;
+        }
+        const moves = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+        const move = moves[event.key];
+        if (move) {
+            event.preventDefault();
+            openSystem(current.x + move[0], current.y + move[1]);
+        }
+    });
+
+    const initial = parseSystem(mapWrap.dataset.open || '');
+    if (initial) {
+        openSystem(initial.x, initial.y);
+    }
+}

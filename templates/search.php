@@ -4,7 +4,7 @@
     <section class="card">
         <h2><?= e($result['label']) ?></h2>
         <?php foreach ($result['anomalies'] as $an): ?>
-            <p class="anomaly-line"><span class="tag tag-anomaly"><?= e($an['type']) ?></span> <?= expiry_badge($an['valid_until']) ?>
+            <p class="anomaly-line"><span class="tag tag-anomaly"><?= e($an['type']) ?></span> <span class="coords"><?= e(anomaly_coords($an)) ?></span> <?= expiry_badge($an['valid_until']) ?>
                 <?= $an['note'] ? e($an['note']) : '' ?></p>
         <?php endforeach; ?>
         <?php if ($result['planets'] === []): ?>

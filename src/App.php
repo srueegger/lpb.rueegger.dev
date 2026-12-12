@@ -152,6 +152,7 @@ final class App
         $r->post('/alliances/{id}', $alliances->update(...));
 
         $r->get('/map', $map->show(...));
+        $r->get('/map/system', $map->system(...));
         $r->get('/me', $profile->show(...));
         $r->post('/me', $profile->update(...));
         $r->get('/tools/ships', $tools->ships(...));

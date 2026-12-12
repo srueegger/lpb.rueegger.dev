@@ -29,7 +29,7 @@ final class AnomalyRepository
     {
         return $this->db->all(
             self::SELECT . ' ORDER BY (an.valid_until IS NOT NULL AND an.valid_until < ?) ASC,
-                an.valid_until IS NULL ASC, an.valid_until ASC, an.sys_x, an.sys_y',
+                an.valid_until IS NULL ASC, an.valid_until ASC, an.sys_x, an.sys_y, an.position',
             [Database::now()]
         );
     }
@@ -55,12 +55,22 @@ final class AnomalyRepository
         return $this->db->all($sql . ' ORDER BY an.valid_until DESC', $params);
     }
 
-    public function create(int $galaxy, int $x, int $y, string $type, ?string $note, ?string $validUntil, int $userId): int
+    public function create(int $galaxy, int $x, int $y, ?int $position, string $type, ?string $note, ?string $validUntil, int $userId): int
     {
         return $this->db->insert(
-            'INSERT INTO anomalies (galaxy, sys_x, sys_y, type, note, valid_until, created_at, created_by)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-            [$galaxy, $x, $y, $type, $note, $validUntil, Database::now(), $userId]
+            'INSERT INTO anomalies (galaxy, sys_x, sys_y, position, type, note, valid_until, created_at, created_by)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+            [$galaxy, $x, $y, $position, $type, $note, $validUntil, Database::now(), $userId]
+        );
+    }
+
+    /** @return list<array<string, mixed>> active anomalies in a system */
+    public function activeInSystem(int $galaxy, int $x, int $y): array
+    {
+        return $this->db->all(
+            self::SELECT . ' WHERE an.galaxy = ? AND an.sys_x = ? AND an.sys_y = ?
+                AND (an.valid_until IS NULL OR an.valid_until >= ?) ORDER BY an.position',
+            [$galaxy, $x, $y, Database::now()]
         );
     }
 

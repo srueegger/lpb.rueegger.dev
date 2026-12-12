@@ -53,7 +53,7 @@ final class MapRepository
         }
 
         $anomalies = $this->db->all(
-            'SELECT sys_x, sys_y, type, valid_until FROM anomalies
+            'SELECT sys_x, sys_y, position, type, valid_until FROM anomalies
              WHERE galaxy = ? AND (valid_until IS NULL OR valid_until >= ?)',
             [$galaxy, Database::now()]
         );
@@ -64,7 +64,7 @@ final class MapRepository
                 'alliances' => null, 'has_enemy' => 0, 'has_protected' => 0, 'has_inactive' => 0,
                 'last_report_at' => null, 'anomalies' => [],
             ];
-            $systems[$key]['anomalies'][] = $an['type'];
+            $systems[$key]['anomalies'][] = $an['type'] . ($an['position'] === null ? '' : ' (Position ' . $an['position'] . ')');
         }
         return $systems;
     }

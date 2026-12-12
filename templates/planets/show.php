@@ -4,7 +4,8 @@
 <section class="card">
     <dl class="facts">
         <div><dt>Galaxie</dt><dd><?= e($planet['galaxy']) ?></dd></div>
-        <div><dt>System</dt><dd><a href="/search?q=<?= e(rawurlencode($planet['sys_x'] . ':' . $planet['sys_y'])) ?>"><?= e($planet['sys_x'] . ':' . $planet['sys_y']) ?></a></dd></div>
+        <div><dt>System</dt><dd><a href="/map?g=<?= e($planet['galaxy']) ?>&amp;system=<?= e(rawurlencode($planet['sys_x'] . ':' . $planet['sys_y'])) ?>"><?= e($planet['sys_x'] . ':' . $planet['sys_y']) ?></a>
+            · <?= game_system_link((int) $planet['galaxy'], (int) $planet['sys_x'], (int) $planet['sys_y']) ?></dd></div>
         <div><dt>Spieler</dt><dd><?php if ($planet['player_id'] !== null): ?><a href="/players/<?= e($planet['player_id']) ?>"><?= e($planet['player_name']) ?></a> <?= status_badge($planet['player_status']) ?><?php else: ?>unbekannt<?php endif; ?></dd></div>
         <div><dt>Allianz</dt><dd><?php if ($planet['alliance_id'] !== null): ?><a href="/alliances/<?= e($planet['alliance_id']) ?>"><?= e($planet['alliance_tag']) ?></a> <?= diplomacy_badge($planet['diplomacy']) ?><?php else: ?>–<?php endif; ?></dd></div>
     </dl>

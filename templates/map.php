@@ -9,12 +9,21 @@ $category = static function (array $s): string {
         default => 'empty',
     };
 };
+$mapData = [];
+foreach ($systems as $key => $s) {
+    $mapData[$key] = [
+        'planets' => (int) $s['planet_count'],
+        'players' => (string) ($s['players'] ?? ''),
+        'alliances' => (string) ($s['alliances'] ?? ''),
+        'anomalies' => $s['anomalies'],
+    ];
+}
 ?>
 <h1>Galaxiekarte</h1>
 <section class="card">
     <div class="map-toolbar">
-        <?php if (count($galaxies) > 1): ?>
-            <form method="get" action="/map">
+        <form method="get" action="/map" class="map-goto" data-map-goto>
+            <?php if (count($galaxies) > 1): ?>
                 <label>Galaxie
                     <select name="g" data-autosubmit>
                         <?php foreach ($galaxies as $g): ?>
@@ -22,11 +31,13 @@ $category = static function (array $s): string {
                         <?php endforeach; ?>
                     </select>
                 </label>
-                <noscript><button class="button small" type="submit">Anzeigen</button></noscript>
-            </form>
-        <?php else: ?>
-            <span class="muted">Galaxie <?= e($galaxy) ?></span>
-        <?php endif; ?>
+            <?php else: ?>
+                <input type="hidden" name="g" value="<?= e($galaxy) ?>">
+            <?php endif; ?>
+            <label for="goto-system">System öffnen</label>
+            <input id="goto-system" name="system" placeholder="43:53" inputmode="decimal" autocomplete="off" value="<?= e($openSystem ?? '') ?>">
+            <button class="button small" type="submit">Öffnen</button>
+        </form>
         <div class="map-legend">
             <span><i class="sw sw-planets"></i>Planeten bekannt</span>
             <span><i class="sw sw-inactive"></i>Inaktive / abgefarmt</span>
@@ -35,9 +46,8 @@ $category = static function (array $s): string {
             <span><i class="sw sw-anomaly"></i>Anomalie</span>
         </div>
     </div>
-    <p class="hint">Jedes Feld ist ein Sonnensystem X:Y (X nach rechts, Y nach unten). Ein Klick öffnet das System.
-        <?= count($systems) ?> System(e) mit Einträgen.</p>
-    <div class="map-wrap">
+    <p class="hint">Jedes Feld ist ein Sonnensystem X:Y, X nach rechts, Y nach unten. Klick auf ein Feld zeigt alle 16 Positionen.</p>
+    <div class="map-wrap" data-map data-galaxy="<?= e($galaxy) ?>" data-size="<?= e($size) ?>"<?= $openSystem !== null ? ' data-open="' . e($openSystem) . '"' : '' ?>>
         <svg class="galaxy-map" viewBox="-6 -6 <?= $size + 7 ?> <?= $size + 7 ?>" role="img" aria-label="Galaxiekarte">
             <rect x="0" y="0" width="<?= $size ?>" height="<?= $size ?>" class="map-bg"/>
             <?php for ($i = 0; $i <= $size; $i += 10): ?>
@@ -50,30 +60,21 @@ $category = static function (array $s): string {
             <?php endfor; ?>
             <?php foreach ($systems as $key => $s):
                 $x = (int) $s['sys_x'];
-                $y = (int) $s['sys_y'];
-                $title = "System {$key}";
-                if ((int) $s['planet_count'] > 0) {
-                    $title .= "\n" . $s['planet_count'] . ' Planet(en): ' . $s['players'];
-                }
-                if ($s['alliances']) {
-                    $title .= "\nAllianzen: " . $s['alliances'];
-                }
-                if ($s['anomalies'] !== []) {
-                    $title .= "\nAnomalie: " . implode(', ', $s['anomalies']);
-                }
-                if ($s['last_report_at']) {
-                    $title .= "\nLetzter Bericht: " . fmt_datetime($s['last_report_at']);
-                } ?>
-                <a href="/search?q=<?= e(rawurlencode($key)) ?>">
-                    <title><?= e($title) ?></title>
-                    <?php if ((int) $s['planet_count'] > 0): ?>
-                        <rect x="<?= $x + .05 ?>" y="<?= $y + .05 ?>" width=".9" height=".9" rx=".15" class="sys sys-<?= e($category($s)) ?>"/>
-                    <?php endif; ?>
-                    <?php if ($s['anomalies'] !== []): ?>
-                        <circle cx="<?= $x + .5 ?>" cy="<?= $y + .5 ?>" r=".62" class="sys-anomaly"/>
-                    <?php endif; ?>
-                </a>
+                $y = (int) $s['sys_y']; ?>
+                <?php if ((int) $s['planet_count'] > 0): ?>
+                    <rect x="<?= $x + .05 ?>" y="<?= $y + .05 ?>" width=".9" height=".9" rx=".15" class="sys sys-<?= e($category($s)) ?>"/>
+                <?php endif; ?>
+                <?php if ($s['anomalies'] !== []): ?>
+                    <circle cx="<?= $x + .5 ?>" cy="<?= $y + .5 ?>" r=".62" class="sys-anomaly"/>
+                <?php endif; ?>
             <?php endforeach; ?>
+            <rect class="map-cursor" x="0" y="0" width="1" height="1" visibility="hidden"/>
         </svg>
+        <div class="map-tip" role="status" aria-live="polite" hidden></div>
     </div>
+    <script type="application/json" id="map-data"><?= json_encode($mapData, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
 </section>
+
+<dialog id="system-dialog" class="dialog dialog-system" aria-labelledby="system-title">
+    <div class="system-content"><p class="dialog-body muted">Lade System …</p></div>
+</dialog>

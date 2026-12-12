@@ -22,7 +22,6 @@ final class AnomalyController extends Controller
             'anomalies' => $this->app->anomalies->all(),
             'knownTypes' => AnomalyRepository::KNOWN_TYPES,
             'old' => is_array($old) ? $old : [],
-            'defaultGalaxy' => $this->app->config->defaultGalaxy(),
         ]);
     }
 
@@ -38,7 +37,8 @@ final class AnomalyController extends Controller
 
         $coords = CoordinateQuery::parse($form['system'])[0] ?? null;
         $error = match (true) {
-            $coords === null || $coords->position !== null => 'Bitte das System als X:Y angeben, z.B. 69:47.',
+            $coords === null => 'Bitte die Koordinaten als X:Y:Position angeben, z.B. 66:29:6.',
+            $coords->position !== null && ($coords->position < 1 || $coords->position > 16) => 'Die Position muss zwischen 1 und 16 liegen.',
             $form['type'] === '' => 'Bitte einen Typ angeben, z.B. Void-Riss.',
             default => null,
         };
@@ -58,9 +58,11 @@ final class AnomalyController extends Controller
         }
 
         $galaxy = $coords->galaxy ?? $this->app->config->defaultGalaxy();
-        $id = $this->app->anomalies->create($galaxy, $coords->x, $coords->y, $form['type'], $form['note'], $validUntil, $userId);
+        $id = $this->app->anomalies->create(
+            $galaxy, $coords->x, $coords->y, $coords->position, $form['type'], $form['note'], $validUntil, $userId
+        );
         $this->app->audit->record($userId, 'create', 'anomaly', $id, [
-            'system' => "{$coords->x}:{$coords->y}",
+            'coords' => "{$coords->x}:{$coords->y}" . ($coords->position === null ? '' : ":{$coords->position}"),
             'type' => $form['type'],
             'valid_until' => $validUntil,
         ]);
@@ -76,7 +78,7 @@ final class AnomalyController extends Controller
         }
         $this->app->anomalies->delete((int) $anomaly['id']);
         $this->app->audit->record($userId, 'delete', 'anomaly', (int) $anomaly['id'], [
-            'system' => $anomaly['sys_x'] . ':' . $anomaly['sys_y'],
+            'coords' => anomaly_coords($anomaly),
             'type' => $anomaly['type'],
         ]);
         return $this->redirect('/anomalies', 'Anomalie gelöscht.');

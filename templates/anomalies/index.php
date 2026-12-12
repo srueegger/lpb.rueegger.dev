@@ -5,8 +5,8 @@
     <h2>Anomalie erfassen</h2>
     <form action="/anomalies" method="post" class="grid-form">
         <?= csrf_field() ?>
-        <label>System (X:Y)
-            <input name="system" required placeholder="69:47" value="<?= e($old['system'] ?? '') ?>" inputmode="numeric">
+        <label>Koordinaten (X:Y:Position)
+            <input name="system" required placeholder="66:29:6" value="<?= e($old['system'] ?? '') ?>" inputmode="decimal">
         </label>
         <label>Typ
             <input name="type" required list="anomaly-types" maxlength="100" placeholder="Void-Riss" value="<?= e($old['type'] ?? '') ?>">
@@ -20,7 +20,7 @@
         <button class="button primary" type="submit">Speichern</button>
         <datalist id="anomaly-types"><?php foreach ($knownTypes as $type): ?><option value="<?= e($type) ?>"><?php endforeach; ?></datalist>
     </form>
-    <p class="hint">Ohne Galaxie gilt Galaxie <?= e($defaultGalaxy) ?>. Leeres Ablaufdatum heisst: läuft nicht ab.</p>
+    <p class="hint">Leeres Ablaufdatum heisst: läuft nicht ab.</p>
 </section>
 
 <section class="card">
@@ -29,12 +29,12 @@
     <?php else: ?>
     <div class="table-wrap">
     <table class="table">
-        <thead><tr><th>System</th><th>Typ</th><th>Ablauf</th><th>Notiz</th><th>Erfasst</th><th></th></tr></thead>
+        <thead><tr><th>Koordinaten</th><th>Typ</th><th>Ablauf</th><th>Notiz</th><th>Erfasst</th><th></th></tr></thead>
         <tbody>
         <?php foreach ($anomalies as $an):
             $expired = $an['valid_until'] !== null && strtotime($an['valid_until'] . ' UTC') < time(); ?>
             <tr<?= $expired ? ' class="expired"' : '' ?>>
-                <td><a class="coords" href="/search?q=<?= e(rawurlencode($an['sys_x'] . ':' . $an['sys_y'])) ?>"><?= e($an['sys_x'] . ':' . $an['sys_y']) ?></a></td>
+                <td><a class="coords" href="/map?system=<?= e(rawurlencode($an['sys_x'] . ':' . $an['sys_y'])) ?>"><?= e(anomaly_coords($an)) ?></a></td>
                 <td><span class="tag tag-anomaly"><?= e($an['type']) ?></span></td>
                 <td class="nowrap"><?= expiry_badge($an['valid_until']) ?>
                     <?php if ($an['valid_until'] !== null): ?><br><span class="muted"><?= e(fmt_datetime($an['valid_until'])) ?></span><?php endif; ?></td>
