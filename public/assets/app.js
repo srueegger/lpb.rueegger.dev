@@ -212,3 +212,35 @@ if (menuToggle && topbar) {
         }
     });
 }
+
+// Research steppers: − / + buttons and a live effect line ("+60 % Feuerkraft").
+const updateEffect = (input) => {
+    const effect = document.querySelector(`[data-effect-for="${input.id}"]`);
+    if (!effect) {
+        return;
+    }
+    const level = Math.max(0, parseInt(input.value, 10) || 0);
+    effect.textContent = level > 0 ? `+${level * 10} % ${effect.dataset.unit}` : 'Kein Bonus';
+    effect.classList.toggle('is-zero', level === 0);
+};
+document.querySelectorAll('.stepper input').forEach((input) => {
+    updateEffect(input);
+    input.addEventListener('input', () => updateEffect(input));
+});
+document.addEventListener('click', (event) => {
+    const button = event.target.closest?.('.stepper-btn');
+    if (!button) {
+        return;
+    }
+    const input = document.getElementById(button.dataset.target);
+    const min = parseInt(input.min, 10) || 0;
+    const max = parseInt(input.max, 10) || 30;
+    const next = Math.min(max, Math.max(min, (parseInt(input.value, 10) || 0) + parseInt(button.dataset.step, 10)));
+    if (String(next) !== input.value) {
+        input.value = String(next);
+        input.classList.remove('bump');
+        void input.offsetWidth;
+        input.classList.add('bump');
+        updateEffect(input);
+    }
+});

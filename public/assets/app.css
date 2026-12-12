@@ -438,16 +438,10 @@ tr.expired td { opacity: .5; }
 .userbox > a:hover, .userbox > a.active { color: var(--bone); }
 .welcome {
     border: 1px solid rgba(226, 182, 90, .45); background: linear-gradient(180deg, rgba(226, 182, 90, .1), rgba(226, 182, 90, .03));
-    border-radius: var(--radius); padding: 1.1rem 1.3rem; margin-bottom: 1.2rem; max-width: 760px;
+    border-radius: var(--radius); padding: 1.1rem 1.3rem; margin-bottom: 1.4rem;
 }
 .welcome h2 { margin-bottom: .35rem; }
 .welcome p { margin: 0; max-width: 68ch; }
-.research-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 1rem 1.5rem; }
-.research-form fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: .6rem; }
-.research-form legend { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; margin-bottom: .4rem; color: var(--bone); }
-.research-form label { display: flex; justify-content: space-between; align-items: center; gap: .8rem; }
-.research-form input { width: 5rem; text-align: right; }
-.form-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
 .small-num { font-size: .75rem; }
 
 .intel-tools { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; justify-content: space-between; margin: .5rem 0 .9rem; }
@@ -469,3 +463,45 @@ tr.expired td { opacity: .5; }
 .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 1rem 2rem; margin-top: .6rem; }
 td.loss { color: var(--red); }
 td.gain { color: var(--green); }
+
+/* ---------- Research ledger ---------- */
+.logbook { max-width: 640px; }
+.ledger { background: var(--hull); border: 1px solid var(--rope); border-radius: var(--radius); }
+.ledger-group + .ledger-group { border-top: 1px solid var(--rope); }
+.ledger-head { padding: 1.1rem 1.3rem .35rem; }
+.ledger-head h2 { margin: 0 0 .15rem; font-size: 1.25rem; }
+.ledger-head p { margin: 0; color: var(--driftwood); font-size: .88rem; }
+.ledger-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: .8rem 1.3rem; border-top: 1px solid rgba(58, 52, 63, .6);
+}
+.ledger-head + .ledger-row { border-top: 0; }
+.ledger-label { display: flex; flex-direction: column; gap: .1rem; min-width: 0; }
+.ledger-label label { color: var(--bone); font-size: 1rem; }
+.ledger-effect { color: var(--brass); font-size: .86rem; font-variant-numeric: tabular-nums; transition: color .2s var(--ease); }
+.ledger-effect.is-zero { color: var(--driftwood); }
+.ledger-hint { color: var(--driftwood); font-size: .8rem; line-height: 1.4; }
+.ledger-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 1rem 1.3rem 1.2rem; border-top: 1px solid var(--rope); }
+
+.stepper { display: inline-flex; align-items: stretch; flex-shrink: 0; border: 1px solid var(--rope); border-radius: 6px; overflow: hidden; background: var(--hull-2); }
+.stepper:focus-within { border-color: var(--brass-deep); box-shadow: 0 0 0 3px rgba(226, 182, 90, .16); }
+.stepper input {
+    width: 3.4rem; border: 0; border-radius: 0; background: transparent; text-align: center; padding: .45rem 0;
+    font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: var(--bone); font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield; appearance: textfield;
+}
+.stepper input:focus { box-shadow: none; }
+.stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.stepper-btn {
+    width: 2.6rem; border: 0; background: transparent; color: var(--driftwood); font-size: 1.2rem; cursor: pointer;
+    transition: background-color .15s var(--ease), color .15s var(--ease);
+}
+.stepper-btn:hover { background: rgba(226, 182, 90, .1); color: var(--brass); }
+.stepper-btn:active { background: rgba(226, 182, 90, .2); }
+.stepper-btn:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; }
+.stepper input.bump { animation: bump .3s var(--spring); }
+
+@media (max-width: 720px) {
+    .ledger-head, .ledger-row, .ledger-actions { padding-left: .95rem; padding-right: .95rem; }
+    .stepper-btn { width: 2.4rem; }
+}

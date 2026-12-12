@@ -1,46 +1,89 @@
-<?php use App\Game\Research; ?>
-<h1>Meine Forschung</h1>
-<?php if ($welcome): ?>
-    <div class="welcome">
-        <h2>Willkommen an Bord</h2>
-        <p>Trag einmal deine Forschungsstufen ein. Damit rechnet die Datenbank für dich aus, wie viele Spionagesonden
-            du für einen Bericht brauchst, wie schnell deine Schiffe sind und wie ein Angriff ungefähr ausgeht.
-            Du findest die Stufen im Spiel unter Forschung. Du kannst sie hier jederzeit anpassen.</p>
-    </div>
-<?php endif; ?>
-<section class="card">
-    <form action="/me" method="post" class="research-form">
+<?php
+/** @var App\Game\Research $research */
+use App\Game\Research;
+
+$values = $research->toArray();
+$shipsBy = [];
+foreach ((new App\Game\UnitCatalog())->ships() as $ship) {
+    if ($ship->drive !== null) {
+        $shipsBy[$ship->drive][] = $ship->name;
+    }
+}
+$groups = [
+    'Kampf' => [
+        'weapons' => ['effect' => 'percent', 'unit' => 'Feuerkraft'],
+        'shields' => ['effect' => 'percent', 'unit' => 'Schildwert'],
+        'armor' => ['effect' => 'percent', 'unit' => 'Struktur'],
+    ],
+    'Spionage' => [
+        'espionage' => ['effect' => 'text', 'text' => 'Je höher, desto weniger Sonden brauchst du für einen vollständigen Bericht.'],
+    ],
+    'Antriebe' => [
+        'drive' => ['effect' => 'percent', 'unit' => 'Geschwindigkeit', 'ships' => $shipsBy['drive'] ?? []],
+        'impulse' => ['effect' => 'percent', 'unit' => 'Geschwindigkeit', 'ships' => $shipsBy['impulse'] ?? []],
+        'hyperspace' => ['effect' => 'percent', 'unit' => 'Geschwindigkeit', 'ships' => $shipsBy['hyperspace'] ?? []],
+    ],
+];
+$groupNotes = [
+    'Kampf' => 'Gilt für alle deine Schiffe und Verteidigungsanlagen.',
+    'Spionage' => 'Wird mit der Spionagetechnik des Ziels aus dem Bericht verglichen.',
+    'Antriebe' => 'Jede Stufe bringt 10 % der Grundgeschwindigkeit der Schiffe mit diesem Antrieb.',
+];
+?>
+<div class="logbook">
+    <h1>Meine Forschung</h1>
+
+    <?php if ($welcome): ?>
+        <div class="welcome">
+            <h2>Willkommen an Bord</h2>
+            <p>Trag einmal deine Forschungsstufen ein. Damit rechnet die Datenbank für dich aus, wie viele
+                Spionagesonden du brauchst, wie schnell deine Schiffe sind und wie ein Angriff ungefähr ausgeht.
+                Die Stufen findest du im Spiel unter Forschung.</p>
+        </div>
+    <?php endif; ?>
+
+    <form action="/me" method="post" class="ledger">
         <?= csrf_field() ?>
-        <fieldset>
-            <legend>Kampf</legend>
-            <?php foreach (['weapons', 'shields', 'armor'] as $field): ?>
-                <label><?= e(Research::FIELDS[$field]) ?>
-                    <input type="number" name="<?= e($field) ?>" min="0" max="<?= Research::MAX_LEVEL ?>" inputmode="numeric" value="<?= e($research->toArray()[$field]) ?>">
-                </label>
-            <?php endforeach; ?>
-        </fieldset>
-        <fieldset>
-            <legend>Spionage</legend>
-            <label><?= e(Research::FIELDS['espionage']) ?>
-                <input type="number" name="espionage" min="0" max="<?= Research::MAX_LEVEL ?>" inputmode="numeric" value="<?= e($research->espionage) ?>">
-            </label>
-        </fieldset>
-        <fieldset>
-            <legend>Antriebe</legend>
-            <?php foreach (['drive', 'impulse', 'hyperspace'] as $field): ?>
-                <label><?= e(Research::FIELDS[$field]) ?>
-                    <input type="number" name="<?= e($field) ?>" min="0" max="<?= Research::MAX_LEVEL ?>" inputmode="numeric" value="<?= e($research->toArray()[$field]) ?>">
-                </label>
-            <?php endforeach; ?>
-        </fieldset>
-        <div class="form-actions">
+        <?php foreach ($groups as $group => $fields): ?>
+            <section class="ledger-group">
+                <header class="ledger-head">
+                    <h2><?= e($group) ?></h2>
+                    <p><?= e($groupNotes[$group]) ?></p>
+                </header>
+                <?php foreach ($fields as $field => $meta):
+                    $id = 'research-' . $field;
+                    $level = $values[$field]; ?>
+                    <div class="ledger-row">
+                        <div class="ledger-label">
+                            <label for="<?= e($id) ?>"><?= e(Research::FIELDS[$field]) ?></label>
+                            <?php if ($meta['effect'] === 'percent'): ?>
+                                <span class="ledger-effect" data-effect-for="<?= e($id) ?>" data-unit="<?= e($meta['unit']) ?>">
+                                    <?= $level > 0 ? '+' . e($level * 10) . ' % ' . e($meta['unit']) : 'Kein Bonus' ?>
+                                </span>
+                            <?php else: ?>
+                                <span class="ledger-hint"><?= e($meta['text']) ?></span>
+                            <?php endif; ?>
+                            <?php if (!empty($meta['ships'])): ?>
+                                <span class="ledger-hint"><?= e(implode(', ', $meta['ships'])) ?></span>
+                            <?php endif; ?>
+                        </div>
+                        <div class="stepper">
+                            <button type="button" class="stepper-btn" data-step="-1" data-target="<?= e($id) ?>" aria-label="<?= e(Research::FIELDS[$field]) ?> eine Stufe tiefer">−</button>
+                            <input id="<?= e($id) ?>" type="number" name="<?= e($field) ?>" min="0" max="<?= Research::MAX_LEVEL ?>"
+                                   inputmode="numeric" value="<?= e($level) ?>">
+                            <button type="button" class="stepper-btn" data-step="1" data-target="<?= e($id) ?>" aria-label="<?= e(Research::FIELDS[$field]) ?> eine Stufe höher">+</button>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </section>
+        <?php endforeach; ?>
+
+        <div class="ledger-actions">
             <button class="button primary" type="submit">Forschung speichern</button>
             <?php if ($updatedAt !== null): ?>
                 <span class="meta">Zuletzt gespeichert <?= age_badge($updatedAt) ?></span>
             <?php endif; ?>
         </div>
     </form>
-</section>
-<p class="hint">Jede Stufe Waffen-, Schildsysteme und Materialforschung bringt +10 % Feuerkraft, Schildwert und Struktur aller Schiffe und Verteidigungsanlagen.
-    Jede Antriebsstufe bringt +10 % der Grundgeschwindigkeit der Schiffe mit diesem Antrieb.
-    Quelle: Void Pioneers Wiki.</p>
+    <p class="hint">Werte und Formeln aus dem Void Pioneers Wiki.</p>
+</div>

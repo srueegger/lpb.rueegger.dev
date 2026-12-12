@@ -20,8 +20,8 @@ $nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title><?= e(($title ?? '') !== '' ? $title . ' · ' : '') ?>LPB Allianzdatenbank</title>
-    <link rel="stylesheet" href="/assets/app.css?v=13">
-    <script src="/assets/app.js?v=5" defer></script>
+    <link rel="stylesheet" href="/assets/app.css?v=14">
+    <script src="/assets/app.js?v=6" defer></script>
 </head>
 <body>
 <header class="topbar">
