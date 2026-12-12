@@ -1,0 +1,8 @@
+/vendor/
+/.env
+/storage/*
+!/storage/.gitkeep
+/.phpunit.cache/
+/.phpunit.result.cache
+.DS_Store
+/.claude/
