@@ -5,7 +5,6 @@
 /** @var string $currentPath */
 $flashes = App\Core\Session::takeFlashes();
 $nav = [
-    '/' => 'Übersicht',
     '/reports/new' => 'Bericht einfügen',
     '/reports' => 'Neueste Berichte',
     '/alliances' => 'Allianzen',
@@ -19,8 +18,8 @@ $nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title><?= e(($title ?? '') !== '' ? $title . ' · ' : '') ?>LPB Allianzdatenbank</title>
-    <link rel="stylesheet" href="/assets/app.css?v=2">
-    <script src="/assets/app.js?v=2" defer></script>
+    <link rel="stylesheet" href="/assets/app.css?v=5">
+    <script src="/assets/app.js?v=3" defer></script>
 </head>
 <body>
 <header class="topbar">
@@ -28,7 +27,7 @@ $nav = [
     <a class="brand" href="/"><span class="brand-mark">LPB</span> Allianzdatenbank</a>
     <?php if ($currentUser !== null): ?>
         <form class="topsearch" action="/search" method="get" role="search">
-            <input type="search" name="q" placeholder="Spieler, Allianz oder 70:46:3" aria-label="Suche"
+            <input type="search" name="q" placeholder="Spieler, Allianz, 70:46:3" aria-label="Suche" data-suggest autocomplete="off"
                    value="<?= e($_GET['q'] ?? '') ?>">
         </form>
         <nav class="mainnav">
@@ -41,9 +40,9 @@ $nav = [
         </nav>
         <div class="userbox">
             <?php if (!empty($currentUser['avatar'])): ?>
-                <img class="avatar" alt="" src="https://cdn.discordapp.com/avatars/<?= e($currentUser['discord_id']) ?>/<?= e($currentUser['avatar']) ?>.png?size=64">
+                <img class="avatar" alt="" title="<?= e(user_name($currentUser['display_name'], $currentUser['username'])) ?>" src="https://cdn.discordapp.com/avatars/<?= e($currentUser['discord_id']) ?>/<?= e($currentUser['avatar']) ?>.png?size=64">
             <?php endif; ?>
-            <span><?= e(user_name($currentUser['display_name'], $currentUser['username'])) ?></span>
+            <span class="username"><?= e(user_name($currentUser['display_name'], $currentUser['username'])) ?></span>
             <form action="/logout" method="post"><?= csrf_field() ?><button class="link" type="submit">Abmelden</button></form>
         </div>
     <?php endif; ?>

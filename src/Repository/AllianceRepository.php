@@ -81,6 +81,17 @@ final class AllianceRepository
         );
     }
 
+    /** @return list<array<string, mixed>> */
+    public function suggest(string $term, int $limit = 5): array
+    {
+        $escaped = addcslashes($term, '%_\\');
+        return $this->db->all(
+            'SELECT id, tag, name, diplomacy FROM alliances WHERE tag LIKE ? OR name LIKE ?
+             ORDER BY tag LIKE ? DESC, tag LIMIT ' . max(1, $limit),
+            ['%' . $escaped . '%', '%' . $escaped . '%', $escaped . '%']
+        );
+    }
+
     public function update(int $id, ?string $name, string $diplomacy, ?string $note, int $userId): void
     {
         $this->db->run(

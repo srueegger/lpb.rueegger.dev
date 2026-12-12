@@ -67,7 +67,7 @@ $category = static function (array $s): string {
                 <a href="/search?q=<?= e(rawurlencode($key)) ?>">
                     <title><?= e($title) ?></title>
                     <?php if ((int) $s['planet_count'] > 0): ?>
-                        <rect x="<?= $x + .1 ?>" y="<?= $y + .1 ?>" width=".8" height=".8" rx=".15" class="sys sys-<?= e($category($s)) ?>"/>
+                        <rect x="<?= $x + .05 ?>" y="<?= $y + .05 ?>" width=".9" height=".9" rx=".15" class="sys sys-<?= e($category($s)) ?>"/>
                     <?php endif; ?>
                     <?php if ($s['anomalies'] !== []): ?>
                         <circle cx="<?= $x + .5 ?>" cy="<?= $y + .5 ?>" r=".62" class="sys-anomaly"/>

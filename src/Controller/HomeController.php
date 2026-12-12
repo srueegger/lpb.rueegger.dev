@@ -18,6 +18,38 @@ final class HomeController extends Controller
         ]);
     }
 
+    /** JSON suggestions for player and alliance names (not for coordinates). */
+    public function suggest(Request $request): Response
+    {
+        $query = mb_substr($request->query('q'), 0, 100);
+        $items = [];
+        if (mb_strlen($query) >= 2 && CoordinateQuery::parse($query) === [] && preg_match('/^[\d\s:.\/()]+$/', $query) !== 1) {
+            foreach ($this->app->players->suggest($query) as $p) {
+                $items[] = [
+                    'type' => 'Spieler',
+                    'label' => $p['name'],
+                    'detail' => trim(($p['alliance_tag'] ?? '') . ' · ' . ($p['status'] === null ? '' : player_status_label($p['status'])), ' ·'),
+                    'diplomacy' => $p['diplomacy'],
+                    'url' => '/players/' . $p['id'],
+                ];
+            }
+            foreach ($this->app->alliances->suggest($query) as $a) {
+                $items[] = [
+                    'type' => 'Allianz',
+                    'label' => $a['tag'],
+                    'detail' => (string) ($a['name'] ?? ''),
+                    'diplomacy' => $a['diplomacy'],
+                    'url' => '/alliances/' . $a['id'],
+                ];
+            }
+        }
+        return new Response(
+            json_encode($items, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
+            200,
+            ['Content-Type' => 'application/json; charset=utf-8']
+        );
+    }
+
     public function search(Request $request): Response
     {
         $query = mb_substr($request->query('q'), 0, 100);

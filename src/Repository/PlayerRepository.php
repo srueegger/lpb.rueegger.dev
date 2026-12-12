@@ -78,6 +78,18 @@ final class PlayerRepository
         return $this->db->all(self::SELECT . ' WHERE p.name LIKE ? ORDER BY p.name = ? DESC, p.name LIMIT 50', [$like, $term]);
     }
 
+    /** @return list<array{id: int, name: string, alliance_tag: ?string, status: ?string}> names starting with or containing the term */
+    public function suggest(string $term, int $limit = 8): array
+    {
+        $escaped = addcslashes($term, '%_\\');
+        return $this->db->all(
+            'SELECT p.id, p.name, p.status, a.tag AS alliance_tag, a.diplomacy FROM players p
+             LEFT JOIN alliances a ON a.id = p.alliance_id
+             WHERE p.name LIKE ? ORDER BY p.name LIKE ? DESC, p.name LIMIT ' . max(1, $limit),
+            ['%' . $escaped . '%', $escaped . '%']
+        );
+    }
+
     /** @return list<array<string, mixed>> */
     public function byAlliance(int $allianceId): array
     {

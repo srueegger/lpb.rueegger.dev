@@ -112,6 +112,7 @@ final class App
 
         $r->get('/', $home->index(...));
         $r->get('/search', $home->search(...));
+        $r->get('/search/suggest', $home->suggest(...));
 
         $r->get('/reports', $reports->index(...));
         $r->get('/reports/new', $reports->create(...));
