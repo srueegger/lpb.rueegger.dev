@@ -129,6 +129,50 @@ final class ReportRepository
         return $result;
     }
 
+    /**
+     * Planets whose newest report did not show defense or research, newest first.
+     * Planets of allied or NAP alliances are left out. For each missing section the
+     * time of the last report that did show it is included (null if never).
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function incomplete(int $limit, int $offset = 0): array
+    {
+        $lastKnown = static fn (string $section): string => "(SELECT MAX(r2.reported_at) FROM spy_reports r2
+                JOIN report_sections s2 ON s2.report_id = r2.id AND s2.section = '{$section}'
+                WHERE r2.planet_id = r.planet_id AND s2.state IN ('visible', 'empty'))";
+
+        return $this->db->all(
+            self::SELECT_INCOMPLETE . ",
+                d.state AS defense_state, rs.state AS research_state,
+                {$lastKnown('defense')} AS defense_known_at,
+                {$lastKnown('research')} AS research_known_at
+             " . self::FROM_INCOMPLETE . '
+             ORDER BY r.reported_at DESC LIMIT ' . max(1, $limit) . ' OFFSET ' . max(0, $offset)
+        );
+    }
+
+    public function countIncomplete(): int
+    {
+        return (int) $this->db->value('SELECT COUNT(*) ' . self::FROM_INCOMPLETE);
+    }
+
+    private const SELECT_INCOMPLETE = 'SELECT r.id, r.planet_id, r.player_id, r.player_name, r.reported_at,
+            r.spy_tech_target, r.probes_sent, r.probes_lost,
+            pl.galaxy, pl.sys_x, pl.sys_y, pl.position, p.status AS player_status,
+            a.id AS alliance_id, a.tag AS alliance_tag, a.diplomacy';
+
+    private const FROM_INCOMPLETE = "FROM spy_reports r
+        JOIN (SELECT planet_id, MAX(reported_at) AS newest FROM spy_reports GROUP BY planet_id) latest
+            ON latest.planet_id = r.planet_id AND latest.newest = r.reported_at
+        JOIN planets pl ON pl.id = r.planet_id
+        LEFT JOIN players p ON p.id = pl.player_id
+        LEFT JOIN alliances a ON a.id = p.alliance_id
+        LEFT JOIN report_sections d ON d.report_id = r.id AND d.section = 'defense'
+        LEFT JOIN report_sections rs ON rs.report_id = r.id AND rs.section = 'research'
+        WHERE (d.state IS NULL OR d.state = 'not_visible' OR rs.state IS NULL OR rs.state = 'not_visible')
+          AND (a.diplomacy IS NULL OR a.diplomacy NOT IN ('ally', 'nap'))";
+
     public function delete(int $id): void
     {
         $this->db->run('DELETE FROM spy_reports WHERE id = ?', [$id]);

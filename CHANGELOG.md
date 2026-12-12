@@ -2,6 +2,12 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.7.0 (13.12.2026)
+
+- Startseite zeigt unvollständige Berichte: Planeten, bei denen Verteidigung oder Forschung fehlt
+- Pro Planet: seit wann der Abschnitt fehlt, Spionagetechnik des Ziels und wie viele Sonden du brauchst
+- Eigene Seite mit allen unvollständigen Berichten
+
 ## 1.6.0 (13.12.2026)
 
 - Geteilte Spionageberichte («geteilt von …») werden erkannt

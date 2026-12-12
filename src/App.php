@@ -135,6 +135,7 @@ final class App
 
         $r->get('/reports', $reports->index(...));
         $r->get('/reports/new', $reports->create(...));
+        $r->get('/reports/incomplete', $reports->incomplete(...));
         $r->post('/reports/preview', $reports->preview(...));
         $r->post('/reports/save', $reports->save(...));
         $r->get('/reports/{id}', $reports->show(...));

@@ -8,6 +8,17 @@
     <p><a href="/reports">Alle Berichte</a></p>
 </section>
 
+<section class="card">
+    <h2>Unvollständige Berichte <span class="muted">(<?= e($incompleteTotal) ?>)</span></h2>
+    <?php if ($incomplete === []): ?>
+        <p class="empty">Alle Berichte sind vollständig.</p>
+    <?php else: ?>
+        <p class="hint">Hier fehlen Verteidigung oder Forschung. Mit höherer Spionagetechnik kannst du sie vervollständigen.</p>
+        <?= $view->partial('partials/incomplete_table', ['incomplete' => $incomplete]) ?>
+        <?php if ($incompleteTotal > count($incomplete)): ?><p><a href="/reports/incomplete">Alle <?= e($incompleteTotal) ?> unvollständigen Berichte</a></p><?php endif; ?>
+    <?php endif; ?>
+</section>
+
 <section class="legend">
     <strong>Aktualität:</strong>
     <span class="age age-fresh">unter 24 Std.</span>

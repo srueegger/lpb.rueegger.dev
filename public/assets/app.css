@@ -600,3 +600,8 @@ td.gain { color: var(--green); }
 .segment:hover span { color: var(--bone); }
 .segment input:checked + span { background: linear-gradient(180deg, #ecc673, var(--brass) 60%, #d3a44a); color: var(--brass-ink); }
 .segment input:focus-visible + span { outline: 2px solid var(--brass); outline-offset: -2px; }
+
+/* Incomplete reports */
+.incomplete-table td { font-size: .9rem; }
+.incomplete-table .missing div + div { margin-top: .25rem; }
+.probe-n.is-easy { color: var(--green); }

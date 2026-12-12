@@ -30,6 +30,19 @@ final class ReportController extends Controller
         ]);
     }
 
+    public function incomplete(Request $request): Response
+    {
+        $page = max(1, (int) $request->query('page', '1'));
+        $total = $this->app->reports->countIncomplete();
+        return $this->render('reports/incomplete', [
+            'title' => 'Unvollständige Berichte',
+            'incomplete' => $this->app->reports->incomplete(self::PER_PAGE, ($page - 1) * self::PER_PAGE),
+            'total' => $total,
+            'page' => $page,
+            'pages' => max(1, (int) ceil($total / self::PER_PAGE)),
+        ]);
+    }
+
     public function create(Request $request): Response
     {
         return $this->render('reports/new', ['title' => 'Bericht einfügen', 'text' => '', 'error' => null]);
