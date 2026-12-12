@@ -100,6 +100,19 @@ und in der Vorschau als «nicht erkannt» markiert.
    ```
    Den genauen PHP-Pfad zeigt `which php` auf dem Server.
 
+## Aktualisieren (Deploy)
+
+Auf dem Server ist kein Composer nötig. Das Skript baut den committeten Stand lokal (ohne Entwicklungspakete),
+überträgt ihn per rsync und führt die Migrationen aus. `.env` und `storage/` auf dem Server bleiben unangetastet.
+
+```bash
+bin/deploy.sh
+```
+
+Standardziel ist `scifitre@rueegger.dev:public_html/lpb.rueegger.dev` mit `/usr/local/bin/php83`. Beides lässt
+sich über `DEPLOY_TARGET` und `DEPLOY_PHP` ändern. Die `.htaccess` im Projektordner sperrt alle Zugriffe, die nicht
+über `lpb.rueegger.dev` kommen, falls der Ordner über eine andere Domain des Hostings erreichbar ist.
+
 ## Discord-Anwendung einrichten
 
 1. Im [Discord Developer Portal](https://discord.com/developers/applications) eine neue Anwendung erstellen.
