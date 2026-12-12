@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.7.2 (13.12.2026)
+
+- Berichtsseite zeigt die Spionagetechnik des Ziels und deine eigene aus dem Profil, mit Sondenbedarf
+
 ## 1.7.1 (13.12.2026)
 
 - Link «Im Spiel öffnen» auch bei Berichten und bei jedem Planeten auf der Spielerseite

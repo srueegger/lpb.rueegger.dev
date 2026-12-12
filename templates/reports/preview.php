@@ -48,7 +48,8 @@ $unknown = $report->unknownValues();
             <?php if ($planet === null): ?><span class="tag tag-new">Planet wird neu angelegt</span><?php endif; ?></dd></div>
         <div><dt>Stand laut Bericht</dt><dd><?= e($report->reportedAt->format('d.m.Y, H:i:s')) ?> <?= age_badge($reportedUtc) ?></dd></div>
         <div><dt>Abwehr</dt><dd><?= e(defense_text($report->defensePercent, $report->probesLost, $report->probesSent)) ?></dd></div>
-        <div><dt>Spionagetechnik</dt><dd><?= $report->spyTechOwn === null ? '–' : e($report->spyTechOwn) . ' (du) gegen ' . e($report->spyTechTarget) . ' (Ziel)' ?></dd></div>
+        <div><dt>Spionagetechnik Ziel</dt><dd><?= $report->spyTechTarget === null ? '–' : e($report->spyTechTarget) ?>
+            <?php if ($report->spyTechOwn !== null): ?><span class="muted small-num">(spionierende Person: <?= e($report->spyTechOwn) ?>)</span><?php endif; ?></dd></div>
     </dl>
 
     <?php if ($duplicate === null): ?>

@@ -13,10 +13,18 @@ $isAdmin = !empty($currentUser['is_admin']);
     <dl class="facts">
         <div><dt>Stand laut Bericht</dt><dd><?= e(fmt_datetime($report['reported_at'], true)) ?> <?= age_badge($report['reported_at']) ?></dd></div>
         <div><dt>Abwehr</dt><dd><?= e(defense_text($report['defense_percent'] === null ? null : (int) $report['defense_percent'], $report['probes_lost'] === null ? null : (int) $report['probes_lost'], $report['probes_sent'] === null ? null : (int) $report['probes_sent'])) ?></dd></div>
-        <div><dt>Spionagetechnik</dt><dd><?= $report['spy_tech_own'] === null ? '–' : e($report['spy_tech_own']) . ' gegen ' . e($report['spy_tech_target']) . ' (Ziel)' ?></dd></div>
+        <div><dt>Spionagetechnik Ziel</dt><dd><?= $report['spy_tech_target'] === null ? '–' : e($report['spy_tech_target']) ?></dd></div>
+        <div><dt>Deine Spionagetechnik</dt><dd><?= $myResearch === null ? '<a href="/me">im Profil eintragen</a>' : e($myResearch['research']->espionage) ?></dd></div>
         <div><dt>Hochgeladen</dt><dd><?= e(user_name($report['uploaded_by_display'], $report['uploaded_by_name'])) ?>, <?= e(fmt_datetime($report['uploaded_at'])) ?></dd></div>
         <div><dt>Galaxie</dt><dd><?= e($report['galaxy']) ?></dd></div>
     </dl>
+    <div class="intel-tools">
+        <?= $view->partial('partials/probes', ['targetSpy' => $report['spy_tech_target'] === null ? null : (int) $report['spy_tech_target']]) ?>
+        <a class="button small" href="/tools/combat?planet=<?= e($report['planet_id']) ?>">Kampf schätzen</a>
+    </div>
+    <?php if ($report['spy_tech_own'] !== null): ?>
+        <p class="meta">Im Bericht: Spionagetechnik <?= e($report['spy_tech_own']) ?> der spionierenden Person.</p>
+    <?php endif; ?>
 </section>
 
 <div class="sections">

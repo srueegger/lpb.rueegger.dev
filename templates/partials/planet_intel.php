@@ -11,25 +11,8 @@ $latest = $intel['latest'];
         <?= age_badge($latest['reported_at']) ?>
         · Abwehr <?= e(defense_text($latest['defense_percent'] === null ? null : (int) $latest['defense_percent'], $latest['probes_lost'] === null ? null : (int) $latest['probes_lost'], $latest['probes_sent'] === null ? null : (int) $latest['probes_sent'])) ?>
         · Spionagetechnik Ziel <?= e($latest['spy_tech_target'] ?? '–') ?></p>
-    <?php
-    $ownSpy = $myResearch['research']->espionage ?? null;
-    $targetSpy = $latest['spy_tech_target'];
-    ?>
     <div class="intel-tools">
-        <?php if ($targetSpy !== null): ?>
-            <div class="probes">
-                <strong>Sonden für den nächsten Bericht</strong>
-                <?php if ($ownSpy === null): ?>
-                    <span class="muted">Ziel hat Spionagetechnik <?= e($targetSpy) ?>. <a href="/me">Deine Stufe eintragen</a>, um die Anzahl zu sehen.</span>
-                <?php else: ?>
-                    <span class="muted">Du <?= e($ownSpy) ?> gegen Ziel <?= e($targetSpy) ?>:</span>
-                    <?php foreach (App\Game\SpyCalculator::probesPerSection($ownSpy, (int) $targetSpy) as $sec => $n):
-                        $labels = ['buildings' => 'Gebäude', 'fleet' => 'Flotte', 'defense' => 'Verteidigung', 'research' => 'Forschung']; ?>
-                        <span class="probe"><span class="probe-n"><?= e(fmt_number($n)) ?></span> <?= e($labels[$sec]) ?></span>
-                    <?php endforeach; ?>
-                <?php endif; ?>
-            </div>
-        <?php endif; ?>
+        <?= $view->partial('partials/probes', ['targetSpy' => $latest['spy_tech_target'] === null ? null : (int) $latest['spy_tech_target']]) ?>
         <a class="button small" href="/tools/combat?planet=<?= e($planet['id']) ?>">Kampf schätzen</a>
     </div>
     <div class="sections">
