@@ -32,6 +32,7 @@ use App\Repository\PlayerRepository;
 use App\Repository\RateLimiter;
 use App\Repository\ReportRepository;
 use App\Repository\UserRepository;
+use App\Service\FreighterCalculator;
 use App\Service\PlanetIntel;
 use App\Service\ReportImporter;
 
@@ -53,6 +54,7 @@ final class App
     public readonly ReportImporter $importer;
     public readonly PlanetIntel $intel;
     public readonly SpyReportParser $parser;
+    public readonly FreighterCalculator $freighters;
 
     public function __construct(public readonly Config $config, string $rootDir)
     {
@@ -67,6 +69,10 @@ final class App
         $this->rateLimiter = new RateLimiter($this->db);
         $this->parser = new SpyReportParser();
         $this->intel = new PlanetIntel($this->reports);
+        $this->freighters = FreighterCalculator::fromConfig($config);
+        $this->view->share('freighters', $this->freighters);
+        $this->view->share('currentUser', null);
+        $this->view->share('currentPath', '/');
         $this->importer = new ReportImporter(
             $this->db, $config, $this->players, $this->planets, $this->alliances, $this->reports, $this->audit
         );

@@ -32,6 +32,9 @@ $latest = $intel['latest'];
                     'state' => $s['report'] === null ? ($s['state'] === 'not_visible' ? 'not_visible' : null) : $s['state'],
                     'values' => $s['values'],
                 ]) ?>
+                <?php if ($section === Section::Resources): ?>
+                    <?= $view->partial('partials/freighters', ['total' => lootable_total($s['values'])]) ?>
+                <?php endif; ?>
             </section>
         <?php endforeach; ?>
     </div>

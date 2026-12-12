@@ -132,3 +132,22 @@ function diplomacy_warning(?string $diplomacy, ?string $tag): string
         : 'Achtung: Mit der Allianz %s besteht ein Nichtangriffspakt (NAP). Nicht angreifen!';
     return '<div class="flash flash-danger">' . e(sprintf($text, (string) $tag)) . '</div>';
 }
+
+/**
+ * Sum of lootable resources (everything in the resources section except energy).
+ *
+ * @param list<array<string, mixed>|App\Report\ReportValue> $values
+ */
+function lootable_total(array $values): int
+{
+    $total = 0;
+    foreach ($values as $v) {
+        $key = is_array($v) ? (string) $v['item_key'] : $v->key;
+        $kind = is_array($v) ? (string) $v['value_kind'] : $v->kind->value;
+        $num = is_array($v) ? $v['value_num'] : $v->number;
+        if ($kind === 'amount' && $num !== null && $key !== 'Energie') {
+            $total += max(0, (int) $num);
+        }
+    }
+    return $total;
+}

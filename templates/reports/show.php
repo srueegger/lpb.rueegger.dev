@@ -33,6 +33,9 @@ $isAdmin = !empty($currentUser['is_admin']);
             <p class="hint">Momentaufnahme vom <?= e(fmt_datetime($report['reported_at'])) ?>, kurzlebig.</p>
         <?php endif; ?>
         <?= $view->partial('partials/section_values', ['section' => $section->value, 'state' => $state, 'values' => $vals]) ?>
+        <?php if ($section === Section::Resources): ?>
+            <?= $view->partial('partials/freighters', ['total' => lootable_total($vals)]) ?>
+        <?php endif; ?>
     </section>
 <?php endforeach; ?>
 </div>

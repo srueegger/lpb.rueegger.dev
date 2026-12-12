@@ -106,6 +106,9 @@ $unknown = $report->unknownValues();
                 <?php endforeach; ?>
             </table>
         <?php endif; ?>
+        <?php if ($section === Section::Resources): ?>
+            <?= $view->partial('partials/freighters', ['total' => lootable_total($values)]) ?>
+        <?php endif; ?>
     </section>
 <?php endforeach; ?>
 </div>
