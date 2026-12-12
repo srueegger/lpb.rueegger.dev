@@ -2,6 +2,11 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.5.0 (13.12.2026)
+
+- «Meine Forschung» heisst jetzt «Mein Profil»
+- Beuteanteil 50 % oder 60 % im Profil wählen, wird im Frachter-Rechner und in der Kampfschätzung vorausgewählt
+
 ## 1.4.0 (13.12.2026)
 
 - Galaxiekarte zeigt beim Darüberfahren die Koordinate und was dort bekannt ist

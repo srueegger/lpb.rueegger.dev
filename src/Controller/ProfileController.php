@@ -7,6 +7,7 @@ namespace App\Controller;
 use App\Core\Request;
 use App\Core\Response;
 use App\Game\Research;
+use App\Repository\ResearchRepository;
 
 final class ProfileController extends Controller
 {
@@ -14,8 +15,10 @@ final class ProfileController extends Controller
     {
         $stored = $this->app->research->forUser($this->app->userId());
         return $this->render('profile', [
-            'title' => 'Meine Forschung',
+            'title' => 'Mein Profil',
             'research' => $stored['research'] ?? new Research(),
+            'lootPercent' => $stored['loot_percent'] ?? $this->app->freighters->lootPercent,
+            'lootChoices' => ResearchRepository::LOOT_CHOICES,
             'updatedAt' => $stored['updated_at'] ?? null,
             'welcome' => $stored === null,
         ]);
@@ -29,8 +32,10 @@ final class ProfileController extends Controller
             $values[$field] = (int) $request->input($field, '0');
         }
         $research = Research::fromArray($values);
-        $this->app->research->save($userId, $research);
-        $this->app->audit->record($userId, 'update', 'research', $userId, $research->toArray());
-        return $this->redirect('/me', 'Deine Forschung ist gespeichert. Die Rechner verwenden jetzt diese Stufen.');
+        $loot = (int) $request->input('loot_percent', '0');
+        $loot = in_array($loot, ResearchRepository::LOOT_CHOICES, true) ? $loot : null;
+        $this->app->research->save($userId, $research, $loot);
+        $this->app->audit->record($userId, 'update', 'profile', $userId, $research->toArray() + ['loot_percent' => $loot]);
+        return $this->redirect('/me', 'Dein Profil ist gespeichert. Die Rechner verwenden jetzt diese Werte.');
     }
 }

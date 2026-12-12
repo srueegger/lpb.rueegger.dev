@@ -94,6 +94,7 @@ final class App
         $this->view->share('currentUser', null);
         $this->view->share('currentPath', '/');
         $this->view->share('myResearch', null);
+        $this->view->share('lootPercent', $this->freighters->lootPercent);
         $this->view->share('changelog', Changelog::fromFile($rootDir . '/CHANGELOG.md'));
         $revision = is_file($rootDir . '/REVISION') ? trim((string) file_get_contents($rootDir . '/REVISION')) : null;
         $this->view->share('revision', $revision);
@@ -178,7 +179,9 @@ final class App
             $user = $this->auth->user();
             $this->view->share('currentUser', $user);
             $this->view->share('currentPath', $request->path);
-            $this->view->share('myResearch', $user === null ? null : $this->research->forUser((int) $user['id']));
+            $myResearch = $user === null ? null : $this->research->forUser((int) $user['id']);
+            $this->view->share('myResearch', $myResearch);
+            $this->view->share('lootPercent', $myResearch['loot_percent'] ?? $this->freighters->lootPercent);
             if (!$route['public'] && $user === null) {
                 if ($request->method === 'GET' && $request->path !== '/') {
                     Session::set('after_login', $request->path);

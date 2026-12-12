@@ -74,7 +74,8 @@ final class ToolController extends Controller
             }
             $resources = $intel['sections'][Section::Resources->value];
             if ($resources['report'] !== null) {
-                $loot = $this->app->freighters->loot(lootable_total($resources['values']));
+                $percent = $this->app->research->forUser($this->app->userId())['loot_percent'] ?? $this->app->freighters->lootPercent;
+                $loot = $this->app->freighters->loot(lootable_total($resources['values']), $percent);
             }
         }
 

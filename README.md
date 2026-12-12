@@ -46,9 +46,10 @@ Die Galaxie steht nicht im Bericht und wird aus `DEFAULT_GALAXY` übernommen (St
 
 ## Eigene Forschung und Rechner
 
-Beim ersten Login führt die Anwendung auf **Meine Forschung**. Dort trägt jedes Mitglied seine Stufen ein:
+Beim ersten Login führt die Anwendung auf **Mein Profil**. Dort trägt jedes Mitglied seine Stufen ein:
 Waffensysteme, Schildsysteme, Materialforschung, Spionagetechnik, Triebwerktechnik, Impulstriebwerk und
-Hyperraumantrieb. Solange nichts eingetragen ist, erscheint oben ein Hinweis.
+Hyperraumantrieb. Dazu kommt der übliche Beuteanteil (50 oder 60 %), der im Frachter-Rechner und in der
+Kampfschätzung vorausgewählt wird. Solange nichts eingetragen ist, erscheint oben ein Hinweis.
 
 - **Sonden-Rechner** auf jeder Planetenseite: Aus deiner Spionagetechnik und der Zieltechnik im letzten Bericht
   wird berechnet, wie viele Sonden für Gebäude, Flotte, Verteidigung und Forschung nötig sind

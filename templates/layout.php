@@ -24,7 +24,7 @@ $nav = [
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta name="theme-color" content="#17151a">
-    <link rel="stylesheet" href="/assets/app.css?v=16">
+    <link rel="stylesheet" href="/assets/app.css?v=17">
     <script src="/assets/app.js?v=8" defer></script>
 </head>
 <body>
@@ -54,7 +54,7 @@ $nav = [
                 <img class="avatar" alt="" title="<?= e(user_name($currentUser['display_name'], $currentUser['username'])) ?>" src="https://cdn.discordapp.com/avatars/<?= e($currentUser['discord_id']) ?>/<?= e($currentUser['avatar']) ?>.png?size=64">
             <?php endif; ?>
             <span class="username"><?= e(user_name($currentUser['display_name'], $currentUser['username'])) ?></span>
-            <a href="/me" class="<?= $currentPath === '/me' ? 'active' : '' ?>">Meine Forschung</a>
+            <a href="/me" class="<?= $currentPath === '/me' ? 'active' : '' ?>">Mein Profil</a>
             <form action="/logout" method="post"><?= csrf_field() ?><button class="link" type="submit">Abmelden</button></form>
         </div>
         </div>
@@ -64,7 +64,7 @@ $nav = [
 </header>
 <main class="container">
     <?php if ($currentUser !== null && $myResearch === null && $currentPath !== '/me'): ?>
-        <div class="flash flash-info research-hint">Du hast deine Forschung noch nicht eingetragen. Die Rechner nehmen sonst Stufe 0 an.
+        <div class="flash flash-info research-hint">Du hast dein Profil noch nicht ausgefüllt. Die Rechner nehmen sonst Forschungsstufe 0 an.
             <a href="/me">Jetzt eintragen</a></div>
     <?php endif; ?>
     <?php foreach ($flashes as $flash): ?>

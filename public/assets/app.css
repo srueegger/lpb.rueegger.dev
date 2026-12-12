@@ -586,3 +586,17 @@ td.gain { color: var(--green); }
     .system-head { flex-wrap: wrap; }
 }
 .dialog:focus, .dialog:focus-visible { outline: none; }
+
+/* Segmented choice (loot share) */
+.ledger-name { color: var(--bone); font-size: 1rem; }
+.segmented { display: inline-flex; flex-shrink: 0; border: 1px solid var(--rope); border-radius: 6px; overflow: hidden; background: var(--hull-2); }
+.segment { position: relative; margin: 0; cursor: pointer; }
+.segment input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.segment span {
+    display: block; padding: .5rem .95rem; font-family: var(--serif); font-size: 1.1rem; font-weight: 600;
+    color: var(--driftwood); transition: background-color .18s var(--ease), color .18s var(--ease);
+}
+.segment + .segment span { border-left: 1px solid var(--rope); }
+.segment:hover span { color: var(--bone); }
+.segment input:checked + span { background: linear-gradient(180deg, #ecc673, var(--brass) 60%, #d3a44a); color: var(--brass-ink); }
+.segment input:focus-visible + span { outline: 2px solid var(--brass); outline-offset: -2px; }

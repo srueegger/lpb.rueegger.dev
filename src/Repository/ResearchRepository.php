@@ -13,16 +13,22 @@ final class ResearchRepository
     {
     }
 
-    /** @return array{research: Research, updated_at: string}|null */
+    public const LOOT_CHOICES = [50, 60];
+
+    /** @return array{research: Research, loot_percent: ?int, updated_at: string}|null */
     public function forUser(int $userId): ?array
     {
         $row = $this->db->one('SELECT * FROM user_research WHERE user_id = ?', [$userId]);
-        return $row === null ? null : ['research' => Research::fromArray($row), 'updated_at' => (string) $row['updated_at']];
+        return $row === null ? null : [
+            'research' => Research::fromArray($row),
+            'loot_percent' => $row['loot_percent'] === null ? null : (int) $row['loot_percent'],
+            'updated_at' => (string) $row['updated_at'],
+        ];
     }
 
-    public function save(int $userId, Research $research): void
+    public function save(int $userId, Research $research, ?int $lootPercent = null): void
     {
-        $values = $research->toArray();
+        $values = $research->toArray() + ['loot_percent' => $lootPercent];
         $columns = array_keys($values);
         $this->db->run(
             'INSERT INTO user_research (user_id, ' . implode(', ', $columns) . ', updated_at)

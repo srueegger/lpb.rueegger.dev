@@ -31,14 +31,14 @@ $groupNotes = [
 ];
 ?>
 <div class="logbook">
-    <h1>Meine Forschung</h1>
+    <h1>Mein Profil</h1>
 
     <?php if ($welcome): ?>
         <div class="welcome">
             <h2>Willkommen an Bord</h2>
-            <p>Trag einmal deine Forschungsstufen ein. Damit rechnet die Datenbank für dich aus, wie viele
-                Spionagesonden du brauchst, wie schnell deine Schiffe sind und wie ein Angriff ungefähr ausgeht.
-                Die Stufen findest du im Spiel unter Forschung.</p>
+            <p>Trag einmal deine Forschungsstufen und deinen üblichen Beuteanteil ein. Damit rechnet die Datenbank
+                für dich aus, wie viele Spionagesonden und Frachter du brauchst, wie schnell deine Schiffe sind und wie
+                ein Angriff ungefähr ausgeht. Die Stufen findest du im Spiel unter Forschung.</p>
         </div>
     <?php endif; ?>
 
@@ -78,8 +78,29 @@ $groupNotes = [
             </section>
         <?php endforeach; ?>
 
+        <section class="ledger-group">
+            <header class="ledger-head">
+                <h2>Raubzüge</h2>
+                <p>Wird im Frachter-Rechner und in der Kampfschätzung vorausgewählt.</p>
+            </header>
+            <div class="ledger-row">
+                <div class="ledger-label">
+                    <span class="ledger-name" id="loot-label">Beuteanteil</span>
+                    <span class="ledger-hint">Wie viel der Ressourcen eines Ziels du normalerweise mitnehmen kannst.</span>
+                </div>
+                <div class="segmented" role="radiogroup" aria-labelledby="loot-label">
+                    <?php foreach ($lootChoices as $choice): ?>
+                        <label class="segment">
+                            <input type="radio" name="loot_percent" value="<?= e($choice) ?>"<?= $lootPercent === $choice ? ' checked' : '' ?>>
+                            <span><?= e($choice) ?> %</span>
+                        </label>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        </section>
+
         <div class="ledger-actions">
-            <button class="button primary" type="submit">Forschung speichern</button>
+            <button class="button primary" type="submit">Profil speichern</button>
             <?php if ($updatedAt !== null): ?>
                 <span class="meta">Zuletzt gespeichert <?= age_badge($updatedAt) ?></span>
             <?php endif; ?>
