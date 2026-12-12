@@ -8,8 +8,8 @@ namespace App\Game;
  * Ships and defenses with their base values from the Void Pioneers wiki
  * (https://voidpioneers.miraheze.org/wiki/Ships and /wiki/Defense).
  *
- * German names are taken from spy reports where known; the others are best guesses
- * and the English names are accepted as aliases.
+ * German names follow the in-game tech tree. English names and common short forms
+ * are accepted as aliases. "Großer Schildgenerator" is shown in Swiss spelling.
  */
 final class UnitCatalog
 {
@@ -41,15 +41,15 @@ final class UnitCatalog
             new Unit('frigate', 'Fregatte', true, 2_475, 260, 9_000, 10_000, 100, 2.52, 'impulse', ['Frigate']),
             new Unit('destroyer', 'Zerstörer', true, 3_250, 300, 26_000, 15_000, 800, 7.92, 'impulse', ['Destroyer']),
             new Unit('battleship', 'Schlachtschiff', true, 4_400, 900, 60_000, 10_000, 1_500, 9.63, 'hyperspace', ['Battleship', 'Schlachter']),
-            new Unit('cruiser', 'Imperialer Kreuzer', true, 6_200, 1_500, 110_000, 8_000, 2_000, 20.25, 'hyperspace', ['Imperial Cruiser', 'Imperiumskreuzer']),
+            new Unit('cruiser', 'Imperialkreuzer', true, 6_200, 1_500, 110_000, 8_000, 2_000, 20.25, 'hyperspace', ['Imperial Cruiser', 'Imperialer Kreuzer', 'Imps']),
             new Unit('mothership', 'Mutterschiff', true, 18_000, 50_000, 5_000_000, 5_000, 1_000_000, 36, 'hyperspace', ['Mothership']),
-            new Unit('terror', 'Terror-Drohne', true, 1_800, 0, 1_200, 18_000, 50, 0.3, 'hyperspace', ['Terror Drone', 'Terrordrohne']),
+            new Unit('terror', 'Terrordrohne', true, 1_800, 0, 1_200, 18_000, 50, 0.3, 'hyperspace', ['Terror Drone', 'Terror-Drohne']),
             new Unit('spyprobe', 'Spionagesonde', true, 0, 0, 1_000, 750_000, 5, 0, 'drive', ['Spy Probe']),
             new Unit('longprobe', 'Langstreckensonde', true, 0, 0, 12_000, 50_000, 10, 0.02, 'drive', ['Long-Range Probe']),
-            new Unit('colony', 'Kolonieschiff', true, 150, 300, 30_000, 2_500, 7_500, 216, 'impulse', ['Colony Ship']),
+            new Unit('colony', 'Siedlungsschiff', true, 150, 300, 30_000, 2_500, 7_500, 216, 'impulse', ['Colony Ship', 'Kolonieschiff']),
             new Unit('voyager', 'Voyager', true, 0, 2_000, 200_000, 5_000, 15_000, 72, 'hyperspace', []),
             new Unit('recycler', 'Recycler', true, 150, 100, 18_000, 7_000, 25_000, 23.6, 'drive', []),
-            new Unit('megarecycler', 'Mega-Recycler', true, 120, 1_000, 150_000, 9_000, 250_000, 18.6, 'impulse', ['Mega Recycler']),
+            new Unit('megarecycler', 'Megarecycler', true, 120, 1_000, 150_000, 9_000, 250_000, 18.6, 'impulse', ['Mega Recycler', 'Mega-Recycler']),
             new Unit('solarsat', 'Solarsatellit', true, 0, 0, 2_000, 0, 0, 0, null, ['Solar Satellite']),
 
             new Unit('laser', 'Lasergeschütz', false, 660, 80, 2_000, aliases: ['Laser Cannon']),

@@ -54,4 +54,24 @@ final class UnitCatalogTest extends TestCase
             $research->toArray()
         );
     }
+
+    public function testAllTechTreeNamesResolve(): void
+    {
+        $catalog = new UnitCatalog();
+        $names = [
+            'Frachtschiff CS-5', 'Korvette', 'Zerstörer', 'Spionagesonde', 'Solarsatellit', 'Recycler', 'Siedlungsschiff',
+            'Frachtschiff CS-25', 'Fregatte', 'Schlachtschiff', 'Mutterschiff', 'Terrordrohne', 'Megarecycler', 'Voyager',
+            'Frachtschiff CS-250', 'Imperialkreuzer', 'Langstreckensonde',
+            'Flak', 'Lasergeschütz', 'Ionengeschütz', 'Teslaspule', 'Kleiner Schildgenerator',
+            'Gattlinggeschütz', 'Laserphalanx', 'EMP', 'Teslakugelwerfer', 'Großer Schildgenerator',
+        ];
+
+        foreach ($names as $name) {
+            self::assertNotNull($catalog->findByName($name), $name);
+        }
+        self::assertCount(17, $catalog->ships());
+        self::assertCount(10, $catalog->defenses());
+        self::assertSame('Siedlungsschiff', $catalog->get('colony')?->name);
+        self::assertSame('Imperialkreuzer', $catalog->get('cruiser')?->name);
+    }
 }

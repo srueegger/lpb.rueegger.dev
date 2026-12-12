@@ -60,8 +60,9 @@ Hyperraumantrieb. Solange nichts eingetragen ist, erscheint oben ein Hinweis.
   zusätzlich, das Ergebnis ist eine Schätzung.
 
 Die Grundwerte stammen aus dem [Void Pioneers Wiki](https://voidpioneers.miraheze.org/wiki/Ships) und stehen in
-`src/Game/UnitCatalog.php`. Deutsche Namen, die noch in keinem Bericht vorkamen (z.B. Schlachtschiff,
-Imperialer Kreuzer), sind Annahmen und können dort ergänzt werden.
+`src/Game/UnitCatalog.php`. Die deutschen Namen von Gebäuden, Forschungen, Schiffen und Verteidigung folgen dem
+Techtree im Spiel (`src/Report/KnownItems.php`). Taucht ein Name auf, der dort fehlt, wird er trotzdem gespeichert
+und in der Vorschau als «nicht erkannt» markiert.
 
 ## Voraussetzungen
 

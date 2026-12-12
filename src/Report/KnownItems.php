@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Report;
 
 /**
- * Item names seen in real reports. Anything else is still stored, but flagged
+ * Item names from the in-game tech tree. Anything else is still stored, but flagged
  * in the preview so members notice new buildings, ships or typos.
  */
 final class KnownItems
@@ -13,18 +13,30 @@ final class KnownItems
     private const ITEMS = [
         'resources' => ['Metall', 'Kristall', 'Tritium', 'Energie'],
         'buildings' => [
-            'Solaranlage', 'Geo-Kraftwerk', 'Metallmine', 'Kristallmine', 'Tritiumsynthesizer',
-            'Raumschiffwerft', 'Produktionsanlage', 'Forschungslabor', 'Handelsposten',
+            'Metallmine', 'Kristallmine', 'Tritiumsynthesizer',
+            'Solaranlage', 'Geo-Kraftwerk', 'Windkraftwerk',
+            'Raumschiffwerft', 'Forschungslabor', 'Universität',
+            'Produktionsanlage', 'Androidenfabrik', 'Industriekomplex',
+            'Handelsposten', 'Recyclinganlage',
         ],
         'fleet' => [
-            'Frachtschiff CS-25', 'Frachtschiff CS-250', 'Korvette', 'Fregatte', 'Zerstörer',
-            'Spionagesonde', 'Langstreckensonde', 'Solarsatellit',
+            'Frachtschiff CS-5', 'Frachtschiff CS-25', 'Frachtschiff CS-250',
+            'Korvette', 'Fregatte', 'Zerstörer', 'Schlachtschiff', 'Imperialkreuzer', 'Mutterschiff',
+            'Spionagesonde', 'Terrordrohne', 'Langstreckensonde', 'Solarsatellit',
+            'Recycler', 'Megarecycler', 'Siedlungsschiff', 'Voyager',
         ],
-        'defense' => ['Kleiner Schildgenerator', 'Flak', 'Gattlinggeschütz', 'Lasergeschütz', 'Ionengeschütz'],
+        'defense' => [
+            'Flak', 'Gattlinggeschütz', 'Lasergeschütz', 'Laserphalanx', 'Ionengeschütz', 'EMP',
+            'Teslaspule', 'Teslakugelwerfer', 'Kleiner Schildgenerator', 'Großer Schildgenerator',
+            'Grosser Schildgenerator',
+        ],
         'research' => [
-            'Ökologie', 'Waffensysteme', 'Triebwerktechnik', 'Statik', 'Spionagetechnik', 'Schildsysteme',
-            'Robotik', 'Navigationstechnik', 'Materialforschung', 'Lasertechnik', 'Ionentechnik',
-            'Impulstriebwerk', 'Geologie', 'Energiesysteme', 'Astronomie',
+            'Spionagetechnik', 'Astronomie', 'Navigationstechnik', 'Meteoritenforschung', 'Reliktanalyse',
+            'Statik', 'Robotik', 'Ökologie', 'Geologie',
+            'Waffensysteme', 'Schildsysteme', 'Materialforschung',
+            'Triebwerktechnik', 'Impulstriebwerk', 'Hyperraumantrieb', 'Hyperraumtechnik',
+            'Energiesysteme', 'Lasertechnik', 'Ionentechnik', 'Plasmatechnik',
+            'Terraforming', 'Wurmlochsensor',
         ],
         'activity' => [
             'Eingehende Aktivität', 'Ausgehende Aktivität', 'Eingehende Logistik', 'Eingehende Kampfbewegungen',
