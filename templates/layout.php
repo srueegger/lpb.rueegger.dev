@@ -20,8 +20,8 @@ $nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title><?= e(($title ?? '') !== '' ? $title . ' · ' : '') ?>LPB Allianzdatenbank</title>
-    <link rel="stylesheet" href="/assets/app.css?v=14">
-    <script src="/assets/app.js?v=6" defer></script>
+    <link rel="stylesheet" href="/assets/app.css?v=15">
+    <script src="/assets/app.js?v=7" defer></script>
 </head>
 <body>
 <header class="topbar">
@@ -70,6 +70,28 @@ $nav = [
 </main>
 <footer class="footer">
     LPB · Lustige Piratenbande · Nur für Allianzmitglieder.
+    <?php if ($changelog !== []): ?>
+        <button type="button" class="version-link" data-open-dialog="changelog" aria-haspopup="dialog">Version <?= e($changelog[0]['version']) ?></button>
+    <?php endif; ?>
 </footer>
+<?php if ($changelog !== []): ?>
+<dialog id="changelog" class="dialog" aria-labelledby="changelog-title">
+    <div class="dialog-head">
+        <h2 id="changelog-title">Was ist neu?</h2>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="Schliessen">×</button>
+    </div>
+    <div class="dialog-body">
+        <?php foreach ($changelog as $i => $release): ?>
+            <section class="release<?= $i === 0 ? ' release-current' : '' ?>">
+                <h3>Version <?= e($release['version']) ?><?php if ($release['date'] !== null): ?> <span class="muted"><?= e($release['date']) ?></span><?php endif; ?></h3>
+                <ul>
+                    <?php foreach ($release['items'] as $item): ?><li><?= e($item) ?></li><?php endforeach; ?>
+                </ul>
+            </section>
+        <?php endforeach; ?>
+        <?php if ($revision !== null): ?><p class="meta">Build <?= e($revision) ?></p><?php endif; ?>
+    </div>
+</dialog>
+<?php endif; ?>
 </body>
 </html>

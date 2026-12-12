@@ -244,3 +244,35 @@ document.addEventListener('click', (event) => {
         updateEffect(input);
     }
 });
+
+// Dialogs: buttons with data-open-dialog="id" open a <dialog>; close button, Escape and backdrop click close it.
+const closeDialog = (dialog) => {
+    if (!dialog.open || dialog.classList.contains('is-closing')) {
+        return;
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        dialog.close();
+        return;
+    }
+    dialog.classList.add('is-closing');
+    dialog.addEventListener('animationend', () => {
+        dialog.classList.remove('is-closing');
+        dialog.close();
+    }, { once: true });
+};
+document.querySelectorAll('[data-open-dialog]').forEach((button) => {
+    const dialog = document.getElementById(button.dataset.openDialog);
+    if (!(dialog instanceof HTMLDialogElement)) {
+        return;
+    }
+    button.addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        closeDialog(dialog);
+    });
+    dialog.addEventListener('click', (event) => {
+        if (event.target === dialog || event.target.closest('[data-close-dialog]')) {
+            closeDialog(dialog);
+        }
+    });
+});

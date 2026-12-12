@@ -1,0 +1,38 @@
+# Changelog
+
+Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
+
+## 1.3.0 (12.12.2026)
+
+- Eigene Forschung: Waffensysteme, Schildsysteme, Materialforschung, Spionagetechnik und alle drei Antriebe eintragen
+- Beim ersten Login führt die Datenbank auf «Meine Forschung»
+- Sonden-Rechner auf jeder Planetenseite
+- Übersicht aller Schiffe und Verteidigungsanlagen mit deinen Werten
+- Kampf schätzen gegen einen bekannten Planeten
+- Namen von Gebäuden, Forschungen, Schiffen und Verteidigung wie im Spiel
+- Forschungsseite neu gestaltet
+- Versionsnummer mit Changelog im Footer
+
+## 1.2.0 (12.12.2026)
+
+- Neues Erscheinungsbild: Messing auf Graphit statt Blau
+- Logo mit Piratenflagge
+- Menü für das Handy
+- Suchfeld in voller Breite mit Vorschlägen für Spieler und Allianzen
+
+## 1.1.0 (12.12.2026)
+
+- Diplomatie pro Allianz mit Warnhinweis bei Verbündeten und NAP-Partnern
+- Frachter-Rechner für die Beute
+- Anomalien mit Ablaufzeit
+- Galaxiekarte nach System
+- Optionale Meldung neuer Berichte im Discord-Kanal
+
+## 1.0.0 (12.12.2026)
+
+- Anmeldung über Discord mit Prüfung der LPB-Rolle
+- Spionageberichte einfügen, Vorschau und Speichern
+- Suche nach Spieler, Allianz und Koordinaten
+- Spieler-, Planeten- und Allianzseiten mit Verlauf und Aktualität
+- Status und Notizen mit «geändert von … am …»
+- Neueste Berichte und Audit-Log

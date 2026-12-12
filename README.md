@@ -102,6 +102,9 @@ und in der Vorschau als «nicht erkannt» markiert.
 
 ## Aktualisieren (Deploy)
 
+Vor einem Deploy mit neuen Funktionen einen Eintrag zuoberst in `CHANGELOG.md` ergänzen. Die oberste Version
+erscheint im Footer, ein Klick darauf zeigt den Changelog.
+
 Auf dem Server ist kein Composer nötig. Das Skript baut den committeten Stand lokal (ohne Entwicklungspakete),
 überträgt ihn per rsync und führt die Migrationen aus. `.env` und `storage/` auf dem Server bleiben unangetastet.
 

@@ -41,6 +41,7 @@ use App\Repository\RateLimiter;
 use App\Repository\ReportRepository;
 use App\Repository\UserRepository;
 use App\Service\DiscordWebhook;
+use App\Support\Changelog;
 use App\Service\FreighterCalculator;
 use App\Service\PlanetIntel;
 use App\Service\ReportImporter;
@@ -93,6 +94,9 @@ final class App
         $this->view->share('currentUser', null);
         $this->view->share('currentPath', '/');
         $this->view->share('myResearch', null);
+        $this->view->share('changelog', Changelog::fromFile($rootDir . '/CHANGELOG.md'));
+        $revision = is_file($rootDir . '/REVISION') ? trim((string) file_get_contents($rootDir . '/REVISION')) : null;
+        $this->view->share('revision', $revision);
         $this->importer = new ReportImporter(
             $this->db, $config, $this->players, $this->planets, $this->alliances, $this->reports, $this->audit
         );
