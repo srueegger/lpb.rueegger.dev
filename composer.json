@@ -13,16 +13,25 @@
         "phpunit/phpunit": "^11.0 || ^12.0"
     },
     "autoload": {
-        "psr-4": { "App\\": "src/" }
+        "psr-4": {
+            "App\\": "src/"
+        },
+        "files": [
+            "src/helpers.php"
+        ]
     },
     "autoload-dev": {
-        "psr-4": { "Tests\\": "tests/" }
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
     },
     "scripts": {
         "test": "phpunit"
     },
     "config": {
         "sort-packages": true,
-        "platform": { "php": "8.3.0" }
+        "platform": {
+            "php": "8.3.0"
+        }
     }
 }

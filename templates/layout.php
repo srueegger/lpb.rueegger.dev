@@ -1,0 +1,58 @@
+<?php
+/** @var string $content */
+/** @var ?string $title */
+/** @var ?array $currentUser */
+/** @var string $currentPath */
+$flashes = App\Core\Session::takeFlashes();
+$nav = [
+    '/' => 'Übersicht',
+    '/reports/new' => 'Bericht einfügen',
+    '/reports' => 'Neueste Berichte',
+    '/alliances' => 'Allianzen',
+];
+?><!DOCTYPE html>
+<html lang="de-CH">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title><?= e(($title ?? '') !== '' ? $title . ' · ' : '') ?>LPB Allianzdatenbank</title>
+    <link rel="stylesheet" href="/assets/app.css?v=1">
+    <script src="/assets/app.js?v=1" defer></script>
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">LPB</span> Allianzdatenbank</a>
+    <?php if ($currentUser !== null): ?>
+        <form class="topsearch" action="/search" method="get" role="search">
+            <input type="search" name="q" placeholder="Spieler, Allianz oder 70:46:3" aria-label="Suche"
+                   value="<?= e($_GET['q'] ?? '') ?>">
+        </form>
+        <nav class="mainnav">
+            <?php foreach ($nav as $href => $label): ?>
+                <a href="<?= e($href) ?>"<?= $currentPath === $href ? ' class="active"' : '' ?>><?= e($label) ?></a>
+            <?php endforeach; ?>
+            <?php if (!empty($currentUser['is_admin'])): ?>
+                <a href="/admin/users"<?= str_starts_with($currentPath, '/admin') ? ' class="active"' : '' ?>>Admin</a>
+            <?php endif; ?>
+        </nav>
+        <div class="userbox">
+            <?php if (!empty($currentUser['avatar'])): ?>
+                <img class="avatar" alt="" src="https://cdn.discordapp.com/avatars/<?= e($currentUser['discord_id']) ?>/<?= e($currentUser['avatar']) ?>.png?size=64">
+            <?php endif; ?>
+            <span><?= e(user_name($currentUser['display_name'], $currentUser['username'])) ?></span>
+            <form action="/logout" method="post"><?= csrf_field() ?><button class="link" type="submit">Abmelden</button></form>
+        </div>
+    <?php endif; ?>
+</header>
+<main class="container">
+    <?php foreach ($flashes as $flash): ?>
+        <div class="flash flash-<?= e($flash['type']) ?>"><?= e($flash['message']) ?></div>
+    <?php endforeach; ?>
+    <?= $content ?>
+</main>
+<footer class="footer">
+    LPB · Lustige Piratenbande · Nur für Allianzmitglieder.
+</footer>
+</body>
+</html>

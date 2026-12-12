@@ -1,0 +1,113 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Template helpers. All output must go through e() unless it is trusted markup produced here.
+ */
+
+use App\Core\Csrf;
+use App\Support\Age;
+
+function e(mixed $value): string
+{
+    return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+function csrf_field(): string
+{
+    return '<input type="hidden" name="_csrf" value="' . e(Csrf::token()) . '">';
+}
+
+function utc_to_local(?string $utc): ?DateTimeImmutable
+{
+    if ($utc === null || $utc === '') {
+        return null;
+    }
+    return (new DateTimeImmutable($utc, new DateTimeZone('UTC')))->setTimezone(new DateTimeZone('Europe/Zurich'));
+}
+
+function fmt_datetime(?string $utc, bool $seconds = false): string
+{
+    $date = utc_to_local($utc);
+    return $date === null ? '–' : $date->format($seconds ? 'd.m.Y, H:i:s' : 'd.m.Y, H:i');
+}
+
+/** Relative age badge with colour: green < 24 h, yellow up to 3 days, red older. */
+function age_badge(?string $utc, string $prefix = ''): string
+{
+    $date = utc_to_local($utc);
+    if ($date === null) {
+        return '<span class="age age-none">unbekannt</span>';
+    }
+    $age = Age::between($date, new DateTimeImmutable('now'));
+    return sprintf(
+        '<span class="age age-%s" title="%s">%s%s</span>',
+        e($age->level),
+        e($date->format('d.m.Y, H:i:s')),
+        e($prefix),
+        e($age->text)
+    );
+}
+
+function fmt_number(int|string|null $value): string
+{
+    return $value === null || $value === '' ? '–' : number_format((int) $value, 0, ',', '.');
+}
+
+/** @param array<string, mixed> $row with galaxy, sys_x, sys_y, position */
+function coords(array $row, bool $withGalaxy = false): string
+{
+    $text = sprintf('%d:%d:%d', $row['sys_x'], $row['sys_y'], $row['position']);
+    return $withGalaxy ? sprintf('G%d · %s', $row['galaxy'], $text) : $text;
+}
+
+function user_name(?string $display, ?string $username): string
+{
+    return (string) ($display ?: $username ?: 'unbekannt');
+}
+
+/** "geändert von … am …" line. */
+function changed_by(?string $updatedAt, ?string $display, ?string $username): string
+{
+    if ($updatedAt === null) {
+        return '';
+    }
+    return sprintf(
+        '<p class="meta">Geändert von %s am %s %s</p>',
+        e(user_name($display, $username)),
+        e(fmt_datetime($updatedAt)),
+        age_badge($updatedAt)
+    );
+}
+
+function player_status_label(?string $status): string
+{
+    return $status === null ? 'unbekannt' : (App\Repository\PlayerRepository::STATUSES[$status] ?? $status);
+}
+
+function status_badge(?string $status): string
+{
+    return sprintf('<span class="status status-%s">%s</span>', e($status ?? 'unknown'), e(player_status_label($status)));
+}
+
+function section_state_label(?string $state): string
+{
+    return match ($state) {
+        'visible' => 'sichtbar',
+        'empty' => 'leer (nichts vorhanden)',
+        'not_visible' => 'nicht sichtbar',
+        default => 'unbekannt',
+    };
+}
+
+/** @param array<string, mixed> $value row from report_values */
+function report_value_text(array $value): string
+{
+    return match ($value['value_kind']) {
+        'level' => 'Stufe ' . (int) $value['value_num'],
+        'amount' => fmt_number($value['value_num']),
+        'none' => '–',
+        default => (string) $value['value_raw'],
+    };
+}

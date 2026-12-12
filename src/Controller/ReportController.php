@@ -1,0 +1,121 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Controller;
+
+use App\Core\Request;
+use App\Core\Response;
+use App\Report\ParseException;
+use App\Report\ParsedReport;
+
+final class ReportController extends Controller
+{
+    private const MAX_LENGTH = 50_000;
+    private const PASTE_LIMIT = 60;
+    private const PASTE_WINDOW = 600;
+    private const PER_PAGE = 50;
+
+    public function index(Request $request): Response
+    {
+        $page = max(1, (int) $request->query('page', '1'));
+        $total = $this->app->reports->count();
+        return $this->render('reports/index', [
+            'title' => 'Neueste Berichte',
+            'reports' => $this->app->reports->latest(self::PER_PAGE, ($page - 1) * self::PER_PAGE),
+            'page' => $page,
+            'pages' => max(1, (int) ceil($total / self::PER_PAGE)),
+            'total' => $total,
+        ]);
+    }
+
+    public function create(Request $request): Response
+    {
+        return $this->render('reports/new', ['title' => 'Bericht einfügen', 'text' => '', 'error' => null]);
+    }
+
+    public function preview(Request $request): Response
+    {
+        $text = $request->input('report');
+        $userId = $this->app->userId();
+        if (!$this->app->rateLimiter->attempt('paste:' . $userId, self::PASTE_LIMIT, self::PASTE_WINDOW)) {
+            return $this->render('reports/new', [
+                'title' => 'Bericht einfügen',
+                'text' => $text,
+                'error' => 'Zu viele Berichte in kurzer Zeit. Bitte warte ein paar Minuten.',
+            ], 429);
+        }
+        $result = $this->parse($text);
+        if (is_string($result)) {
+            return $this->render('reports/new', ['title' => 'Bericht einfügen', 'text' => $text, 'error' => $result], 422);
+        }
+
+        $inspection = $this->app->importer->inspect($result);
+        return $this->render('reports/preview', [
+            'title' => 'Vorschau',
+            'report' => $result,
+            'text' => $text,
+            'galaxy' => $this->app->importer->galaxyOf($result),
+            'inspection' => $inspection,
+            'allianceTags' => $this->app->alliances->allTags(),
+        ]);
+    }
+
+    public function save(Request $request): Response
+    {
+        $text = $request->input('report');
+        $result = $this->parse($text);
+        if (is_string($result)) {
+            return $this->render('reports/new', ['title' => 'Bericht einfügen', 'text' => $text, 'error' => $result], 422);
+        }
+        $tag = self::clean($request->input('alliance_tag'), 20);
+        $saved = $this->app->importer->save($result, $text, $tag, $this->app->userId());
+
+        if ($saved['duplicate']) {
+            return $this->redirect(
+                '/reports/' . $saved['report_id'],
+                'Dieser Bericht war schon gespeichert (gleicher Planet und gleiche Zeit). Er wurde nicht doppelt angelegt.',
+                'info'
+            );
+        }
+        return $this->redirect('/reports/' . $saved['report_id'], 'Bericht gespeichert.');
+    }
+
+    public function show(Request $request, string $id): Response
+    {
+        $report = $this->orNotFound($this->app->reports->find((int) $id), 'Bericht nicht gefunden.');
+        $reportId = (int) $report['id'];
+        return $this->render('reports/show', [
+            'title' => 'Bericht ' . $report['player_name'],
+            'report' => $report,
+            'sections' => $this->app->reports->sections([$reportId])[$reportId],
+            'values' => $this->app->reports->values([$reportId])[$reportId],
+        ]);
+    }
+
+    public function delete(Request $request, string $id): Response
+    {
+        $userId = $this->app->requireAdmin();
+        $report = $this->orNotFound($this->app->reports->find((int) $id), 'Bericht nicht gefunden.');
+        $this->app->reports->delete((int) $report['id']);
+        $this->app->audit->record($userId, 'delete', 'report', (int) $report['id'], [
+            'player' => $report['player_name'],
+            'coords' => coords($report),
+            'reported_at' => $report['reported_at'],
+        ]);
+        return $this->redirect('/planets/' . $report['planet_id'], 'Bericht gelöscht.');
+    }
+
+    /** @return ParsedReport|string the parsed report or an error message */
+    private function parse(string $text): ParsedReport|string
+    {
+        if (mb_strlen($text) > self::MAX_LENGTH) {
+            return 'Der Text ist zu lang. Bitte füge nur einen einzelnen Bericht ein.';
+        }
+        try {
+            return $this->app->parser->parse($text);
+        } catch (ParseException $e) {
+            return $e->getMessage();
+        }
+    }
+}
