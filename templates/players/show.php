@@ -46,6 +46,7 @@ $isAdmin = !empty($currentUser['is_admin']);
         <h3 class="planet-title"><a class="coords" href="/planets/<?= e($pl['id']) ?>"><?= e(coords($pl)) ?></a>
             <?= $pl['name'] ? e($pl['name']) : '' ?>
             <?php if ($pl['note']): ?><span class="note-inline"><?= e($pl['note']) ?></span><?php endif; ?>
+            <span class="planet-title-link"><?= game_system_link((int) $pl['galaxy'], (int) $pl['sys_x'], (int) $pl['sys_y']) ?></span>
         </h3>
         <?= $view->partial('partials/planet_intel', [
             'planet' => $pl,

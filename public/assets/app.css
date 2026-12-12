@@ -612,3 +612,4 @@ td.gain { color: var(--green); }
 .pstat-inactive, .pstat-farmed { color: var(--brass); }
 .pstat-vacation, .pstat-newbie { color: var(--slate); }
 h1 .pstat { font-family: var(--sans); font-size: .6em; vertical-align: middle; }
+.planet-title-link { margin-left: auto; font-family: var(--sans); font-size: .88rem; font-weight: 400; }
