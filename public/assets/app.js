@@ -19,7 +19,14 @@ document.addEventListener('input', (event) => {
     box.querySelector('.loot-amount').textContent = formatNumber(loot);
     box.querySelectorAll('[data-capacity]').forEach((item) => {
         const count = Math.ceil(loot / parseInt(item.dataset.capacity, 10));
-        item.querySelector('.ship-count').textContent = formatNumber(count);
+        const target = item.querySelector('.ship-count');
+        const text = formatNumber(count);
+        if (target.textContent !== text) {
+            target.textContent = text;
+            target.classList.remove('bump');
+            void target.offsetWidth; // restart the animation
+            target.classList.add('bump');
+        }
     });
 });
 
@@ -147,4 +154,38 @@ document.querySelectorAll('input[data-suggest]').forEach((input) => {
             close();
         }
     });
+});
+
+// Top bar shadow once the page is scrolled.
+const topbar = document.querySelector('.topbar');
+if (topbar) {
+    const onScroll = () => topbar.classList.toggle('scrolled', window.scrollY > 4);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+}
+
+// Success and info messages fade out after a few seconds.
+document.querySelectorAll('.container > .flash-success, .container > .flash-info').forEach((flash) => {
+    setTimeout(() => {
+        flash.classList.add('is-leaving');
+        flash.addEventListener('transitionend', () => flash.remove(), { once: true });
+    }, 4500);
+});
+
+// Submit buttons show a spinner while the request runs (after a possible confirm dialog).
+document.addEventListener('submit', (event) => {
+    if (event.defaultPrevented) {
+        return;
+    }
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || form.method.toLowerCase() !== 'post') {
+        return;
+    }
+    const button = event.submitter ?? form.querySelector('button[type="submit"]');
+    if (button?.classList.contains('button')) {
+        requestAnimationFrame(() => button.classList.add('is-loading'));
+    }
+});
+window.addEventListener('pageshow', () => {
+    document.querySelectorAll('.button.is-loading').forEach((b) => b.classList.remove('is-loading'));
 });

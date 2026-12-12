@@ -18,13 +18,13 @@ $nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title><?= e(($title ?? '') !== '' ? $title . ' · ' : '') ?>LPB Allianzdatenbank</title>
-    <link rel="stylesheet" href="/assets/app.css?v=6">
-    <script src="/assets/app.js?v=3" defer></script>
+    <link rel="stylesheet" href="/assets/app.css?v=7">
+    <script src="/assets/app.js?v=4" defer></script>
 </head>
 <body>
 <header class="topbar">
 <div class="topbar-inner">
-    <a class="brand" href="/"><span class="brand-mark">LPB</span> Allianzdatenbank</a>
+    <a class="brand" href="/" aria-label="LPB Allianzdatenbank, zur Übersicht" title="LPB Allianzdatenbank"><span class="brand-mark">LPB</span><span class="brand-flag" aria-hidden="true">🏴‍☠️</span></a>
     <?php if ($currentUser !== null): ?>
         <form class="topsearch" action="/search" method="get" role="search">
             <input type="search" name="q" placeholder="Suche nach Spieler, Allianz oder Koordinaten (z.B. Artos, IW, 70:46, 70:46:3)" aria-label="Suche" data-suggest autocomplete="off"
