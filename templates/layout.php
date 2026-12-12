@@ -18,7 +18,7 @@ $nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title><?= e(($title ?? '') !== '' ? $title . ' · ' : '') ?>LPB Allianzdatenbank</title>
-    <link rel="stylesheet" href="/assets/app.css?v=5">
+    <link rel="stylesheet" href="/assets/app.css?v=6">
     <script src="/assets/app.js?v=3" defer></script>
 </head>
 <body>
@@ -27,7 +27,7 @@ $nav = [
     <a class="brand" href="/"><span class="brand-mark">LPB</span> Allianzdatenbank</a>
     <?php if ($currentUser !== null): ?>
         <form class="topsearch" action="/search" method="get" role="search">
-            <input type="search" name="q" placeholder="Spieler, Allianz, 70:46:3" aria-label="Suche" data-suggest autocomplete="off"
+            <input type="search" name="q" placeholder="Suche nach Spieler, Allianz oder Koordinaten (z.B. Artos, IW, 70:46, 70:46:3)" aria-label="Suche" data-suggest autocomplete="off"
                    value="<?= e($_GET['q'] ?? '') ?>">
         </form>
         <nav class="mainnav">

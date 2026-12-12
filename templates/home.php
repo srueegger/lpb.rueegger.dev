@@ -1,11 +1,4 @@
 <section class="hero">
-    <form action="/search" method="get" class="bigsearch" role="search">
-        <label for="q">Suche nach Spieler, Allianz oder Koordinaten</label>
-        <div class="row">
-            <input id="q" type="search" name="q" data-suggest autocomplete="off" placeholder="z.B. Artos, IW, 70:46 oder 70:46:3" autofocus>
-            <button class="button primary" type="submit">Suchen</button>
-        </div>
-    </form>
     <a class="button primary big" href="/reports/new">Spionagebericht einfügen</a>
 </section>
 
