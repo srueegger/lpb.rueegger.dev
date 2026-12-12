@@ -16,4 +16,18 @@ final class ReportValue
         public readonly bool $known,
     ) {
     }
+
+    /**
+     * Individual levels of a level value; multi-mines have one per strand ("Stufe 28/28/27").
+     *
+     * @return list<int>
+     */
+    public function levels(): array
+    {
+        if ($this->kind !== ValueKind::Level || $this->raw === null) {
+            return [];
+        }
+        preg_match_all('/\d+/', $this->raw, $matches);
+        return array_map('intval', $matches[0]);
+    }
 }

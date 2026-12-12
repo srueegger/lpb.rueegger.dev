@@ -341,4 +341,65 @@ final class SpyReportParserTest extends TestCase
         self::assertNull($report->spyTechOwn);
         self::assertNull($report->spyTechTarget);
     }
+
+    public function testSharedReportHeaderLinesAreIgnored(): void
+    {
+        $report = $this->parseFixture('report_shared');
+
+        self::assertSame('Cellex', $report->playerName);
+        self::assertSame([49, 34, 9], [$report->sysX, $report->sysY, $report->position]);
+        self::assertSame('2026-12-11 05:58:42', $report->reportedAt->format('Y-m-d H:i:s'));
+        self::assertSame([], $report->valuesFor(Section::Other));
+        self::assertSame([], $report->unknownValues());
+        self::assertSame([], $report->warnings);
+    }
+
+    public function testDefenseLineWithShotDownProbes(): void
+    {
+        $report = $this->parseFixture('report_shared');
+
+        self::assertSame(96, $report->defensePercent);
+        self::assertSame(10, $report->probesLost);
+        self::assertSame(32, $report->probesSent);
+        self::assertSame(15, $report->spyTechOwn);
+        self::assertSame(16, $report->spyTechTarget);
+    }
+
+    public function testOwnReportHasNoProbeNumbers(): void
+    {
+        $report = $this->parseFixture('report_full');
+
+        self::assertNull($report->probesLost);
+        self::assertNull($report->probesSent);
+    }
+
+    public function testMultiStrandLevels(): void
+    {
+        $report = $this->parseFixture('report_shared');
+
+        $wind = $report->value(Section::Buildings, 'Windkraftwerk');
+        self::assertNotNull($wind);
+        self::assertSame(ValueKind::Level, $wind->kind);
+        self::assertSame(28, $wind->number);
+        self::assertSame([28, 28, 27], $wind->levels());
+        self::assertSame('Stufe 28/28/27', $wind->raw);
+
+        $mine = $report->value(Section::Buildings, 'Metallmine');
+        self::assertSame([26, 26, 25], $mine?->levels());
+        self::assertSame([12], $report->value(Section::Buildings, 'Raumschiffwerft')?->levels());
+        self::assertCount(10, $report->valuesFor(Section::Buildings));
+    }
+
+    public function testSharedReportFleetAndDefense(): void
+    {
+        $report = $this->parseFixture('report_shared');
+
+        self::assertSame(29670, $report->value(Section::Fleet, 'Terrordrohne')?->number);
+        self::assertSame(2160, $report->value(Section::Fleet, 'Zerstörer')?->number);
+        self::assertCount(10, $report->valuesFor(Section::Fleet));
+        self::assertSame(2, $report->value(Section::Defense, 'Großer Schildgenerator')?->number);
+        self::assertSame(SectionState::NotVisible, $report->sectionState(Section::Research));
+        self::assertSame(19525181, $report->value(Section::Resources, 'Metall')?->number);
+        self::assertSame('mehrere Bewegungen', $report->value(Section::Activity, 'Ausgehende Kampfbewegungen')?->raw);
+    }
 }

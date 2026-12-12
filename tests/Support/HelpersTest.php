@@ -33,4 +33,18 @@ final class HelpersTest extends TestCase
         self::assertSame('66:29:6', anomaly_coords(['sys_x' => 66, 'sys_y' => 29, 'position' => 6]));
         self::assertSame('66:29', anomaly_coords(['sys_x' => 66, 'sys_y' => 29, 'position' => null]));
     }
+
+    public function testLevelText(): void
+    {
+        self::assertSame('Stufe 21', level_text('Stufe 21', 21));
+        self::assertSame('Stufe 28 / 28 / 27', level_text('Stufe 28/28/27', 28));
+        self::assertSame('Stufe 5', level_text(null, 5));
+    }
+
+    public function testDefenseText(): void
+    {
+        self::assertSame('35%', defense_text(35));
+        self::assertSame('96%, 10 von 32 Sonden abgeschossen', defense_text(96, 10, 32));
+        self::assertSame('–', defense_text(null));
+    }
 }

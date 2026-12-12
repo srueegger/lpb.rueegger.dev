@@ -2,6 +2,12 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.6.0 (13.12.2026)
+
+- Geteilte Spionageberichte («geteilt von …») werden erkannt
+- Mehrere Stufen bei Multi-Minen und Kraftwerken, z.B. «Stufe 28 / 28 / 27»
+- Abgeschossene und gesendete Sonden werden gespeichert und angezeigt
+
 ## 1.5.0 (13.12.2026)
 
 - «Meine Forschung» heisst jetzt «Mein Profil»

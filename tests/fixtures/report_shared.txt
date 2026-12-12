@@ -1,0 +1,81 @@
+Spionagebericht Cellex (49:34:9)
+geteilt von Empress_of_the_Light
+Erneut scannen
+Beute holen
+Kampf simulieren
+Letztes Update: 11.12.2026, 05:58:42 von Empress_of_the_Light
+Abwehr: 96% • 10 von 32 Sonden abgeschossen
+Spionagebericht Cellex (49:34:9)
+Zeit: 11.12.2026, 05:58:42
+Abwehr: 96% • 10 von 32 Sonden abgeschossen
+Spionagetechnik: 15 (Du) vs 16 (Ziel)
+Ressourcen / Energie
+Metall
+19.525.181
+Kristall
+16.529.239
+Tritium
+20.237.018
+Gebäude
+Windkraftwerk
+Stufe 28/28/27
+Metallmine
+Stufe 26/26/25
+Kristallmine
+Stufe 21/21/21
+Tritiumsynthesizer
+Stufe 22/22/22
+Raumschiffwerft
+Stufe 12
+Produktionsanlage
+Stufe 10
+Androidenfabrik
+Stufe 3
+Industriekomplex
+Stufe 3
+Forschungslabor
+Stufe 13
+Universität
+Stufe 5
+Flotte
+Frachtschiff CS-25
+498
+Frachtschiff CS-250
+11
+Zerstörer
+2.160
+Schlachtschiff
+947
+Imperialkreuzer
+555
+Mutterschiff
+9
+Spionagesonde
+449
+Terrordrohne
+29.670
+Langstreckensonde
+750
+Megarecycler
+204
+Verteidigung
+Großer Schildgenerator
+2
+Teslaspule
+10
+Forschung
+Nicht sichtbar
+Flottenaktivität
+Eingehende Aktivität
+erkannt
+Ausgehende Aktivität
+erkannt
+Eingehende Logistik
+keine Bewegungen
+Eingehende Kampfbewegungen
+keine Bewegungen
+Ausgehende Kampfbewegungen
+mehrere Bewegungen
+Sonstige ausgehende Bewegungen
+keine Bewegungen
+Aktivitätsdaten sind bis zu 5 Minuten verzögert und stellen keine Echtzeitbeobachtung dar.

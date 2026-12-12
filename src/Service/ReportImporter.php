@@ -125,10 +125,11 @@ final class ReportImporter
             try {
                 $reportId = $this->db->insert(
                     'INSERT INTO spy_reports (planet_id, player_id, player_name, reported_at, uploaded_by, uploaded_at,
-                        defense_percent, spy_tech_own, spy_tech_target, raw_text)
-                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                        defense_percent, probes_sent, probes_lost, spy_tech_own, spy_tech_target, raw_text)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
                     [$planetId, $playerId, $report->playerName, $reportedAt, $userId, Database::now(),
-                        $report->defensePercent, $report->spyTechOwn, $report->spyTechTarget, $rawText]
+                        $report->defensePercent, $report->probesSent, $report->probesLost,
+                        $report->spyTechOwn, $report->spyTechTarget, $rawText]
                 );
             } catch (\PDOException $e) {
                 if ($e->getCode() === '23000') {

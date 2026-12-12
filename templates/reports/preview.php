@@ -47,7 +47,7 @@ $unknown = $report->unknownValues();
             <span class="muted">Galaxie <?= e($galaxy) ?></span>
             <?php if ($planet === null): ?><span class="tag tag-new">Planet wird neu angelegt</span><?php endif; ?></dd></div>
         <div><dt>Stand laut Bericht</dt><dd><?= e($report->reportedAt->format('d.m.Y, H:i:s')) ?> <?= age_badge($reportedUtc) ?></dd></div>
-        <div><dt>Abwehr</dt><dd><?= $report->defensePercent === null ? '–' : e($report->defensePercent) . '%' ?></dd></div>
+        <div><dt>Abwehr</dt><dd><?= e(defense_text($report->defensePercent, $report->probesLost, $report->probesSent)) ?></dd></div>
         <div><dt>Spionagetechnik</dt><dd><?= $report->spyTechOwn === null ? '–' : e($report->spyTechOwn) . ' (du) gegen ' . e($report->spyTechTarget) . ' (Ziel)' ?></dd></div>
     </dl>
 
@@ -97,7 +97,7 @@ $unknown = $report->unknownValues();
                     <tr class="<?= $v->known ? '' : 'unknown' ?>">
                         <th><?= e($v->key) ?><?php if (!$v->known): ?> <span class="tag tag-warn">nicht erkannt</span><?php endif; ?></th>
                         <td class="num"><?= match ($v->kind) {
-                            App\Report\ValueKind::Level => 'Stufe ' . e($v->number),
+                            App\Report\ValueKind::Level => e(level_text($v->raw, $v->number)),
                             App\Report\ValueKind::Amount => e(fmt_number($v->number)),
                             App\Report\ValueKind::None => '–',
                             default => e($v->raw),

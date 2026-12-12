@@ -9,7 +9,7 @@ $latest = $intel['latest'];
 <?php else: ?>
     <p class="meta">Neuster Bericht: <a href="/reports/<?= e($latest['id']) ?>"><?= e(fmt_datetime($latest['reported_at'])) ?></a>
         <?= age_badge($latest['reported_at']) ?>
-        · Abwehr <?= $latest['defense_percent'] === null ? '–' : e($latest['defense_percent']) . '%' ?>
+        · Abwehr <?= e(defense_text($latest['defense_percent'] === null ? null : (int) $latest['defense_percent'], $latest['probes_lost'] === null ? null : (int) $latest['probes_lost'], $latest['probes_sent'] === null ? null : (int) $latest['probes_sent'])) ?>
         · Spionagetechnik Ziel <?= e($latest['spy_tech_target'] ?? '–') ?></p>
     <?php
     $ownSpy = $myResearch['research']->espionage ?? null;

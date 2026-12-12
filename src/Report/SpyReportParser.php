@@ -15,9 +15,10 @@ final class SpyReportParser
 
     private const HEADER = '/^Spionagebericht\s+(?<name>.+?)\s*\((?<coords>\d+(?::\d+){2,3})\)$/u';
     private const TIME = '/^Zeit:\s*(?<value>\d{1,2}\.\d{1,2}\.\d{4},\s*\d{1,2}:\d{2}:\d{2})$/u';
-    private const DEFENSE = '/^Abwehr:\s*(?<value>\d+)\s*%$/u';
+    private const DEFENSE = '/^Abwehr:\s*(?<value>\d+)\s*%(?:\s*[•·|,-]\s*(?<lost>[\d.]+)\s+von\s+(?<sent>[\d.]+)\s+Sonden?\s+abgeschossen)?$/u';
     private const SPY_TECH = '/^Spionagetechnik:\s*(?<own>\d+)\s*\(Du\)\s*vs\.?\s*(?<target>\d+)\s*\(Ziel\)$/u';
-    private const LEVEL = '/^Stufe\s+(?<value>\d+)$/u';
+    /** "Stufe 21" or, for multi-mines and multi-plants, one level per strand: "Stufe 28/28/27". */
+    private const LEVEL = '/^Stufe\s+(?<value>\d+(?:\s*\/\s*\d+)*)$/u';
     private const AMOUNT = '/^(?<value>-?(?:\d{1,3}(?:\.\d{3})+|\d+))$/u';
 
     private const EMPTY_MARKERS = ['—', '–', '-'];
@@ -33,6 +34,8 @@ final class SpyReportParser
         $header = null;
         $timeText = null;
         $defense = null;
+        $probesLost = null;
+        $probesSent = null;
         $spyOwn = null;
         $spyTarget = null;
         $warnings = [];
@@ -85,6 +88,10 @@ final class SpyReportParser
 
             if ($currentSection === null && preg_match(self::DEFENSE, $line, $m) === 1) {
                 $defense = (int) $m['value'];
+                if (($m['sent'] ?? '') !== '') {
+                    $probesLost = (int) str_replace('.', '', $m['lost']);
+                    $probesSent = (int) str_replace('.', '', $m['sent']);
+                }
                 continue;
             }
 
@@ -135,6 +142,8 @@ final class SpyReportParser
             position: $position,
             reportedAt: $this->parseTime($timeText),
             defensePercent: $defense,
+            probesLost: $probesLost,
+            probesSent: $probesSent,
             spyTechOwn: $spyOwn,
             spyTechTarget: $spyTarget,
             sections: $sections,
@@ -160,10 +169,16 @@ final class SpyReportParser
         return $lines;
     }
 
+    /** Buttons and meta lines of the game UI, in own and in shared reports. */
+    private const IGNORED_LINES = ['Eigene Aktion', 'Erneut scannen', 'Beute holen', 'Kampf simulieren', 'Adressbuch', 'Mit Allianz teilen'];
+
     private function isIgnored(string $line): bool
     {
-        return str_starts_with($line, 'Nachricht von ')
-            || $line === 'Eigene Aktion'
+        return in_array($line, self::IGNORED_LINES, true)
+            || str_starts_with($line, 'Nachricht von ')
+            || str_starts_with($line, 'geteilt von ')
+            || str_starts_with($line, 'Geteilt von ')
+            || str_starts_with($line, 'Letztes Update:')
             || str_starts_with($line, 'Adressbuch')
             || str_starts_with($line, 'Aktivitätsdaten sind');
     }
@@ -226,7 +241,8 @@ final class SpyReportParser
             }
 
             if (preg_match(self::LEVEL, $next, $m) === 1) {
-                $values[] = new ReportValue($section, $name, $next, (int) $m['value'], ValueKind::Level, $nameKnown);
+                $levels = array_map('intval', preg_split('/\s*\/\s*/', $m['value']) ?: []);
+                $values[] = new ReportValue($section, $name, $next, max($levels), ValueKind::Level, $nameKnown);
                 $i += 2;
                 continue;
             }

@@ -105,7 +105,7 @@ function section_state_label(?string $state): string
 function report_value_text(array $value): string
 {
     return match ($value['value_kind']) {
-        'level' => 'Stufe ' . (int) $value['value_num'],
+        'level' => level_text((string) $value['value_raw'], (int) $value['value_num']),
         'amount' => fmt_number($value['value_num']),
         'none' => '–',
         default => (string) $value['value_raw'],
@@ -209,4 +209,26 @@ function game_system_link(int $galaxy, int $x, int $y, string $label = 'Im Spiel
         e(game_system_url($galaxy, $x, $y)),
         e($label)
     );
+}
+
+/** "Stufe 21", or for multi-mines "Stufe 28 / 28 / 27" (one level per strand). */
+function level_text(?string $raw, ?int $number): string
+{
+    if ($raw !== null && preg_match_all('/\d+/', $raw, $m) > 1) {
+        return 'Stufe ' . implode(' / ', $m[0]);
+    }
+    return 'Stufe ' . (int) $number;
+}
+
+/** "Abwehr 96 %, 10 von 32 Sonden abgeschossen" */
+function defense_text(?int $percent, ?int $lost = null, ?int $sent = null): string
+{
+    if ($percent === null) {
+        return '–';
+    }
+    $text = $percent . '%';
+    if ($sent !== null) {
+        $text .= sprintf(', %s von %s Sonden abgeschossen', fmt_number($lost ?? 0), fmt_number($sent));
+    }
+    return $text;
 }

@@ -11,7 +11,7 @@ $isAdmin = !empty($currentUser['is_admin']);
 <section class="card">
     <dl class="facts">
         <div><dt>Stand laut Bericht</dt><dd><?= e(fmt_datetime($report['reported_at'], true)) ?> <?= age_badge($report['reported_at']) ?></dd></div>
-        <div><dt>Abwehr</dt><dd><?= $report['defense_percent'] === null ? '–' : e($report['defense_percent']) . '%' ?></dd></div>
+        <div><dt>Abwehr</dt><dd><?= e(defense_text($report['defense_percent'] === null ? null : (int) $report['defense_percent'], $report['probes_lost'] === null ? null : (int) $report['probes_lost'], $report['probes_sent'] === null ? null : (int) $report['probes_sent'])) ?></dd></div>
         <div><dt>Spionagetechnik</dt><dd><?= $report['spy_tech_own'] === null ? '–' : e($report['spy_tech_own']) . ' gegen ' . e($report['spy_tech_target']) . ' (Ziel)' ?></dd></div>
         <div><dt>Hochgeladen</dt><dd><?= e(user_name($report['uploaded_by_display'], $report['uploaded_by_name'])) ?>, <?= e(fmt_datetime($report['uploaded_at'])) ?></dd></div>
         <div><dt>Galaxie</dt><dd><?= e($report['galaxy']) ?></dd></div>

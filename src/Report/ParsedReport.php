@@ -19,6 +19,8 @@ final class ParsedReport
         public readonly int $position,
         public readonly \DateTimeImmutable $reportedAt,
         public readonly ?int $defensePercent,
+        public readonly ?int $probesLost,
+        public readonly ?int $probesSent,
         public readonly ?int $spyTechOwn,
         public readonly ?int $spyTechTarget,
         public readonly array $sections,
