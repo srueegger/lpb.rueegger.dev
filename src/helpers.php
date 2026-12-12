@@ -232,3 +232,37 @@ function defense_text(?int $percent, ?int $lost = null, ?int $sent = null): stri
     }
     return $text;
 }
+
+/** Short status marker as in the game: (i) inaktiv, (u) Urlaub, (n) Neulingsschutz, (a) abgefarmt. */
+function player_status_short(?string $status): ?string
+{
+    return match ($status) {
+        'inactive' => 'i',
+        'vacation' => 'u',
+        'newbie' => 'n',
+        'farmed' => 'a',
+        default => null,
+    };
+}
+
+function player_status_suffix(?string $status): string
+{
+    $short = player_status_short($status);
+    if ($short === null) {
+        return '';
+    }
+    return sprintf(
+        ' <abbr class="pstat pstat-%s" title="%s">(%s)</abbr>',
+        e($status),
+        e(player_status_label($status)),
+        e($short)
+    );
+}
+
+/** Player name with link (if known) and status marker, e.g. "SpaceRanger (i)". */
+function player_link(int|string|null $playerId, ?string $name, ?string $status): string
+{
+    $label = e($name ?? 'unbekannt');
+    $html = $playerId === null ? $label : sprintf('<a href="/players/%d">%s</a>', (int) $playerId, $label);
+    return '<span class="pname">' . $html . player_status_suffix($status) . '</span>';
+}

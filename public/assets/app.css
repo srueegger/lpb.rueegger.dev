@@ -605,3 +605,10 @@ td.gain { color: var(--green); }
 .incomplete-table td { font-size: .9rem; }
 .incomplete-table .missing div + div { margin-top: .25rem; }
 .probe-n.is-easy { color: var(--green); }
+
+/* Player status marker: (i) (u) (n) (a) */
+.pname { white-space: nowrap; }
+.pstat { text-decoration: none; cursor: help; font-size: .88em; font-weight: 600; margin-left: .15em; color: var(--driftwood); }
+.pstat-inactive, .pstat-farmed { color: var(--brass); }
+.pstat-vacation, .pstat-newbie { color: var(--slate); }
+h1 .pstat { font-family: var(--sans); font-size: .6em; vertical-align: middle; }

@@ -4,9 +4,9 @@ use App\Report\Section;
 $isAdmin = !empty($currentUser['is_admin']);
 ?>
 <p class="breadcrumbs"><a href="/planets/<?= e($report['planet_id']) ?>">Planet <?= e(coords($report)) ?></a>
-    <?php if ($report['player_id'] !== null): ?> · <a href="/players/<?= e($report['player_id']) ?>"><?= e($report['player_name']) ?></a><?php endif; ?></p>
+    <?php if ($report['player_id'] !== null): ?> · <?= player_link($report['player_id'], $report['player_name'], $report['player_status']) ?><?php endif; ?></p>
 <?= diplomacy_warning($report['diplomacy'], $report['alliance_tag']) ?>
-<h1>Spionagebericht <?= e($report['player_name']) ?> <span class="coords"><?= e(coords($report)) ?></span></h1>
+<h1>Spionagebericht <?= e($report['player_name']) ?><?= player_status_suffix($report['player_status']) ?> <span class="coords"><?= e(coords($report)) ?></span></h1>
 
 <section class="card">
     <dl class="facts">

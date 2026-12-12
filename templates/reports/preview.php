@@ -26,7 +26,7 @@ $unknown = $report->unknownValues();
 <?php endif; ?>
 <?php if ($inspection['owner_changes']): ?>
     <div class="flash flash-warning">
-        Der Planet war bisher <strong><?= e($planet['player_name']) ?></strong> zugeordnet.
+        Der Planet war bisher <strong><?= e($planet['player_name']) ?><?= player_status_suffix($planet['player_status']) ?></strong> zugeordnet.
         <?php if (!$inspection['older_than_latest']): ?>Mit diesem Bericht wechselt er zu <strong><?= e($report->playerName) ?></strong>.<?php endif; ?>
     </div>
 <?php endif; ?>
@@ -39,7 +39,7 @@ $unknown = $report->unknownValues();
 
 <section class="card">
     <dl class="facts">
-        <div><dt>Spieler</dt><dd><strong><?= e($report->playerName) ?></strong>
+        <div><dt>Spieler</dt><dd><strong><?= e($report->playerName) ?><?= player_status_suffix($player['status'] ?? null) ?></strong>
             <?php if ($player !== null): ?>
                 <a href="/players/<?= e($player['id']) ?>">bekannt</a>
             <?php else: ?><span class="tag tag-new">wird neu angelegt</span><?php endif; ?></dd></div>

@@ -12,7 +12,7 @@ $winnerText = [
 <?php if ($planet !== null): ?>
     <?= diplomacy_warning($planet['diplomacy'], $planet['alliance_tag']) ?>
     <p class="breadcrumbs"><a href="/planets/<?= e($planet['id']) ?>">Planet <?= e(coords($planet)) ?></a>
-        <?php if ($planet['player_id'] !== null): ?> · <a href="/players/<?= e($planet['player_id']) ?>"><?= e($planet['player_name']) ?></a><?php endif; ?></p>
+        <?php if ($planet['player_id'] !== null): ?> · <?= player_link($planet['player_id'], $planet['player_name'], $planet['player_status']) ?><?php endif; ?></p>
 <?php endif; ?>
 <?php if (!$hasResearch): ?>
     <div class="flash flash-warning">Für dich wird mit Forschung 0 gerechnet. <a href="/me">Trag deine Forschung ein</a>.</div>

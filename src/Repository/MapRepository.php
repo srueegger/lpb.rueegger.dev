@@ -31,7 +31,9 @@ final class MapRepository
     {
         $rows = $this->db->all(
             "SELECT pl.sys_x, pl.sys_y, COUNT(*) AS planet_count,
-                GROUP_CONCAT(DISTINCT p.name ORDER BY p.name SEPARATOR ', ') AS players,
+                GROUP_CONCAT(DISTINCT CONCAT(p.name, CASE p.status
+                    WHEN 'inactive' THEN ' (i)' WHEN 'vacation' THEN ' (u)' WHEN 'newbie' THEN ' (n)' WHEN 'farmed' THEN ' (a)'
+                    ELSE '' END) ORDER BY p.name SEPARATOR ', ') AS players,
                 GROUP_CONCAT(DISTINCT a.tag ORDER BY a.tag SEPARATOR ', ') AS alliances,
                 MAX(a.diplomacy = 'enemy') AS has_enemy,
                 MAX(a.diplomacy IN ('ally', 'nap')) AS has_protected,

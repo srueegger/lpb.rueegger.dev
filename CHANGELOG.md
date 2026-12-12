@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.7.1 (13.12.2026)
+
+- Status-Kürzel hinter jedem Spielernamen wie im Spiel: (i) inaktiv, (u) Urlaub, (n) Neulingsschutz, (a) abgefarmt
+
 ## 1.7.0 (13.12.2026)
 
 - Startseite zeigt unvollständige Berichte: Planeten, bei denen Verteidigung oder Forschung fehlt

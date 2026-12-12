@@ -26,7 +26,7 @@ $sections = [
         <tr>
             <td><a class="coords" href="/planets/<?= e($row['planet_id']) ?>"><?= e(coords($row)) ?></a></td>
             <td>
-                <?php if ($row['player_id'] !== null): ?><a href="/players/<?= e($row['player_id']) ?>"><?= e($row['player_name']) ?></a><?php else: ?><?= e($row['player_name']) ?><?php endif; ?>
+                <?= player_link($row['player_id'], $row['player_name'], $row['player_status']) ?>
                 <?php if ($row['alliance_id'] !== null): ?> <a class="muted" href="/alliances/<?= e($row['alliance_id']) ?>"><?= e($row['alliance_tag']) ?></a> <?= diplomacy_badge($row['diplomacy']) ?><?php endif; ?>
             </td>
             <td class="missing">

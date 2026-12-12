@@ -47,4 +47,25 @@ final class HelpersTest extends TestCase
         self::assertSame('96%, 10 von 32 Sonden abgeschossen', defense_text(96, 10, 32));
         self::assertSame('–', defense_text(null));
     }
+
+    public function testPlayerStatusMarkers(): void
+    {
+        self::assertSame('i', player_status_short('inactive'));
+        self::assertSame('u', player_status_short('vacation'));
+        self::assertSame('n', player_status_short('newbie'));
+        self::assertSame('a', player_status_short('farmed'));
+        self::assertNull(player_status_short('active'));
+        self::assertNull(player_status_short(null));
+    }
+
+    public function testPlayerLink(): void
+    {
+        $html = player_link(7, 'SpaceRanger', 'inactive');
+        self::assertStringContainsString('<a href="/players/7">SpaceRanger</a>', $html);
+        self::assertStringContainsString('title="inaktiv">(i)</abbr>', $html);
+
+        self::assertStringNotContainsString('abbr', player_link(7, 'Artos', 'active'));
+        self::assertStringNotContainsString('<a ', player_link(null, '<b>x</b>', null));
+        self::assertStringContainsString('&lt;b&gt;', player_link(null, '<b>x</b>', null));
+    }
 }

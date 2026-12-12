@@ -29,7 +29,7 @@ final class HomeController extends Controller
             foreach ($this->app->players->suggest($query) as $p) {
                 $items[] = [
                     'type' => 'Spieler',
-                    'label' => $p['name'],
+                    'label' => $p['name'] . (player_status_short($p['status']) === null ? '' : ' (' . player_status_short($p['status']) . ')'),
                     'detail' => trim(($p['alliance_tag'] ?? '') . ' · ' . ($p['status'] === null ? '' : player_status_label($p['status'])), ' ·'),
                     'diplomacy' => $p['diplomacy'],
                     'url' => '/players/' . $p['id'],

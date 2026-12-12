@@ -7,7 +7,7 @@
     <tbody>
     <?php foreach ($players as $p): ?>
         <tr>
-            <td><a href="/players/<?= e($p['id']) ?>"><strong><?= e($p['name']) ?></strong></a></td>
+            <td><strong><?= player_link($p['id'], $p['name'], $p['status']) ?></strong></td>
             <?php if ($showAlliance): ?>
                 <td><?php if ($p['alliance_id'] !== null): ?><a href="/alliances/<?= e($p['alliance_id']) ?>"><?= e($p['alliance_tag']) ?></a> <?= diplomacy_badge($p['diplomacy']) ?><?php endif; ?></td>
             <?php endif; ?>

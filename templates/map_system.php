@@ -44,7 +44,7 @@ $occupied = count(array_filter($rows, static fn (array $r): bool => $r['planet']
                         <?php endforeach; ?>
                     </td>
                     <td><?php if ($pl !== null && $pl['player_id'] !== null): ?>
-                            <a href="/players/<?= e($pl['player_id']) ?>"><?= e($pl['player_name']) ?></a> <?= $pl['player_status'] !== null ? status_badge($pl['player_status']) : '' ?>
+                            <?= player_link($pl['player_id'], $pl['player_name'], $pl['player_status']) ?>
                         <?php endif; ?></td>
                     <td><?php if ($pl !== null && $pl['alliance_id'] !== null): ?>
                             <a href="/alliances/<?= e($pl['alliance_id']) ?>"><?= e($pl['alliance_tag']) ?></a> <?= diplomacy_badge($pl['diplomacy']) ?>
