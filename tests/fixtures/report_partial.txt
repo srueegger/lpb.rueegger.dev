@@ -1,0 +1,52 @@
+Spionagebericht Amatak (33:48:2)
+Nachricht von Systemnachricht · 12.12.2026, 19:47:58
+Eigene Aktion
+Spionagebericht Amatak (33:48:2)
+AdressbuchMit Allianz teilenErneut scannenBeute holenKampf simulieren
+Zeit: 12.12.2026, 19:47:58
+Abwehr: 0%
+Spionagetechnik: 8 (Du) vs 10 (Ziel)
+Ressourcen / Energie
+Metall
+4.931
+Kristall
+3.083
+Tritium
+1.126
+Gebäude
+Solaranlage
+Stufe 18
+Geo-Kraftwerk
+Stufe 19
+Metallmine
+Stufe 21
+Kristallmine
+Stufe 20
+Tritiumsynthesizer
+Stufe 20
+Raumschiffwerft
+Stufe 4
+Handelsposten
+Stufe 3
+Produktionsanlage
+Stufe 10
+Flotte
+—
+Verteidigung
+Nicht sichtbar
+Forschung
+Nicht sichtbar
+Flottenaktivität
+Eingehende Aktivität
+nicht erkannt
+Ausgehende Aktivität
+nicht erkannt
+Eingehende Logistik
+keine Bewegungen
+Eingehende Kampfbewegungen
+keine Bewegungen
+Ausgehende Kampfbewegungen
+keine Bewegungen
+Sonstige ausgehende Bewegungen
+keine Bewegungen
+Aktivitätsdaten sind bis zu 5 Minuten verzögert und stellen keine Echtzeitbeobachtung dar.

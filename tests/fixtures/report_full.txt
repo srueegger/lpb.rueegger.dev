@@ -1,0 +1,103 @@
+Spionagebericht Artos (70:46:3)
+Nachricht von Systemnachricht · 12.12.2026, 21:59:35
+Eigene Aktion
+Spionagebericht Artos (70:46:3)
+AdressbuchMit Allianz teilenErneut scannenBeute holenKampf simulieren
+Zeit: 12.12.2026, 21:59:35
+Abwehr: 35%
+Spionagetechnik: 8 (Du) vs 6 (Ziel)
+Ressourcen / Energie
+Metall
+43.153
+Kristall
+20.130
+Tritium
+31.922
+Gebäude
+Solaranlage
+Stufe 17
+Metallmine
+Stufe 21
+Kristallmine
+Stufe 18
+Tritiumsynthesizer
+Stufe 16
+Raumschiffwerft
+Stufe 6
+Produktionsanlage
+Stufe 7
+Forschungslabor
+Stufe 6
+Flotte
+Frachtschiff CS-25
+5
+Korvette
+3
+Fregatte
+1
+Zerstörer
+14
+Spionagesonde
+23
+Langstreckensonde
+1
+Solarsatellit
+63
+Verteidigung
+Kleiner Schildgenerator
+3
+Flak
+20
+Gattlinggeschütz
+50
+Lasergeschütz
+40
+Ionengeschütz
+6
+Forschung
+Ökologie
+Stufe 5
+Waffensysteme
+Stufe 6
+Triebwerktechnik
+Stufe 6
+Statik
+Stufe 5
+Spionagetechnik
+Stufe 6
+Schildsysteme
+Stufe 6
+Robotik
+Stufe 2
+Navigationstechnik
+Stufe 8
+Materialforschung
+Stufe 5
+Lasertechnik
+Stufe 5
+Ionentechnik
+Stufe 4
+Impulstriebwerk
+Stufe 4
+Geologie
+Stufe 5
+Energiesysteme
+Stufe 4
+Astronomie
+Stufe 6
+Flottenaktivität
+Eingehende Aktivität
+erkannt
+Ausgehende Aktivität
+nicht erkannt
+Eingehende Logistik
+keine Bewegungen
+Eingehende Kampfbewegungen
+eine Bewegungen
+Ausgehende Kampfbewegungen
+keine Bewegungen
+Sonstige ausgehende Bewegungen
+keine Bewegungen
+Rückkehraktivität
+nicht erkannt
+Aktivitätsdaten sind bis zu 5 Minuten verzögert und stellen keine Echtzeitbeobachtung dar.
