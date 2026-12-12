@@ -110,6 +110,7 @@ button.link { background: none; border: 0; color: var(--accent); cursor: pointer
 .flash-success { border-color: #1f6b4c; background: #0f2d24; }
 .flash-error { border-color: #7a2e29; background: #2f1515; }
 .flash-warning { border-color: #7a6223; background: #2c2512; }
+.flash-danger { border-color: var(--red); background: #3a1414; color: #ffd6d2; font-weight: 600; }
 .flash-info { border-color: #1d5c69; background: #0f2930; }
 
 /* Tables */
@@ -157,6 +158,14 @@ ul.plain li { padding: .25rem 0; }
 .state-visible { color: var(--green); border-color: rgba(62, 207, 142, .4); }
 .state-empty { color: var(--accent); border-color: var(--accent-dim); }
 .state-not_visible, .state-missing { color: var(--yellow); border-color: rgba(242, 201, 76, .4); }
+
+.dip {
+    display: inline-block; font-size: .72rem; padding: .08rem .5rem; border-radius: 4px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .03em; vertical-align: middle; white-space: nowrap;
+}
+.dip-ally { background: rgba(62, 207, 142, .18); color: var(--green); }
+.dip-nap { background: rgba(47, 211, 230, .15); color: var(--accent); }
+.dip-enemy { background: rgba(242, 104, 92, .18); color: var(--red); }
 
 /* Report sections */
 .sections { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1rem; }

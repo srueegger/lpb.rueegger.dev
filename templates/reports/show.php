@@ -5,6 +5,7 @@ $isAdmin = !empty($currentUser['is_admin']);
 ?>
 <p class="breadcrumbs"><a href="/planets/<?= e($report['planet_id']) ?>">Planet <?= e(coords($report)) ?></a>
     <?php if ($report['player_id'] !== null): ?> · <a href="/players/<?= e($report['player_id']) ?>"><?= e($report['player_name']) ?></a><?php endif; ?></p>
+<?= diplomacy_warning($report['diplomacy'], $report['alliance_tag']) ?>
 <h1>Spionagebericht <?= e($report['player_name']) ?> <span class="coords"><?= e(coords($report)) ?></span></h1>
 
 <section class="card">

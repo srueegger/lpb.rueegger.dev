@@ -5,11 +5,12 @@
 <?php else: ?>
     <div class="table-wrap">
     <table class="table">
-        <thead><tr><th>Kürzel</th><th>Name</th><th class="num">Spieler</th><th class="num">Planeten</th><th>Notiz</th></tr></thead>
+        <thead><tr><th>Kürzel</th><th>Diplomatie</th><th>Name</th><th class="num">Spieler</th><th class="num">Planeten</th><th>Notiz</th></tr></thead>
         <tbody>
         <?php foreach ($alliances as $a): ?>
             <tr>
                 <td><a href="/alliances/<?= e($a['id']) ?>"><strong><?= e($a['tag']) ?></strong></a></td>
+                <td><?= diplomacy_badge($a['diplomacy']) ?: '<span class="muted">neutral</span>' ?></td>
                 <td><?= e($a['name'] ?? '') ?></td>
                 <td class="num"><?= e($a['player_count']) ?></td>
                 <td class="num"><?= e($a['planet_count']) ?></td>

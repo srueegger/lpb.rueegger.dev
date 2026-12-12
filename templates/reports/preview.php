@@ -10,6 +10,7 @@ $reportedUtc = App\Service\ReportImporter::utc($report->reportedAt);
 $unknown = $report->unknownValues();
 ?>
 <h1>Vorschau</h1>
+<?= $player !== null ? diplomacy_warning($player['diplomacy'], $player['alliance_tag']) : '' ?>
 
 <?php if ($duplicate !== null): ?>
     <div class="flash flash-info">

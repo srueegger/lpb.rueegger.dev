@@ -16,7 +16,7 @@ final class PlayerRepository
         'farmed' => 'abgefarmt',
     ];
 
-    private const SELECT = 'SELECT p.*, a.tag AS alliance_tag, a.name AS alliance_name,
+    private const SELECT = 'SELECT p.*, a.tag AS alliance_tag, a.name AS alliance_name, a.diplomacy,
             u.username AS updated_by_name, u.display_name AS updated_by_display,
             (SELECT MAX(r.reported_at) FROM spy_reports r JOIN planets pl ON pl.id = r.planet_id
              WHERE pl.player_id = p.id) AS last_report_at,

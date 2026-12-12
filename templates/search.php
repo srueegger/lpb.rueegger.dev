@@ -27,7 +27,7 @@
         <?php else: ?>
             <ul class="plain">
                 <?php foreach ($alliances as $a): ?>
-                    <li><a href="/alliances/<?= e($a['id']) ?>"><strong><?= e($a['tag']) ?></strong></a>
+                    <li><a href="/alliances/<?= e($a['id']) ?>"><strong><?= e($a['tag']) ?></strong></a> <?= diplomacy_badge($a['diplomacy']) ?>
                         <?= $a['name'] ? e($a['name']) : '' ?> <span class="muted">(<?= e($a['player_count']) ?> Spieler)</span></li>
                 <?php endforeach; ?>
             </ul>

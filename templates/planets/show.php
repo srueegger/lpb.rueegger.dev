@@ -1,11 +1,12 @@
 <?php $isAdmin = !empty($currentUser['is_admin']); ?>
+<?= diplomacy_warning($planet['diplomacy'], $planet['alliance_tag']) ?>
 <h1>Planet <span class="coords"><?= e(coords($planet)) ?></span> <?= $planet['name'] ? e($planet['name']) : '' ?></h1>
 <section class="card">
     <dl class="facts">
         <div><dt>Galaxie</dt><dd><?= e($planet['galaxy']) ?></dd></div>
         <div><dt>System</dt><dd><a href="/search?q=<?= e(rawurlencode($planet['sys_x'] . ':' . $planet['sys_y'])) ?>"><?= e($planet['sys_x'] . ':' . $planet['sys_y']) ?></a></dd></div>
         <div><dt>Spieler</dt><dd><?php if ($planet['player_id'] !== null): ?><a href="/players/<?= e($planet['player_id']) ?>"><?= e($planet['player_name']) ?></a> <?= status_badge($planet['player_status']) ?><?php else: ?>unbekannt<?php endif; ?></dd></div>
-        <div><dt>Allianz</dt><dd><?php if ($planet['alliance_id'] !== null): ?><a href="/alliances/<?= e($planet['alliance_id']) ?>"><?= e($planet['alliance_tag']) ?></a><?php else: ?>–<?php endif; ?></dd></div>
+        <div><dt>Allianz</dt><dd><?php if ($planet['alliance_id'] !== null): ?><a href="/alliances/<?= e($planet['alliance_id']) ?>"><?= e($planet['alliance_tag']) ?></a> <?= diplomacy_badge($planet['diplomacy']) ?><?php else: ?>–<?php endif; ?></dd></div>
     </dl>
     <?php if ($planet['note']): ?><p class="note"><?= nl2br(e($planet['note'])) ?></p><?php endif; ?>
 </section>

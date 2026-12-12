@@ -111,3 +111,24 @@ function report_value_text(array $value): string
         default => (string) $value['value_raw'],
     };
 }
+
+function diplomacy_badge(?string $diplomacy): string
+{
+    if ($diplomacy === null || $diplomacy === 'neutral') {
+        return '';
+    }
+    $label = App\Repository\AllianceRepository::DIPLOMACY[$diplomacy] ?? $diplomacy;
+    return sprintf('<span class="dip dip-%s">%s</span>', e($diplomacy), e($label));
+}
+
+/** Banner on pages of players whose alliance must not be attacked. */
+function diplomacy_warning(?string $diplomacy, ?string $tag): string
+{
+    if (!in_array($diplomacy, App\Repository\AllianceRepository::PROTECTED, true)) {
+        return '';
+    }
+    $text = $diplomacy === 'ally'
+        ? 'Achtung: Die Allianz %s ist mit uns verbündet. Nicht angreifen!'
+        : 'Achtung: Mit der Allianz %s besteht ein Nichtangriffspakt (NAP). Nicht angreifen!';
+    return '<div class="flash flash-danger">' . e(sprintf($text, (string) $tag)) . '</div>';
+}

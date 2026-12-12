@@ -9,7 +9,7 @@
         <tr>
             <td><a href="/players/<?= e($p['id']) ?>"><strong><?= e($p['name']) ?></strong></a></td>
             <?php if ($showAlliance): ?>
-                <td><?php if ($p['alliance_id'] !== null): ?><a href="/alliances/<?= e($p['alliance_id']) ?>"><?= e($p['alliance_tag']) ?></a><?php endif; ?></td>
+                <td><?php if ($p['alliance_id'] !== null): ?><a href="/alliances/<?= e($p['alliance_id']) ?>"><?= e($p['alliance_tag']) ?></a> <?= diplomacy_badge($p['diplomacy']) ?><?php endif; ?></td>
             <?php endif; ?>
             <td><?= status_badge($p['status']) ?></td>
             <td class="num"><?= e($p['planet_count']) ?></td>

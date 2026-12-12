@@ -11,7 +11,7 @@ final class ReportRepository
     private const SELECT = 'SELECT r.id, r.planet_id, r.player_id, r.player_name, r.reported_at, r.uploaded_by,
             r.uploaded_at, r.defense_percent, r.spy_tech_own, r.spy_tech_target,
             pl.galaxy, pl.sys_x, pl.sys_y, pl.position, pl.name AS planet_name,
-            p.name AS current_player_name, a.id AS alliance_id, a.tag AS alliance_tag,
+            p.name AS current_player_name, a.id AS alliance_id, a.tag AS alliance_tag, a.diplomacy,
             u.username AS uploaded_by_name, u.display_name AS uploaded_by_display
         FROM spy_reports r
         JOIN planets pl ON pl.id = r.planet_id

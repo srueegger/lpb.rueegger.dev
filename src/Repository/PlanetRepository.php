@@ -9,7 +9,7 @@ use App\Core\Database;
 final class PlanetRepository
 {
     private const SELECT = 'SELECT pl.*, p.name AS player_name, p.status AS player_status, a.id AS alliance_id,
-            a.tag AS alliance_tag, u.username AS updated_by_name, u.display_name AS updated_by_display,
+            a.tag AS alliance_tag, a.diplomacy, u.username AS updated_by_name, u.display_name AS updated_by_display,
             (SELECT MAX(r.reported_at) FROM spy_reports r WHERE r.planet_id = pl.id) AS last_report_at
         FROM planets pl
         LEFT JOIN players p ON p.id = pl.player_id

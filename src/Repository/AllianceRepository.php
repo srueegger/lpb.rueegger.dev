@@ -8,6 +8,16 @@ use App\Core\Database;
 
 final class AllianceRepository
 {
+    public const DIPLOMACY = [
+        'neutral' => 'neutral',
+        'ally' => 'verbündet',
+        'nap' => 'NAP',
+        'enemy' => 'Feind',
+    ];
+
+    /** Diplomacy states whose members must not be attacked. */
+    public const PROTECTED = ['ally', 'nap'];
+
     public function __construct(private readonly Database $db)
     {
     }
@@ -71,11 +81,11 @@ final class AllianceRepository
         );
     }
 
-    public function update(int $id, ?string $name, ?string $note, int $userId): void
+    public function update(int $id, ?string $name, string $diplomacy, ?string $note, int $userId): void
     {
         $this->db->run(
-            'UPDATE alliances SET name = ?, note = ?, updated_at = ?, updated_by = ? WHERE id = ?',
-            [$name, $note, Database::now(), $userId, $id]
+            'UPDATE alliances SET name = ?, diplomacy = ?, note = ?, updated_at = ?, updated_by = ? WHERE id = ?',
+            [$name, $diplomacy, $note, Database::now(), $userId, $id]
         );
     }
 }

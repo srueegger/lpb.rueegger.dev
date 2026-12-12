@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Core\Request;
 use App\Core\Response;
+use App\Repository\AllianceRepository;
 
 final class AllianceController extends Controller
 {
@@ -34,9 +35,12 @@ final class AllianceController extends Controller
         $alliance = $this->orNotFound($this->app->alliances->find((int) $id), 'Allianz nicht gefunden.');
         $name = self::clean($request->input('name'), 100);
         $note = self::clean($request->input('note'));
-        $this->app->alliances->update((int) $alliance['id'], $name, $note, $userId);
+        $diplomacy = $request->input('diplomacy');
+        $diplomacy = array_key_exists($diplomacy, AllianceRepository::DIPLOMACY) ? $diplomacy : 'neutral';
+        $this->app->alliances->update((int) $alliance['id'], $name, $diplomacy, $note, $userId);
         $this->app->audit->record($userId, 'update', 'alliance', (int) $alliance['id'], array_filter([
             'name' => $name !== $alliance['name'] ? ['from' => $alliance['name'], 'to' => $name] : null,
+            'diplomacy' => $diplomacy !== $alliance['diplomacy'] ? ['from' => $alliance['diplomacy'], 'to' => $diplomacy] : null,
             'note' => $note !== $alliance['note'] ? ['from' => $alliance['note'], 'to' => $note] : null,
         ]));
         return $this->redirect('/alliances/' . $alliance['id'], 'Allianz gespeichert.');
