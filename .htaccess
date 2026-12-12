@@ -1,0 +1,11 @@
+# Protects the project folder when it is reachable through another domain of the hosting
+# (e.g. https://other-domain/lpb.rueegger.dev/.env). Only public/ is the document root.
+<If "%{HTTP_HOST} !~ /^lpb\.rueegger\.dev$/i && %{HTTP_HOST} !~ /\.ddev\.site$/i">
+    Require all denied
+</If>
+
+<FilesMatch "^(\.env.*|composer\.(json|lock)|phpunit\.xml)$">
+    Require all denied
+</FilesMatch>
+
+Options -Indexes
