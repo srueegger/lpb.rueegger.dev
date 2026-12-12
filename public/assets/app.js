@@ -189,3 +189,26 @@ document.addEventListener('submit', (event) => {
 window.addEventListener('pageshow', () => {
     document.querySelectorAll('.button.is-loading').forEach((b) => b.classList.remove('is-loading'));
 });
+
+// Mobile menu: hamburger toggle, closes on Escape or when a link is chosen.
+const menuToggle = document.querySelector('.menu-toggle');
+if (menuToggle && topbar) {
+    const setOpen = (open) => {
+        topbar.classList.toggle('menu-open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Menü schliessen' : 'Menü öffnen');
+    };
+    menuToggle.addEventListener('click', () => setOpen(!topbar.classList.contains('menu-open')));
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && topbar.classList.contains('menu-open')) {
+            setOpen(false);
+            menuToggle.focus();
+        }
+    });
+    document.querySelectorAll('#main-menu a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+    window.matchMedia('(min-width: 721px)').addEventListener('change', (event) => {
+        if (event.matches) {
+            setOpen(false);
+        }
+    });
+}

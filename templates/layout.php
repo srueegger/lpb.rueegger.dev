@@ -20,8 +20,8 @@ $nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title><?= e(($title ?? '') !== '' ? $title . ' · ' : '') ?>LPB Allianzdatenbank</title>
-    <link rel="stylesheet" href="/assets/app.css?v=10">
-    <script src="/assets/app.js?v=4" defer></script>
+    <link rel="stylesheet" href="/assets/app.css?v=13">
+    <script src="/assets/app.js?v=5" defer></script>
 </head>
 <body>
 <header class="topbar">
@@ -32,6 +32,11 @@ $nav = [
             <input type="search" name="q" placeholder="Suche nach Spieler, Allianz oder Koordinaten (z.B. Artos, IW, 70:46, 70:46:3)" aria-label="Suche" data-suggest autocomplete="off"
                    value="<?= e($_GET['q'] ?? '') ?>">
         </form>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Menü öffnen">
+            <span class="menu-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <div class="menu" id="main-menu">
+        <div class="menu-inner">
         <nav class="mainnav">
             <?php foreach ($nav as $href => $label): ?>
                 <a href="<?= e($href) ?>"<?= $currentPath === $href ? ' class="active"' : '' ?>><?= e($label) ?></a>
@@ -47,6 +52,8 @@ $nav = [
             <span class="username"><?= e(user_name($currentUser['display_name'], $currentUser['username'])) ?></span>
             <a href="/me" class="<?= $currentPath === '/me' ? 'active' : '' ?>">Meine Forschung</a>
             <form action="/logout" method="post"><?= csrf_field() ?><button class="link" type="submit">Abmelden</button></form>
+        </div>
+        </div>
         </div>
     <?php endif; ?>
 </div>
