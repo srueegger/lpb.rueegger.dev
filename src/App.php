@@ -13,6 +13,7 @@ use App\Controller\AllianceController;
 use App\Controller\AnomalyController;
 use App\Controller\AuthController;
 use App\Controller\HomeController;
+use App\Controller\MapController;
 use App\Controller\PlanetController;
 use App\Controller\PlayerController;
 use App\Controller\ReportController;
@@ -29,6 +30,7 @@ use App\Report\SpyReportParser;
 use App\Repository\AllianceRepository;
 use App\Repository\AnomalyRepository;
 use App\Repository\AuditLog;
+use App\Repository\MapRepository;
 use App\Repository\PlanetRepository;
 use App\Repository\PlayerRepository;
 use App\Repository\RateLimiter;
@@ -53,6 +55,7 @@ final class App
     public readonly ReportRepository $reports;
     public readonly AuditLog $audit;
     public readonly AnomalyRepository $anomalies;
+    public readonly MapRepository $map;
     public readonly RateLimiter $rateLimiter;
     public readonly ReportImporter $importer;
     public readonly PlanetIntel $intel;
@@ -70,6 +73,7 @@ final class App
         $this->reports = new ReportRepository($this->db);
         $this->audit = new AuditLog($this->db);
         $this->anomalies = new AnomalyRepository($this->db);
+        $this->map = new MapRepository($this->db);
         $this->rateLimiter = new RateLimiter($this->db);
         $this->parser = new SpyReportParser();
         $this->intel = new PlanetIntel($this->reports);
@@ -98,6 +102,7 @@ final class App
         $alliances = new AllianceController($this);
         $admin = new AdminController($this);
         $anomalies = new AnomalyController($this);
+        $map = new MapController($this);
 
         $r->get('/login', $auth->loginPage(...), public: true);
         $r->get('/auth/discord', $auth->redirectToDiscord(...), public: true);
@@ -127,6 +132,7 @@ final class App
         $r->get('/alliances/{id}', $alliances->show(...));
         $r->post('/alliances/{id}', $alliances->update(...));
 
+        $r->get('/map', $map->show(...));
         $r->get('/anomalies', $anomalies->index(...));
         $r->post('/anomalies', $anomalies->store(...));
         $r->post('/anomalies/{id}/delete', $anomalies->delete(...));

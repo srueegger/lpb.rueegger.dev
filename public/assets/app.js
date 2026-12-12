@@ -22,3 +22,11 @@ document.addEventListener('input', (event) => {
         item.querySelector('.ship-count').textContent = formatNumber(count);
     });
 });
+
+// Selects marked with data-autosubmit submit their form on change.
+document.addEventListener('change', (event) => {
+    const select = event.target;
+    if (select instanceof HTMLSelectElement && select.hasAttribute('data-autosubmit')) {
+        select.form?.submit();
+    }
+});

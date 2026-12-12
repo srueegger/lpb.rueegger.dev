@@ -198,6 +198,31 @@ pre.raw { white-space: pre-wrap; font-size: .8rem; color: var(--muted); max-heig
 .tag-anomaly { color: #c9a2ff; border-color: rgba(201, 162, 255, .5); }
 tr.expired td { opacity: .55; }
 .anomaly-line { margin: .2rem 0 .6rem; }
+/* Galaxy map */
+.map-toolbar { display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; align-items: center; justify-content: space-between; }
+.map-toolbar form { margin: 0; }
+.map-toolbar label { display: flex; align-items: center; gap: .4rem; }
+.map-legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; color: var(--muted); font-size: .82rem; }
+.map-legend span { display: inline-flex; align-items: center; gap: .35rem; }
+.sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; }
+.sw-planets { background: var(--accent); }
+.sw-inactive { background: var(--yellow); }
+.sw-enemy { background: var(--red); }
+.sw-protected { background: var(--green); }
+.sw-anomaly { border: 2px solid #c9a2ff; border-radius: 50%; }
+.map-wrap { overflow: auto; max-height: 80vh; }
+.galaxy-map { width: 100%; min-width: 620px; display: block; font-family: var(--font); }
+.map-bg { fill: var(--bg-2); }
+.map-grid { stroke: var(--line); stroke-width: .08; }
+.map-label { fill: var(--muted); font-size: 1.6px; }
+.map-label-y { text-anchor: end; }
+.sys { fill: var(--accent); }
+.sys-inactive { fill: var(--yellow); }
+.sys-enemy { fill: var(--red); }
+.sys-protected { fill: var(--green); }
+.sys-anomaly { fill: none; stroke: #c9a2ff; stroke-width: .18; }
+.galaxy-map a:hover rect, .galaxy-map a:hover circle { stroke: #fff; stroke-width: .15; }
+
 .save-form { border-top: 1px solid var(--line); margin-top: .8rem; padding-top: .8rem; }
 .danger-zone { margin-top: 2rem; }
 .pagination { display: flex; gap: 1rem; align-items: center; justify-content: center; color: var(--muted); }
