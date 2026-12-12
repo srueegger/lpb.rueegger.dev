@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.3.1 (12.12.2026)
+
+- Piratenflagge als Favicon und App-Symbol
+
 ## 1.3.0 (12.12.2026)
 
 - Eigene Forschung: Waffensysteme, Schildsysteme, Materialforschung, Spionagetechnik und alle drei Antriebe eintragen
