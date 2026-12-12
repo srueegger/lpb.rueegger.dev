@@ -23,6 +23,22 @@ Text, den ein Mensch im Spiel kopiert und hier einfügt (Spielregeln: keine Auto
 - Status und Notizen für Spieler, Planeten und Allianzen mit «geändert von … am …».
 - Audit-Log, Seite «Neueste Berichte», Admins können Einträge löschen und Benutzer sperren.
 
+## Funktionen (Phase 2)
+
+- **Diplomatie** pro Allianz (neutral, verbündet, NAP, Feind). Auf Seiten von Spielern verbündeter
+  Allianzen oder von NAP-Partnern erscheint ein deutlicher Warnhinweis, auch schon in der Vorschau.
+- **Frachter-Rechner:** Aus den Ressourcen eines Berichts wird berechnet, wie viele Frachter für die Beute
+  nötig sind. Schiffe und Kapazitäten über `CARGO_SHIPS`, Beuteanteil über `LOOT_PERCENT` (Standard 50 %,
+  im Rechner direkt änderbar).
+- **Anomalien** mit Typ, Notiz und Ablaufzeit. Aktive stehen oben mit Restzeit, abgelaufene sind ausgegraut.
+  Sie erscheinen auch bei der Suche nach einem System.
+- **Galaxiekarte:** Alle Systeme mit bekannten Planeten oder Anomalien, eingefärbt nach Feind, Verbündet/NAP,
+  Inaktiv. Ein Klick öffnet das System.
+- **Autovervollständigung** für Spieler- und Allianznamen in den Suchfeldern (nicht für Koordinaten).
+- **Discord-Webhook (optional):** Ist `DISCORD_WEBHOOK_URL` gesetzt, wird jeder neu gespeicherte Bericht
+  kurz im Allianzkanal gemeldet (ohne Erwähnungen, mit Link zum Bericht). Den Webhook legt man in Discord unter
+  *Kanal bearbeiten → Integrationen → Webhooks* an.
+
 ### Koordinaten
 
 Ein Bericht wie `Spionagebericht Artos (70:46:3)` bedeutet: Sonnensystem `70:46`, Position `3`.

@@ -36,6 +36,7 @@ use App\Repository\PlayerRepository;
 use App\Repository\RateLimiter;
 use App\Repository\ReportRepository;
 use App\Repository\UserRepository;
+use App\Service\DiscordWebhook;
 use App\Service\FreighterCalculator;
 use App\Service\PlanetIntel;
 use App\Service\ReportImporter;
@@ -56,6 +57,7 @@ final class App
     public readonly AuditLog $audit;
     public readonly AnomalyRepository $anomalies;
     public readonly MapRepository $map;
+    public readonly DiscordWebhook $webhook;
     public readonly RateLimiter $rateLimiter;
     public readonly ReportImporter $importer;
     public readonly PlanetIntel $intel;
@@ -74,6 +76,7 @@ final class App
         $this->audit = new AuditLog($this->db);
         $this->anomalies = new AnomalyRepository($this->db);
         $this->map = new MapRepository($this->db);
+        $this->webhook = new DiscordWebhook($config);
         $this->rateLimiter = new RateLimiter($this->db);
         $this->parser = new SpyReportParser();
         $this->intel = new PlanetIntel($this->reports);

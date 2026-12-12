@@ -8,6 +8,7 @@ use App\Core\Request;
 use App\Core\Response;
 use App\Report\ParseException;
 use App\Report\ParsedReport;
+use App\Report\Section;
 
 final class ReportController extends Controller
 {
@@ -77,6 +78,10 @@ final class ReportController extends Controller
                 'Dieser Bericht war schon gespeichert (gleicher Planet und gleiche Zeit). Er wurde nicht doppelt angelegt.',
                 'info'
             );
+        }
+        $stored = $this->app->reports->find($saved['report_id']);
+        if ($stored !== null) {
+            $this->app->webhook->reportSaved($stored, lootable_total($result->valuesFor(Section::Resources)));
         }
         return $this->redirect('/reports/' . $saved['report_id'], 'Bericht gespeichert.');
     }
