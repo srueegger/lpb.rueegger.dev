@@ -17,11 +17,12 @@ $nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title><?= e(($title ?? '') !== '' ? $title . ' · ' : '') ?>LPB Allianzdatenbank</title>
-    <link rel="stylesheet" href="/assets/app.css?v=1">
-    <script src="/assets/app.js?v=1" defer></script>
+    <link rel="stylesheet" href="/assets/app.css?v=2">
+    <script src="/assets/app.js?v=2" defer></script>
 </head>
 <body>
 <header class="topbar">
+<div class="topbar-inner">
     <a class="brand" href="/"><span class="brand-mark">LPB</span> Allianzdatenbank</a>
     <?php if ($currentUser !== null): ?>
         <form class="topsearch" action="/search" method="get" role="search">
@@ -44,6 +45,7 @@ $nav = [
             <form action="/logout" method="post"><?= csrf_field() ?><button class="link" type="submit">Abmelden</button></form>
         </div>
     <?php endif; ?>
+</div>
 </header>
 <main class="container">
     <?php foreach ($flashes as $flash): ?>
