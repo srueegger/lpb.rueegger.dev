@@ -41,6 +41,6 @@
         </div>
     </form>
 </section>
-<p class="hint">Jede Stufe Waffen-, Schildsysteme und Materialforschung bringt +10 % Feuerkraft, Schild und Struktur.
+<p class="hint">Jede Stufe Waffen-, Schildsysteme und Materialforschung bringt +10 % Feuerkraft, Schildwert und Struktur aller Schiffe und Verteidigungsanlagen.
     Jede Antriebsstufe bringt +10 % der Grundgeschwindigkeit der Schiffe mit diesem Antrieb.
     Quelle: Void Pioneers Wiki.</p>

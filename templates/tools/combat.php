@@ -92,7 +92,7 @@ $winnerText = [
     <div class="combat-columns">
         <section class="card">
             <h2>Deine Flotte</h2>
-            <p class="hint">Forschung: Waffen <?= e($ownResearch->weapons) ?>, Schild <?= e($ownResearch->shields) ?>, Material <?= e($ownResearch->armor) ?>. <a href="/me">Ändern</a></p>
+            <p class="hint">Deine Forschung: Waffensysteme <?= e($ownResearch->weapons) ?>, Schildsysteme <?= e($ownResearch->shields) ?>, Materialforschung <?= e($ownResearch->armor) ?>. <a href="/me">Ändern</a></p>
             <div class="count-grid">
                 <?php foreach ($units->attackShips() as $u): ?>
                     <label><?= e($u->name) ?>

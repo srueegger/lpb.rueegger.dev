@@ -1,21 +1,21 @@
 <?php
 /** @var App\Game\Research $research */
-$driveNames = ['drive' => 'Triebwerk', 'impulse' => 'Impuls', 'hyperspace' => 'Hyperraum'];
+$driveNames = ['drive' => 'Triebwerktechnik', 'impulse' => 'Impulstriebwerk', 'hyperspace' => 'Hyperraumantrieb'];
 ?>
 <h1>Schiffe und Verteidigung</h1>
 <?php if (!$hasResearch): ?>
     <div class="flash flash-info">Die Werte unten sind Grundwerte. <a href="/me">Trag deine Forschung ein</a>, dann siehst du deine eigenen Werte.</div>
 <?php else: ?>
-    <p class="hint">Mit deiner Forschung: Waffen <?= e($research->weapons) ?>, Schild <?= e($research->shields) ?>,
-        Material <?= e($research->armor) ?>, Triebwerk <?= e($research->drive) ?>, Impuls <?= e($research->impulse) ?>,
-        Hyperraum <?= e($research->hyperspace) ?>. <a href="/me">Ändern</a></p>
+    <p class="hint">Mit deiner Forschung: Waffensysteme <?= e($research->weapons) ?>, Schildsysteme <?= e($research->shields) ?>,
+        Materialforschung <?= e($research->armor) ?>, Triebwerktechnik <?= e($research->drive) ?>, Impulstriebwerk <?= e($research->impulse) ?>,
+        Hyperraumantrieb <?= e($research->hyperspace) ?>. <a href="/me">Ändern</a></p>
 <?php endif; ?>
 <section class="card">
     <h2>Schiffe</h2>
     <div class="table-wrap">
     <table class="table">
         <thead><tr><th>Schiff</th><th>Antrieb</th><th class="num">Geschwindigkeit</th><th class="num">Ladung</th>
-            <th class="num">Verbrauch</th><th class="num">Feuerkraft</th><th class="num">Schild</th><th class="num">Struktur</th></tr></thead>
+            <th class="num">Verbrauch</th><th class="num">Feuerkraft</th><th class="num">Schildwert</th><th class="num">Struktur</th></tr></thead>
         <tbody>
         <?php foreach ($ships as $u): ?>
             <tr>
@@ -39,7 +39,7 @@ $driveNames = ['drive' => 'Triebwerk', 'impulse' => 'Impuls', 'hyperspace' => 'H
     <h2>Verteidigung</h2>
     <div class="table-wrap">
     <table class="table">
-        <thead><tr><th>Anlage</th><th class="num">Feuerkraft</th><th class="num">Schild</th><th class="num">Struktur</th></tr></thead>
+        <thead><tr><th>Anlage</th><th class="num">Feuerkraft</th><th class="num">Schildwert</th><th class="num">Struktur</th></tr></thead>
         <tbody>
         <?php foreach ($defenses as $u): ?>
             <tr>
