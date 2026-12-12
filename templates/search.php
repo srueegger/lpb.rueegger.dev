@@ -3,6 +3,10 @@
 <?php foreach ($coordinateResults as $result): ?>
     <section class="card">
         <h2><?= e($result['label']) ?></h2>
+        <?php foreach ($result['anomalies'] as $an): ?>
+            <p class="anomaly-line"><span class="tag tag-anomaly"><?= e($an['type']) ?></span> <?= expiry_badge($an['valid_until']) ?>
+                <?= $an['note'] ? e($an['note']) : '' ?></p>
+        <?php endforeach; ?>
         <?php if ($result['planets'] === []): ?>
             <p class="empty">Keine Planeten bekannt.</p>
         <?php else: ?>

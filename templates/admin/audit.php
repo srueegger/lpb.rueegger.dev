@@ -4,7 +4,7 @@ $actions = [
     'login' => 'angemeldet', 'ban' => 'gesperrt', 'unban' => 'entsperrt', 'role_lost' => 'Rolle verloren',
     'logout_role_lost' => 'abgemeldet (Rolle fehlt)',
 ];
-$types = ['report' => 'Bericht', 'player' => 'Spieler', 'planet' => 'Planet', 'alliance' => 'Allianz', 'user' => 'Benutzer'];
+$types = ['report' => 'Bericht', 'player' => 'Spieler', 'planet' => 'Planet', 'alliance' => 'Allianz', 'user' => 'Benutzer', 'anomaly' => 'Anomalie'];
 $links = ['report' => '/reports/', 'player' => '/players/', 'planet' => '/planets/', 'alliance' => '/alliances/'];
 ?>
 <h1>Audit-Log</h1>

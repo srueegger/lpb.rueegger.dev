@@ -191,6 +191,13 @@ pre.raw { white-space: pre-wrap; font-size: .8rem; color: var(--muted); max-heig
 .freighters input { width: 4.2rem; padding: .2rem .4rem; }
 .freighter-list { margin: .2rem 0 0; }
 .ship-count { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.grid-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .7rem; align-items: end; }
+.grid-form input { width: 100%; margin-top: .25rem; }
+.grid-form .wide { grid-column: span 2; }
+@media (max-width: 720px) { .grid-form .wide { grid-column: auto; } }
+.tag-anomaly { color: #c9a2ff; border-color: rgba(201, 162, 255, .5); }
+tr.expired td { opacity: .55; }
+.anomaly-line { margin: .2rem 0 .6rem; }
 .save-form { border-top: 1px solid var(--line); margin-top: .8rem; padding-top: .8rem; }
 .danger-zone { margin-top: 2rem; }
 .pagination { display: flex; gap: 1rem; align-items: center; justify-content: center; color: var(--muted); }

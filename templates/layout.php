@@ -9,6 +9,8 @@ $nav = [
     '/reports/new' => 'Bericht einfügen',
     '/reports' => 'Neueste Berichte',
     '/alliances' => 'Allianzen',
+    '/anomalies' => 'Anomalien',
+    '/map' => 'Karte',
 ];
 ?><!DOCTYPE html>
 <html lang="de-CH">

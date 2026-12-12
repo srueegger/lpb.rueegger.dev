@@ -29,6 +29,9 @@ final class HomeController extends Controller
         foreach (CoordinateQuery::parse($query) as $interpretation) {
             $coordinateResults[] = [
                 'label' => $interpretation->describe(),
+                'anomalies' => $interpretation->position === null
+                    ? $this->app->anomalies->inSystem($interpretation->galaxy, $interpretation->x, $interpretation->y)
+                    : [],
                 'planets' => $this->app->planets->findByCoordinateQuery(
                     $interpretation->galaxy,
                     $interpretation->x,

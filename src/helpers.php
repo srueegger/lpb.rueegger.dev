@@ -151,3 +151,29 @@ function lootable_total(array $values): int
     }
     return $total;
 }
+
+/** Badge for an expiry time: green if more than 24 hours left, yellow if less, red if expired. */
+function expiry_badge(?string $utc): string
+{
+    $date = utc_to_local($utc);
+    if ($date === null) {
+        return '<span class="age age-none">ohne Ablauf</span>';
+    }
+    $seconds = $date->getTimestamp() - time();
+    if ($seconds <= 0) {
+        $age = App\Support\Age::between($date, new DateTimeImmutable('now'));
+        return sprintf('<span class="age age-stale" title="%s">abgelaufen %s</span>', e($date->format('d.m.Y, H:i')), e($age->text));
+    }
+    $minutes = intdiv($seconds, 60);
+    $text = match (true) {
+        $minutes < 60 => "noch {$minutes} Min.",
+        $minutes < 1440 => 'noch ' . intdiv($minutes, 60) . ' Std.',
+        default => 'noch ' . intdiv($minutes, 1440) . (intdiv($minutes, 1440) === 1 ? ' Tag' : ' Tage'),
+    };
+    return sprintf(
+        '<span class="age age-%s" title="läuft ab am %s">%s</span>',
+        $seconds < 86400 ? 'aging' : 'fresh',
+        e($date->format('d.m.Y, H:i')),
+        e($text)
+    );
+}
