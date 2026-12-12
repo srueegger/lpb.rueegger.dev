@@ -402,4 +402,30 @@ final class SpyReportParserTest extends TestCase
         self::assertSame(19525181, $report->value(Section::Resources, 'Metall')?->number);
         self::assertSame('mehrere Bewegungen', $report->value(Section::Activity, 'Ausgehende Kampfbewegungen')?->raw);
     }
+
+    /** @return iterable<string, array{string, list<int>}> */
+    public static function strandProvider(): iterable
+    {
+        yield 'one strand' => ['Stufe 26', [26]];
+        yield 'two strands' => ['Stufe 26/25', [26, 25]];
+        yield 'five strands' => ['Stufe 30/30/29/29/28', [30, 30, 29, 29, 28]];
+        yield 'seven strands' => ['Stufe 31/31/30/30/30/29/27', [31, 31, 30, 30, 30, 29, 27]];
+        yield 'with spaces' => ['Stufe 12 / 12 / 11', [12, 12, 11]];
+    }
+
+    /** @param list<int> $expected */
+    #[DataProvider('strandProvider')]
+    public function testAnyNumberOfStrands(string $line, array $expected): void
+    {
+        $text = str_replace("Metallmine\nStufe 26/26/25", "Metallmine\n{$line}", self::fixture('report_shared'));
+
+        $report = $this->parser->parse($text);
+
+        $mine = $report->value(Section::Buildings, 'Metallmine');
+        self::assertNotNull($mine);
+        self::assertSame($expected, $mine->levels());
+        self::assertSame(max($expected), $mine->number);
+        self::assertTrue($mine->known);
+        self::assertSame([], $report->warnings);
+    }
 }
