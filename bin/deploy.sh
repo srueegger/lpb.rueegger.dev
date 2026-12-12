@@ -21,6 +21,8 @@ echo "Baue $(git rev-parse --short HEAD) ..."
 git archive HEAD | tar -x -C "$BUILD"
 composer install --working-dir="$BUILD" --no-dev --optimize-autoloader --no-interaction --quiet
 git rev-parse --short HEAD > "$BUILD/REVISION"
+# The project folder must stay readable for the web server group (rsync copies the mode of $BUILD).
+chmod 750 "$BUILD"
 
 echo "Übertrage nach $TARGET ..."
 rsync -az --delete \
