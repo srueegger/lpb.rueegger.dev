@@ -115,6 +115,7 @@ final class Auth
 
     private function startSession(int $userId): void
     {
+        $this->user = null;
         Session::regenerate();
         Session::set('user_id', $userId);
     }

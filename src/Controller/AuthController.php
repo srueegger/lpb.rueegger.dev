@@ -39,13 +39,13 @@ final class AuthController extends Controller
             return $this->redirect('/login', 'Die Anmeldung bei Discord wurde abgebrochen.', 'error');
         }
         try {
-            $this->app->auth->completeLogin($request->query('code'), $request->query('state'));
+            $userId = $this->app->auth->completeLogin($request->query('code'), $request->query('state'));
         } catch (AuthDenied $e) {
             return $this->redirect('/login', $e->getMessage(), 'error');
         }
         $target = Session::get('after_login');
         Session::remove('after_login');
-        if ($this->app->research->forUser((int) $this->app->auth->id()) === null) {
+        if ($this->app->research->forUser($userId) === null) {
             return $this->redirect('/me');
         }
         return $this->redirect(is_string($target) && str_starts_with($target, '/') ? $target : '/');
