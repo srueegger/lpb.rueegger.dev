@@ -171,3 +171,8 @@ tests/          PHPUnit-Tests und Fixtures
 Der Parser (`src/Report/SpyReportParser.php`) unterscheidet streng zwischen «—» (nichts vorhanden)
 und «Nicht sichtbar» (nicht ausspioniert). Unbekannte Zeilen werden nicht verworfen, sondern unter
 ihrem Abschnitt gespeichert und in der Vorschau markiert.
+
+## Lizenz
+
+Alle Rechte vorbehalten. Der Quellcode darf angesehen, aber ohne schriftliche Erlaubnis nicht verwendet, kopiert,
+verändert oder weitergegeben werden. Details in [LICENSE](LICENSE).
