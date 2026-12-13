@@ -2,6 +2,12 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.10.0 (13.12.2026)
+
+- Eigene Allianz: neue Diplomatie-Stufe «eigene Allianz» (LPB), blau auf Karte und in Systemen, mit Angriffswarnung
+- Deine eigenen Planeten werden auf der Karte und in Systemen markiert («Du»); Spielername dazu in «Mein Profil»
+- Nach dem Speichern eines Berichts oder Systems geht es direkt zurück zum Einfügen, mit Link auf das Gespeicherte
+
 ## 1.9.3 (13.12.2026)
 
 - Startseite: zuletzt eingelesene Systeme mit Inhalt und wer sie eingefügt hat

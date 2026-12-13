@@ -21,10 +21,11 @@ abstract class Controller
         return $this->app->view->render($template, $data, $status);
     }
 
-    protected function redirect(string $to, ?string $flash = null, string $type = 'success'): Response
+    /** @param array{0: string, 1: string}|null $link url and label of a link shown in the message */
+    protected function redirect(string $to, ?string $flash = null, string $type = 'success', ?array $link = null): Response
     {
         if ($flash !== null) {
-            Session::flash($type, $flash);
+            Session::flash($type, $flash, $link[0] ?? null, $link[1] ?? null);
         }
         return Response::redirect($to);
     }

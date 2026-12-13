@@ -101,6 +101,7 @@ final class App
         $this->freighters = FreighterCalculator::fromConfig($config);
         $this->view->share('freighters', $this->freighters);
         $this->view->share('currentUser', null);
+        $this->view->share('myPlayerName', null);
         $this->view->share('currentPath', '/');
         $this->view->share('myResearch', null);
         $this->view->share('lootPercent', $this->freighters->lootPercent);
@@ -194,6 +195,7 @@ final class App
             }
             $user = $this->auth->user();
             $this->view->share('currentUser', $user);
+            $this->view->share('myPlayerName', $user['player_name'] ?? null);
             $this->view->share('currentPath', $request->path);
             $myResearch = $user === null ? null : $this->research->forUser((int) $user['id']);
             $this->view->share('myResearch', $myResearch);

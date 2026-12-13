@@ -171,7 +171,7 @@ final class ReportRepository
         LEFT JOIN report_sections d ON d.report_id = r.id AND d.section = 'defense'
         LEFT JOIN report_sections rs ON rs.report_id = r.id AND rs.section = 'research'
         WHERE (d.state IS NULL OR d.state = 'not_visible' OR rs.state IS NULL OR rs.state = 'not_visible')
-          AND (a.diplomacy IS NULL OR a.diplomacy NOT IN ('ally', 'nap'))";
+          AND (a.diplomacy IS NULL OR a.diplomacy NOT IN ('own', 'ally', 'nap'))";
 
     public function delete(int $id): void
     {

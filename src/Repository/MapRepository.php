@@ -27,7 +27,7 @@ final class MapRepository
     /**
      * @return array<string, array<string, mixed>> keyed by "x:y"
      */
-    public function systems(int $galaxy): array
+    public function systems(int $galaxy, ?string $myPlayerName = null): array
     {
         $rows = $this->db->all(
             "SELECT pl.sys_x, pl.sys_y, COUNT(*) AS planet_count,
@@ -36,6 +36,8 @@ final class MapRepository
                     ELSE '' END) ORDER BY p.name SEPARATOR ', ') AS players,
                 GROUP_CONCAT(DISTINCT a.tag ORDER BY a.tag SEPARATOR ', ') AS alliances,
                 MAX(a.diplomacy = 'enemy') AS has_enemy,
+                MAX(a.diplomacy = 'own') AS has_own,
+                MAX(p.name = ?) AS has_me,
                 MAX(a.diplomacy IN ('ally', 'nap')) AS has_protected,
                 MAX(p.status IN ('inactive', 'farmed')) AS has_inactive,
                 MAX(r.last_report) AS last_report_at
@@ -46,7 +48,7 @@ final class MapRepository
                 ON r.planet_id = pl.id
              WHERE pl.galaxy = ?
              GROUP BY pl.sys_x, pl.sys_y",
-            [$galaxy]
+            [$myPlayerName ?? '', $galaxy]
         );
         $systems = [];
         foreach ($rows as $row) {
@@ -63,7 +65,7 @@ final class MapRepository
             $key = $an['sys_x'] . ':' . $an['sys_y'];
             $systems[$key] ??= [
                 'sys_x' => $an['sys_x'], 'sys_y' => $an['sys_y'], 'planet_count' => 0, 'players' => null,
-                'alliances' => null, 'has_enemy' => 0, 'has_protected' => 0, 'has_inactive' => 0,
+                'alliances' => null, 'has_enemy' => 0, 'has_own' => 0, 'has_me' => 0, 'has_protected' => 0, 'has_inactive' => 0,
                 'last_report_at' => null, 'anomalies' => [],
             ];
             $systems[$key]['anomalies'][] = $an['type'] . ($an['position'] === null ? '' : ' (Position ' . $an['position'] . ')');

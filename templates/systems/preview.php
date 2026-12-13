@@ -58,6 +58,7 @@ $systemKey = $system->sysX . ':' . $system->sysY;
         'y' => $system->sysY,
         'observedUtc' => $observedUtc,
         'knownAnomalies' => $inspection['known_anomalies'],
+        'ownTags' => $ownTags,
         'slots' => array_map(static fn (App\Report\SystemSlot $s): array => [
             'position' => $s->position,
             'kind' => $s->kind->value,

@@ -25,11 +25,11 @@ final class MapController extends Controller
             sort($galaxies);
         }
 
-        $systems = $this->app->map->systems($galaxy);
+        $systems = $this->app->map->systems($galaxy, $this->app->auth->user()['player_name'] ?? null);
         foreach ($this->app->scans->summaries($galaxy) as $key => $scan) {
             $systems[$key] ??= [
                 'sys_x' => $scan['sys_x'], 'sys_y' => $scan['sys_y'], 'planet_count' => 0, 'players' => null,
-                'alliances' => null, 'has_enemy' => 0, 'has_protected' => 0, 'has_inactive' => 0,
+                'alliances' => null, 'has_enemy' => 0, 'has_own' => 0, 'has_me' => 0, 'has_protected' => 0, 'has_inactive' => 0,
                 'last_report_at' => null, 'anomalies' => [],
             ];
             $scan['npc_active'] = (int) $scan['npc_count'] > 0

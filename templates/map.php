@@ -2,7 +2,9 @@
 /** @var array<string, array> $systems @var int $size */
 $category = static function (array $s): string {
     return match (true) {
+        (int) $s['has_me'] === 1 => 'me',
         (int) $s['has_enemy'] === 1 => 'enemy',
+        (int) $s['has_own'] === 1 => 'own',
         (int) $s['has_protected'] === 1 => 'protected',
         (int) $s['has_inactive'] === 1 => 'inactive',
         (int) $s['planet_count'] > 0 => 'planets',
@@ -16,6 +18,7 @@ foreach ($systems as $key => $s) {
         'players' => (string) ($s['players'] ?? ''),
         'alliances' => (string) ($s['alliances'] ?? ''),
         'anomalies' => $s['anomalies'],
+        'me' => (int) $s['has_me'] === 1,
         'scan' => isset($s['scan']) ? [
             'age' => age_text($s['scan']['scanned_at']),
             'free' => (int) $s['scan']['free_count'],
@@ -44,6 +47,8 @@ foreach ($systems as $key => $s) {
             <button class="button small" type="submit">Öffnen</button>
         </form>
         <div class="map-legend">
+            <span><i class="sw sw-me"></i>Du</span>
+            <span><i class="sw sw-own"></i>Eigene Allianz</span>
             <span><i class="sw sw-planets"></i>Planeten bekannt</span>
             <span><i class="sw sw-inactive"></i>Inaktive / abgefarmt</span>
             <span><i class="sw sw-enemy"></i>Feind</span>
@@ -70,6 +75,9 @@ foreach ($systems as $key => $s) {
                 $y = (int) $s['sys_y']; ?>
                 <?php if ((int) $s['planet_count'] > 0): ?>
                     <rect x="<?= $x + .05 ?>" y="<?= $y + .05 ?>" width=".9" height=".9" rx=".15" class="sys sys-<?= e($category($s)) ?>"/>
+                    <?php if ((int) $s['has_me'] === 1): ?>
+                        <rect x="<?= $x - .3 ?>" y="<?= $y - .3 ?>" width="1.6" height="1.6" rx=".3" class="sys-me-ring"/>
+                    <?php endif; ?>
                 <?php elseif (isset($s['scan'])): ?>
                     <rect x="<?= $x + .2 ?>" y="<?= $y + .2 ?>" width=".6" height=".6" rx=".1" class="sys-scanned"/>
                 <?php endif; ?>

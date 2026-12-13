@@ -21,6 +21,7 @@ final class ProfileController extends Controller
             'lootChoices' => ResearchRepository::LOOT_CHOICES,
             'updatedAt' => $stored['updated_at'] ?? null,
             'welcome' => $stored === null,
+            'playerName' => $this->app->auth->user()['player_name'] ?? null,
         ]);
     }
 
@@ -35,7 +36,9 @@ final class ProfileController extends Controller
         $loot = (int) $request->input('loot_percent', '0');
         $loot = in_array($loot, ResearchRepository::LOOT_CHOICES, true) ? $loot : null;
         $this->app->research->save($userId, $research, $loot);
-        $this->app->audit->record($userId, 'update', 'profile', $userId, $research->toArray() + ['loot_percent' => $loot]);
+        $playerName = self::clean($request->input('player_name'), 100);
+        $this->app->users->setPlayerName($userId, $playerName);
+        $this->app->audit->record($userId, 'update', 'profile', $userId, $research->toArray() + ['loot_percent' => $loot, 'player_name' => $playerName]);
         return $this->redirect('/me', 'Dein Profil ist gespeichert. Die Rechner verwenden jetzt diese Werte.');
     }
 }

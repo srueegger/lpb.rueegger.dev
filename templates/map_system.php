@@ -41,8 +41,13 @@ $scannedAt = $scan['scan']['scanned_at'] ?? null;
                 if ($slot !== null && $slot['kind'] === 'npc') {
                     $classes[] = 'slot-npc';
                 }
-                if ($pl !== null && in_array($pl['diplomacy'] ?? null, ['ally', 'nap', 'enemy'], true)) {
+                if ($pl !== null && in_array($pl['diplomacy'] ?? null, ['own', 'ally', 'nap', 'enemy'], true)) {
                     $classes[] = 'dip-row-' . $pl['diplomacy'];
+                }
+                $isMe = $pl !== null && $myPlayerName !== null && $pl['player_name'] !== null
+                    && mb_strtolower($pl['player_name']) === mb_strtolower($myPlayerName);
+                if ($isMe) {
+                    $classes[] = 'is-me';
                 } ?>
                 <tr class="<?= e(implode(' ', $classes)) ?>">
                     <td class="num pos"><?= e($pos) ?></td>
@@ -67,6 +72,7 @@ $scannedAt = $scan['scan']['scanned_at'] ?? null;
                     </td>
                     <td><?php if ($pl !== null && $pl['player_id'] !== null): ?>
                             <?= player_link($pl['player_id'], $pl['player_name'], $pl['player_status']) ?>
+                            <?php if ($isMe): ?><span class="tag tag-me">Du</span><?php endif; ?>
                         <?php elseif ($fromScan && $slot['player_name'] !== null): ?>
                             <?= e($slot['player_name']) ?>
                         <?php endif; ?></td>

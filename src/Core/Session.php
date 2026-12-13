@@ -61,12 +61,12 @@ final class Session
         }
     }
 
-    public static function flash(string $type, string $message): void
+    public static function flash(string $type, string $message, ?string $linkUrl = null, ?string $linkLabel = null): void
     {
-        $_SESSION['_flash'][] = ['type' => $type, 'message' => $message];
+        $_SESSION['_flash'][] = ['type' => $type, 'message' => $message, 'link_url' => $linkUrl, 'link_label' => $linkLabel];
     }
 
-    /** @return list<array{type: string, message: string}> */
+    /** @return list<array{type: string, message: string, link_url?: ?string, link_label?: ?string}> */
     public static function takeFlashes(): array
     {
         $flashes = $_SESSION['_flash'] ?? [];

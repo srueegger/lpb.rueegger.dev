@@ -9,6 +9,7 @@ use App\Core\Database;
 final class AllianceRepository
 {
     public const DIPLOMACY = [
+        'own' => 'eigene Allianz',
         'neutral' => 'neutral',
         'ally' => 'verbündet',
         'nap' => 'NAP',
@@ -16,7 +17,7 @@ final class AllianceRepository
     ];
 
     /** Diplomacy states whose members must not be attacked. */
-    public const PROTECTED = ['ally', 'nap'];
+    public const PROTECTED = ['own', 'ally', 'nap'];
 
     public function __construct(private readonly Database $db)
     {
@@ -49,6 +50,15 @@ final class AllianceRepository
         return $this->db->insert(
             'INSERT INTO alliances (tag, created_at, updated_at, updated_by) VALUES (?, ?, ?, ?)',
             [$tag, $now, $now, $userId]
+        );
+    }
+
+    /** @return list<string> tags of the own alliance(s) */
+    public function ownTags(): array
+    {
+        return array_map(
+            static fn (array $r): string => (string) $r['tag'],
+            $this->db->all("SELECT tag FROM alliances WHERE diplomacy = 'own' ORDER BY tag")
         );
     }
 

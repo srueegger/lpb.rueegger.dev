@@ -134,9 +134,11 @@ function diplomacy_warning(?string $diplomacy, ?string $tag): string
     if (!in_array($diplomacy, App\Repository\AllianceRepository::PROTECTED, true)) {
         return '';
     }
-    $text = $diplomacy === 'ally'
-        ? 'Achtung: Die Allianz %s ist mit uns verbündet. Nicht angreifen!'
-        : 'Achtung: Mit der Allianz %s besteht ein Nichtangriffspakt (NAP). Nicht angreifen!';
+    $text = match ($diplomacy) {
+        'own' => 'Achtung: %s ist unsere eigene Allianz. Nicht angreifen!',
+        'ally' => 'Achtung: Die Allianz %s ist mit uns verbündet. Nicht angreifen!',
+        default => 'Achtung: Mit der Allianz %s besteht ein Nichtangriffspakt (NAP). Nicht angreifen!',
+    };
     return '<div class="flash flash-danger">' . e(sprintf($text, (string) $tag)) . '</div>';
 }
 

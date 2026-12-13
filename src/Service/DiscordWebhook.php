@@ -63,6 +63,7 @@ final class DiscordWebhook
             $fields[] = ['name' => 'Allianz', 'value' => (string) $report['alliance_tag'], 'inline' => true];
         }
         $warning = match ($report['diplomacy'] ?? null) {
+            'own' => 'Eigene Allianz, nicht angreifen!',
             'ally' => 'Verbündete Allianz, nicht angreifen!',
             'nap' => 'NAP-Partner, nicht angreifen!',
             default => null,

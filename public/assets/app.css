@@ -20,6 +20,7 @@
     --orange: #f0883e;
     --red: #ef5b5b;
     --violet: #b48cff;
+    --own: #7aa2f7;          /* own alliance */
     --slate: #8fa6b2;
 
     --radius: 6px;
@@ -259,6 +260,7 @@ ul.plain li { padding: .25rem 0; }
 .state-not_visible, .state-missing { color: var(--orange); border-color: rgba(240, 136, 62, .4); }
 
 .dip { border-radius: 3px; font-weight: 650; font-size: .72rem; border-color: transparent; }
+.dip-own { background: rgba(122, 162, 247, .18); color: var(--own); }
 .dip-ally { background: rgba(111, 207, 143, .16); color: var(--green); }
 .dip-nap { background: rgba(143, 166, 178, .18); color: #b9cdd6; }
 .dip-enemy { background: rgba(239, 91, 91, .18); color: #ff8080; }
@@ -344,6 +346,8 @@ tr.expired td { opacity: .5; }
 .map-legend span { display: inline-flex; align-items: center; gap: .35rem; }
 .sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; }
 .sw-planets { background: var(--bone); }
+.sw-own { background: var(--own); }
+.sw-me { background: var(--own); box-shadow: 0 0 0 2px var(--hull), 0 0 0 3px var(--brass); }
 .sw-inactive { background: var(--brass); }
 .sw-enemy { background: var(--red); }
 .sw-protected { background: var(--green); }
@@ -360,6 +364,8 @@ tr.expired td { opacity: .5; }
 .sys-inactive { fill: var(--brass); }
 .sys-enemy { fill: var(--red); }
 .sys-protected { fill: var(--green); }
+.sys-own, .sys-me { fill: var(--own); }
+.sys-me-ring { fill: none; stroke: var(--brass); stroke-width: .18; pointer-events: none; }
 .sys-scanned { fill: none; stroke: var(--driftwood); stroke-width: .1; opacity: .7; }
 .sys-npc { fill: none; stroke: var(--orange); stroke-width: .16; pointer-events: none; }
 .sys-anomaly { fill: none; stroke: var(--violet); stroke-width: .18; transform-box: fill-box; transform-origin: center; animation: anomaly 3s ease-in-out infinite; }
@@ -470,6 +476,7 @@ td.gain { color: var(--green); }
 
 /* ---------- Research ledger ---------- */
 .logbook { max-width: 640px; }
+.ledger-text { width: min(14rem, 100%); }
 .ledger { background: var(--hull); border: 1px solid var(--rope); border-radius: var(--radius); }
 .ledger-group + .ledger-group { border-top: 1px solid var(--rope); }
 .ledger-head { padding: 1.1rem 1.3rem .35rem; }
@@ -584,6 +591,10 @@ td.gain { color: var(--green); }
 .system-table tr.is-empty td.pos { color: #5d5562; font-weight: 400; }
 .system-table tr.dip-row-ally td:first-child, .system-table tr.dip-row-nap td:first-child { box-shadow: inset 3px 0 0 var(--green); }
 .system-table tr.dip-row-enemy td:first-child { box-shadow: inset 3px 0 0 var(--red); }
+.system-table tr.dip-row-own td:first-child { box-shadow: inset 3px 0 0 var(--own); }
+.system-table tr.is-me td { background: rgba(226, 182, 90, .07); }
+.system-table tr.is-me td:first-child { box-shadow: inset 3px 0 0 var(--brass); }
+.tag-me { color: var(--brass); border-color: rgba(226, 182, 90, .55); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 720px) {
     .system-table th:nth-child(5), .system-table td:nth-child(5) { display: none; }

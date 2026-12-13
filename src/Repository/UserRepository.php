@@ -71,6 +71,11 @@ final class UserRepository
         );
     }
 
+    public function setPlayerName(int $userId, ?string $playerName): void
+    {
+        $this->db->run('UPDATE users SET player_name = ? WHERE id = ?', [$playerName, $userId]);
+    }
+
     public function setBanned(int $userId, bool $banned): void
     {
         $this->db->run('UPDATE users SET is_banned = ? WHERE id = ?', [(int) $banned, $userId]);

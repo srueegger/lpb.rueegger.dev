@@ -24,8 +24,8 @@ $nav = [
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta name="theme-color" content="#17151a">
-    <link rel="stylesheet" href="/assets/app.css?v=21">
-    <script src="/assets/app.js?v=9" defer></script>
+    <link rel="stylesheet" href="/assets/app.css?v=22">
+    <script src="/assets/app.js?v=10" defer></script>
 </head>
 <body>
 <header class="topbar">
@@ -68,7 +68,8 @@ $nav = [
             <a href="/me">Jetzt eintragen</a></div>
     <?php endif; ?>
     <?php foreach ($flashes as $flash): ?>
-        <div class="flash flash-<?= e($flash['type']) ?>"><?= e($flash['message']) ?></div>
+        <div class="flash flash-<?= e($flash['type']) ?><?= ($flash['link_url'] ?? null) !== null ? ' has-link' : '' ?>"><?= e($flash['message']) ?>
+            <?php if (($flash['link_url'] ?? null) !== null): ?> <a href="<?= e($flash['link_url']) ?>"><?= e($flash['link_label'] ?? 'Ansehen') ?></a><?php endif; ?></div>
     <?php endforeach; ?>
     <?= $content ?>
 </main>

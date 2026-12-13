@@ -89,18 +89,23 @@ final class ReportController extends Controller
         $tag = self::clean($request->input('alliance_tag'), 20);
         $saved = $this->app->importer->save($result, $text, $tag, $this->app->userId());
 
+        $link = ['/reports/' . $saved['report_id'], 'Bericht ansehen'];
         if ($saved['duplicate']) {
             return $this->redirect(
-                '/reports/' . $saved['report_id'],
+                '/reports/new',
                 'Dieser Bericht war schon gespeichert (gleicher Planet und gleiche Zeit). Er wurde nicht doppelt angelegt.',
-                'info'
+                'info',
+                $link
             );
         }
         $stored = $this->app->reports->find($saved['report_id']);
         if ($stored !== null) {
             $this->app->webhook->reportSaved($stored, lootable_total($result->valuesFor(Section::Resources)));
         }
-        return $this->redirect('/reports/' . $saved['report_id'], 'Bericht gespeichert.');
+        return $this->redirect('/reports/new', sprintf(
+            'Bericht %s (%d:%d:%d) gespeichert. Du kannst gleich den nächsten einfügen.',
+            $result->playerName, $result->sysX, $result->sysY, $result->position
+        ), 'success', $link);
     }
 
     public function show(Request $request, string $id): Response
@@ -146,6 +151,7 @@ final class ReportController extends Controller
             'text' => $text,
             'galaxy' => $this->app->systemImporter->galaxyOf($system),
             'inspection' => $this->app->systemImporter->inspect($system),
+            'ownTags' => $this->app->alliances->ownTags(),
         ]);
     }
 

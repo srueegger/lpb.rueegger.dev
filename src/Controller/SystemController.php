@@ -29,11 +29,12 @@ final class SystemController extends Controller
             'g' => $this->app->systemImporter->galaxyOf($system),
             'system' => $system->sysX . ':' . $system->sysY,
         ]);
+        $link = [$target, 'Auf der Karte ansehen'];
         if ($saved['duplicate']) {
-            return $this->redirect($target, 'Dieses System war mit derselben Zeit schon gespeichert.', 'info');
+            return $this->redirect('/reports/new', 'Dieses System war mit derselben Zeit schon gespeichert.', 'info', $link);
         }
         $count = count($saved['changes']);
-        return $this->redirect($target, sprintf(
+        return $this->redirect('/reports/new', sprintf(
             'System %d:%d gespeichert. %s',
             $system->sysX,
             $system->sysY,
@@ -42,6 +43,6 @@ final class SystemController extends Controller
                 1 => '1 Änderung an Spielern oder Planeten übernommen.',
                 default => "{$count} Änderungen an Spielern oder Planeten übernommen.",
             }
-        ));
+        ), 'success', $link);
     }
 }

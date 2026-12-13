@@ -10,7 +10,7 @@
     <?php endif; ?>
     <form action="/reports/preview" method="post">
         <?= csrf_field() ?>
-        <textarea name="report" rows="18" required placeholder="Ganze Seite des Spionageberichts oder des Sonnensystems"><?= e($text) ?></textarea>
+        <textarea name="report" rows="18" required autofocus placeholder="Ganze Seite des Spionageberichts oder des Sonnensystems"><?= e($text) ?></textarea>
         <button class="button primary" type="submit">Vorschau anzeigen</button>
     </form>
 </section>

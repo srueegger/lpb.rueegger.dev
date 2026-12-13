@@ -44,6 +44,20 @@ $groupNotes = [
 
     <form action="/me" method="post" class="ledger">
         <?= csrf_field() ?>
+        <section class="ledger-group">
+            <header class="ledger-head">
+                <h2>Im Spiel</h2>
+                <p>Damit werden deine eigenen Planeten auf der Karte und in den Systemen markiert.</p>
+            </header>
+            <div class="ledger-row">
+                <div class="ledger-label">
+                    <label for="player-name">Spielername</label>
+                    <span class="ledger-hint">Genau so geschrieben wie im Spiel.</span>
+                </div>
+                <input id="player-name" class="ledger-text" name="player_name" maxlength="100" autocomplete="off"
+                       value="<?= e($playerName ?? '') ?>" placeholder="z.B. kim88">
+            </div>
+        </section>
         <?php foreach ($groups as $group => $fields): ?>
             <section class="ledger-group">
                 <header class="ledger-head">

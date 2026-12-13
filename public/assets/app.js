@@ -76,7 +76,7 @@ document.querySelectorAll('input[data-suggest]').forEach((input) => {
             if (item.diplomacy && item.diplomacy !== 'neutral') {
                 const dip = document.createElement('span');
                 dip.className = 'dip dip-' + item.diplomacy;
-                dip.textContent = { ally: 'verbündet', nap: 'NAP', enemy: 'Feind' }[item.diplomacy] ?? item.diplomacy;
+                dip.textContent = { own: 'eigene Allianz', ally: 'verbündet', nap: 'NAP', enemy: 'Feind' }[item.diplomacy] ?? item.diplomacy;
                 a.append(dip);
             }
             if (item.detail) {
@@ -165,7 +165,7 @@ if (topbar) {
 }
 
 // Success and info messages fade out after a few seconds.
-document.querySelectorAll('.container > .flash-success, .container > .flash-info').forEach((flash) => {
+document.querySelectorAll('.container > .flash-success:not(.has-link), .container > .flash-info:not(.has-link)').forEach((flash) => {
     setTimeout(() => {
         flash.classList.add('is-leaving');
         flash.addEventListener('transitionend', () => flash.remove(), { once: true });
@@ -310,6 +310,9 @@ if (mapWrap) {
         title.textContent = `${pad(cell.x)}:${pad(cell.y)}`;
         tip.append(title);
         const lines = [];
+        if (info?.me) {
+            lines.push('Hier hast du einen Planeten');
+        }
         if (info?.planets) {
             lines.push(`${info.planets} Planet${info.planets === 1 ? '' : 'en'}: ${info.players}`);
         }
