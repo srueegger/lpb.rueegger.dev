@@ -457,4 +457,47 @@ final class SpyReportParserTest extends TestCase
         $this->expectExceptionMessage('mehrere');
         $this->parser->parse($text);
     }
+
+    /** @return iterable<string, array{string}> */
+    public static function plainFixtures(): iterable
+    {
+        yield 'eigener Bericht' => ['report_full'];
+        yield 'teilweise sichtbar' => ['report_partial'];
+        yield 'geteilt, Multi-Minen' => ['report_shared'];
+    }
+
+    /** Pasting the whole game page gives exactly the same result as pasting only the report. */
+    #[\PHPUnit\Framework\Attributes\DataProvider('plainFixtures')]
+    public function testWholePageGivesSameResultAsReportAlone(string $name): void
+    {
+        $page = self::fixture('report_fullpage');
+        $reportStart = strpos($page, "Spionagebericht Flow (47:42:12)\nNachricht von");
+        $reportEnd = strpos($page, 'Impressum');
+        self::assertNotFalse($reportStart);
+        self::assertNotFalse($reportEnd);
+        $wrapped = substr($page, 0, $reportStart) . self::fixture($name) . "\n" . substr($page, $reportEnd);
+
+        $plain = $this->parseFixture($name);
+        $fromPage = $this->parser->parse($wrapped);
+
+        self::assertEquals($plain, $fromPage);
+    }
+
+    public function testWholePageKeepsAllStrandsOfMultiMines(): void
+    {
+        $page = self::fixture('report_fullpage');
+        $reportStart = (int) strpos($page, "Spionagebericht Flow (47:42:12)\nNachricht von");
+        $text = substr($page, 0, $reportStart)
+            . str_replace('Stufe 28/28/27', 'Stufe 30/29/29/28/28/27/27', self::fixture('report_shared'));
+
+        $report = $this->parser->parse($text);
+
+        $wind = $report->value(Section::Buildings, 'Windkraftwerk');
+        self::assertSame([30, 29, 29, 28, 28, 27, 27], $wind?->levels());
+        self::assertSame(30, $wind?->number);
+        self::assertSame([26, 26, 25], $report->value(Section::Buildings, 'Metallmine')?->levels());
+        self::assertSame(10, $report->probesLost);
+        self::assertSame(32, $report->probesSent);
+        self::assertSame([], $report->warnings);
+    }
 }
