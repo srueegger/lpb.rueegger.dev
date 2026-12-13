@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.13.3 (13.12.2026)
+
+- Admin, Benutzer: neue Spalte «Systeme» mit der Zahl eingelesener und als leer bestätigter Systeme pro Mitglied
+
 ## 1.13.2 (13.12.2026)
 
 - Galaxiekarte: eingelesene Systeme ohne Spieler wieder gefüllt, graublau bis 7 Tage, rostbraun wenn älter (neu einlesen)

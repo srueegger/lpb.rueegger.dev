@@ -88,7 +88,9 @@ final class UserRepository
     public function all(): array
     {
         return $this->db->all(
-            'SELECT u.*, (SELECT COUNT(*) FROM spy_reports r WHERE r.uploaded_by = u.id) AS report_count
+            'SELECT u.*, (SELECT COUNT(*) FROM spy_reports r WHERE r.uploaded_by = u.id) AS report_count,
+                (SELECT COUNT(*) FROM system_scans s WHERE s.uploaded_by = u.id) AS system_count,
+                (SELECT COUNT(*) FROM system_scans s WHERE s.uploaded_by = u.id AND s.manual = 1) AS system_manual_count
              FROM users u ORDER BY u.last_login_at DESC'
         );
     }

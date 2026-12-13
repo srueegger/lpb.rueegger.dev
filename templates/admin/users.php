@@ -3,7 +3,7 @@
 <section class="card">
 <div class="table-wrap">
 <table class="table">
-    <thead><tr><th>Name</th><th>Discord-ID</th><th>Letzter Login</th><th>Rolle geprüft</th><th class="num">Berichte</th><th>Status</th><th></th></tr></thead>
+    <thead><tr><th>Name</th><th>Discord-ID</th><th>Letzter Login</th><th>Rolle geprüft</th><th class="num">Berichte</th><th class="num">Systeme</th><th>Status</th><th></th></tr></thead>
     <tbody>
     <?php foreach ($users as $u): ?>
         <tr>
@@ -13,6 +13,8 @@
             <td><?= $u['last_login_at'] ? age_badge($u['last_login_at']) : '–' ?></td>
             <td><?= $u['roles_checked_at'] ? age_badge($u['roles_checked_at']) : '–' ?></td>
             <td class="num"><?= e($u['report_count']) ?></td>
+            <td class="num"><?= e(fmt_number($u['system_count'])) ?>
+                <?php if ((int) $u['system_manual_count'] > 0): ?><div class="muted small-num" title="Mit einem Klick als leer bestätigt, ohne Einfügen">davon <?= e(fmt_number($u['system_manual_count'])) ?> leer bestätigt</div><?php endif; ?></td>
             <td><?= (int) $u['is_banned'] === 1 ? '<span class="tag tag-warn">gesperrt</span>' : 'aktiv' ?></td>
             <td>
                 <?php if ((int) $u['id'] !== (int) $currentUser['id']): ?>
