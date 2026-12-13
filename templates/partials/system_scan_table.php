@@ -13,7 +13,8 @@
         $parts = [];
         $players = (int) $s['player_count'];
         $free = (int) $s['free_count'];
-        $parts[] = $players === 0 ? 'keine Spieler' : ($players === 1 ? '1 Spieler' : $players . ' Spieler');
+        $parts[] = (int) ($s['manual'] ?? 0) === 1 ? 'leer, von Hand bestätigt'
+            : ($players === 0 ? 'keine Spieler' : ($players === 1 ? '1 Spieler' : $players . ' Spieler'));
         if ($free > 0) {
             $parts[] = $free . ' kolonisierbar';
         } ?>

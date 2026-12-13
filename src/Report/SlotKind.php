@@ -15,6 +15,8 @@ enum SlotKind: string
     /** NPC such as Marauder; disappears again after 48 to 72 hours. */
     case Npc = 'npc';
     case Anomaly = 'anomaly';
+    /** No player, confirmed by hand without pasting: free or empty is not known. */
+    case None = 'none';
 
     public function label(): string
     {
@@ -24,6 +26,7 @@ enum SlotKind: string
             self::Player => 'Spieler',
             self::Npc => 'NPC',
             self::Anomaly => 'Anomalie',
+            self::None => 'kein Spieler',
         };
     }
 }

@@ -161,6 +161,7 @@ final class App
         $r->get('/systems', $systems->index(...));
         $r->get('/inactive', $farm->index(...));
         $r->post('/systems/save', $systems->save(...));
+        $r->post('/systems/mark-empty', $systems->markEmpty(...));
         $r->get('/reports/{id}', $reports->show(...));
         $r->post('/reports/{id}/delete', $reports->delete(...));
 

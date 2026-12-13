@@ -2,6 +2,11 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.13.0 (13.12.2026)
+
+- Karte: Knopf «Als leer bestätigen» im Systemfenster, wenn dort keine Spieler bekannt sind: ein Klick statt Einfügen
+- Bestätigte Systeme zählen in der Abdeckung und erscheinen in der Systemliste als «leer, von Hand bestätigt»
+
 ## 1.12.1 (13.12.2026)
 
 - Kampfschätzung entfernt: dafür gibt es im Spiel den WarSim

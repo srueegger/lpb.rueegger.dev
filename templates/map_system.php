@@ -21,7 +21,7 @@ $scannedAt = $scan['scan']['scanned_at'] ?? null;
         <div class="system-links">
             <span class="meta"><?= $occupied === 0 ? 'Keine Planeten bekannt.' : $occupied . ' von 16 Positionen bekannt.' ?>
                 <?php if ($scannedAt !== null): ?>
-                    <span class="scan-meta">System eingelesen <?= age_badge($scannedAt) ?> von <?= e(user_name($scan['scan']['uploaded_by_display'], $scan['scan']['uploaded_by_name'])) ?></span>
+                    <span class="scan-meta"><?= (int) $scan['scan']['manual'] === 1 ? 'Als leer bestätigt' : 'System eingelesen' ?> <?= age_badge($scannedAt) ?> von <?= e(user_name($scan['scan']['uploaded_by_display'], $scan['scan']['uploaded_by_name'])) ?></span>
                 <?php else: ?>
                     <span class="scan-meta">System noch nie eingelesen.</span>
                 <?php endif; ?></span>
@@ -33,7 +33,7 @@ $scannedAt = $scan['scan']['scanned_at'] ?? null;
             <?php foreach ($rows as $pos => $row):
                 $pl = $row['planet'];
                 $slot = $scanSlots[$pos] ?? null;
-                $fromScan = $pl === null && $row['anomalies'] === [] && $slot !== null && $slot['kind'] !== 'empty';
+                $fromScan = $pl === null && $row['anomalies'] === [] && $slot !== null && !in_array($slot['kind'], ['empty', 'none'], true);
                 $classes = [];
                 if ($pl === null && $row['anomalies'] === [] && !$fromScan) {
                     $classes[] = 'is-empty';
@@ -65,7 +65,7 @@ $scannedAt = $scan['scan']['scanned_at'] ?? null;
                             <?= slot_kind_text($slot, (string) $scannedAt) ?>
                         <?php elseif ($pl !== null && $slot !== null && $slot['kind'] === 'npc'): ?>
                             <span class="tag tag-npc">NPC</span> <?= npc_expiry_text((string) $scannedAt) ?>
-                        <?php elseif ($pl === null && $row['anomalies'] === [] && $slot !== null): ?>
+                        <?php elseif ($pl === null && $row['anomalies'] === [] && $slot !== null && $slot['kind'] === 'empty'): ?>
                             <span class="muted">leer, Planet mit Voyager erschaffen</span>
                         <?php endif; ?>
                         <?php if ($slot !== null && (int) $slot['debris'] === 1): ?><span class="tag tag-debris" title="Trümmerfeld">TF</span><?php endif; ?>
@@ -91,6 +91,17 @@ $scannedAt = $scan['scan']['scanned_at'] ?? null;
                 <?php foreach ($unplacedAnomalies as $an): ?>
                     <span class="tag tag-anomaly"><?= e($an['type']) ?></span>
                 <?php endforeach; ?></p>
+        <?php endif; ?>
+        <?php $hasPlayers = array_filter($rows, static fn (array $r): bool => $r['planet'] !== null && $r['planet']['player_id'] !== null) !== []; ?>
+        <?php if (!$hasPlayers): ?>
+            <form method="post" action="/systems/mark-empty" class="mark-empty">
+                <?= csrf_field() ?>
+                <input type="hidden" name="g" value="<?= e($galaxy) ?>">
+                <input type="hidden" name="x" value="<?= e($x) ?>">
+                <input type="hidden" name="y" value="<?= e($y) ?>">
+                <button class="button small" type="submit">Als leer bestätigen</button>
+                <span class="hint">Im Spiel nachgeschaut und hier wohnt niemand? Ein Klick genügt, ohne Einfügen.</span>
+            </form>
         <?php endif; ?>
         <p class="hint">Position 8 ist der Übergangspunkt: Flüge in andere Systeme laufen immer über Position 8.</p>
     </div>

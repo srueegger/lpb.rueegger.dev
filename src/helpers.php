@@ -287,6 +287,7 @@ function slot_kind_text(array $slot, string $observedUtc): string
     return match ($slot['kind']) {
         'empty' => '<span class="muted">leer, Planet mit Voyager erschaffen</span>',
         'free' => '<span class="tag tag-free">unbewohnt</span> <span class="muted">kolonisierbar</span>',
+        'none' => '<span class="muted">kein Spieler</span>',
         'npc' => $planet . '<span class="tag tag-npc">NPC</span> ' . npc_expiry_text($observedUtc),
         'anomaly' => '<span class="tag tag-anomaly">Anomalie</span>'
             . ($slot['alliance_tag'] === null ? '' : ' <span class="muted">gehalten von [' . e($slot['alliance_tag']) . ']</span>'),

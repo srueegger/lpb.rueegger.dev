@@ -111,11 +111,11 @@ final class SystemScanRepository
         return (int) $this->db->value('SELECT COUNT(*) FROM (SELECT 1 FROM system_scans GROUP BY galaxy, sys_x, sys_y) t');
     }
 
-    public function create(int $galaxy, int $x, int $y, string $scannedAtUtc, int $userId): int
+    public function create(int $galaxy, int $x, int $y, string $scannedAtUtc, int $userId, bool $manual = false): int
     {
         return $this->db->insert(
-            'INSERT INTO system_scans (galaxy, sys_x, sys_y, scanned_at, uploaded_by, uploaded_at) VALUES (?, ?, ?, ?, ?, ?)',
-            [$galaxy, $x, $y, $scannedAtUtc, $userId, Database::now()]
+            'INSERT INTO system_scans (galaxy, sys_x, sys_y, scanned_at, uploaded_by, uploaded_at, manual) VALUES (?, ?, ?, ?, ?, ?, ?)',
+            [$galaxy, $x, $y, $scannedAtUtc, $userId, Database::now(), (int) $manual]
         );
     }
 

@@ -8,6 +8,7 @@ use App\Core\Config;
 use App\Core\Database;
 use App\Report\ParsedSystem;
 use App\Report\SlotKind;
+use App\Report\SystemViewParser;
 use App\Report\SystemSlot;
 use App\Repository\AllianceRepository;
 use App\Repository\AnomalyRepository;
@@ -100,6 +101,42 @@ final class SystemImporter
             ]);
 
             return ['scan_id' => $scanId, 'duplicate' => false, 'changes' => $changes];
+        });
+    }
+
+    /**
+     * Records that a member looked at the system in the game and found no players, without pasting it.
+     *
+     * Refused while players are known there: then the system must be pasted, so that the
+     * database learns where they went.
+     *
+     * @return string|null an error message, or null when the system was recorded as empty
+     */
+    public function markEmpty(int $galaxy, int $x, int $y, int $userId): ?string
+    {
+        return $this->db->transaction(function () use ($galaxy, $x, $y, $userId): ?string {
+            $owners = array_filter(
+                $this->planets->findByCoordinateQuery($galaxy, $x, $y, null),
+                static fn (array $p): bool => $p['player_id'] !== null
+            );
+            if ($owners !== []) {
+                return sprintf(
+                    'In System %d:%d sind Spieler bekannt. Bitte füge das System ein, damit die Datenbank sieht, was sich geändert hat.',
+                    $x, $y
+                );
+            }
+            $now = Database::now();
+            if ($this->scans->findByTime($galaxy, $x, $y, $now) !== null) {
+                return null;
+            }
+            $scanId = $this->scans->create($galaxy, $x, $y, $now, $userId, true);
+            foreach (range(1, SystemViewParser::POSITIONS) as $position) {
+                $this->scans->addSlot($scanId, $position, SlotKind::None->value, null, null, null, null, false);
+            }
+            $this->audit->record($userId, 'create', 'system_scan', $scanId, [
+                'system' => "{$galaxy}:{$x}:{$y}", 'manual' => 'leer bestätigt',
+            ]);
+            return null;
         });
     }
 

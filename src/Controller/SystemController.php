@@ -61,6 +61,23 @@ final class SystemController extends Controller
         ]);
     }
 
+    /** One click in the map dialog: "looked at it in the game, nobody lives there". */
+    public function markEmpty(Request $request): Response
+    {
+        $galaxy = (int) $request->input('g', (string) $this->app->config->defaultGalaxy());
+        $x = (int) $request->input('x', '0');
+        $y = (int) $request->input('y', '0');
+        if (!MapController::inRange($x, $y)) {
+            return $this->redirect('/map', 'Ungültiges System.', 'error');
+        }
+        $target = '/map?' . http_build_query(['g' => $galaxy, 'system' => "{$x}:{$y}"]);
+        $error = $this->app->systemImporter->markEmpty($galaxy, $x, $y, $this->app->userId());
+        if ($error !== null) {
+            return $this->redirect($target, $error, 'error');
+        }
+        return $this->redirect($target, sprintf('System %02d:%02d als leer bestätigt.', $x, $y));
+    }
+
     public function save(Request $request): Response
     {
         $text = $request->input('report');
