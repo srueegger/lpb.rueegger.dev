@@ -30,6 +30,7 @@ final class SpyReportParser
         if ($lines === []) {
             throw new ParseException('Der eingefügte Text ist leer.');
         }
+        $lines = $this->extractReport($lines);
 
         $header = null;
         $timeText = null;
@@ -167,6 +168,61 @@ final class SpyReportParser
             }
         }
         return $lines;
+    }
+
+    /**
+     * Cuts the report out of a whole copied game page (select all, copy).
+     *
+     * The report starts at the last "Spionagebericht …" title before the "Zeit:" line,
+     * so the message list above it is dropped. It ends with the note on activity data;
+     * menus and footers after it are dropped as well. Text without a recognisable
+     * report is returned unchanged, so the usual error messages still apply.
+     *
+     * @param list<string> $lines
+     * @return list<string>
+     */
+    private function extractReport(array $lines): array
+    {
+        $timeIndex = null;
+        foreach ($lines as $i => $line) {
+            if (preg_match(self::TIME, $line) === 1) {
+                $timeIndex = $i;
+                break;
+            }
+        }
+        if ($timeIndex === null) {
+            return $lines;
+        }
+
+        $start = null;
+        for ($i = $timeIndex - 1; $i >= 0; $i--) {
+            if (preg_match(self::HEADER, $lines[$i]) === 1) {
+                $start = $i;
+                break;
+            }
+        }
+        if ($start === null) {
+            return $lines;
+        }
+
+        $end = count($lines) - 1;
+        for ($i = $timeIndex + 1, $n = count($lines); $i < $n; $i++) {
+            if (str_starts_with($lines[$i], 'Aktivitätsdaten sind')) {
+                $end = $i;
+                break;
+            }
+        }
+
+        // A second report after the first one stays an error instead of being dropped silently.
+        for ($i = $end + 1, $n = count($lines); $i < $n; $i++) {
+            if (preg_match(self::TIME, $lines[$i]) === 1) {
+                throw new ParseException(
+                    'Der Text enthält mehrere Spionageberichte. Bitte füge jeweils nur einen Bericht ein.'
+                );
+            }
+        }
+
+        return array_slice($lines, $start, $end - $start + 1);
     }
 
     /** Buttons and meta lines of the game UI, in own and in shared reports. */

@@ -1,0 +1,130 @@
+Galaxie 1
+Serverzeit: 2026-12-13 10:25:35 (GMT+1)
+Metall
+955.844
+Kristall
+693.296
+Tritium
+135.651
+Energie
+700
+Planet
+
+33:51:14 - Bajor
+‹
+Planet
+›
+Hauptmenü
+Home
+Konstruktionen
+Forschungslabor
+Raumschiffwerft
+Sonnensystem
+Nachrichten
+6
+Adressbuch
+Statistik
+Logout
+Posteingang
+Gesendet
+Nachrichten
+Alles (113)
+Spionage
+Betreff / Absender / Text suchen…
+Alle als gelesen
+Alle
+Löschen (0)
+Ungelesen: 5
+Feindliche Ereignisse: 4
+Angezeigt: 113
+
+Ereignisfarben
+
+Saveflüge gruppieren
+
+Empfangen am
+Von
+Betreff
+
+13.12.2026, 10:24:54
+Systemnachricht
+✓
+Spionagebericht Flow (47:42:12)
+
+13.12.2026, 10:24:47
+Systemnachricht
+✓
+Spionagebericht Flow (44:33:10)
+
+13.12.2026, 08:46:14
+Systemnachricht
+i
+Plünderer gesichtet bei Breen (17:51:14)
+
+13.12.2026, 01:24:36
+Systemnachricht
+✓
+Kampfbericht Flow (34:51:14)
+
+12.12.2026, 21:35:39
+Systemnachricht
+✓
+Spionagebericht Artos (70:46:3)
+
+12.12.2026, 20:37:07
+Systemnachricht
+!
+Spionageaktion auf Andoria (99:97:10)
+
+09.12.2026, 11:01:42
+Systemnachricht
+i
+Anomalie wird verteidigt (90:85:4)
+Spionagebericht Flow (47:42:12)
+Nachricht von Systemnachricht · 13.12.2026, 10:24:54
+Eigene Aktion
+Spionagebericht Flow (47:42:12)
+Adressbuch
+Mit Allianz teilen
+Erneut scannen
+Beute holen
+Kampf simulieren
+Zeit: 13.12.2026, 10:24:54
+Abwehr: 0%
+Spionagetechnik: 8 (Du) vs 11 (Ziel)
+Ressourcen / Energie
+Metall
+27.723
+Kristall
+15.079
+Tritium
+5.359
+Gebäude
+Solaranlage
+Stufe 19
+Geo-Kraftwerk
+Stufe 20
+Metallmine
+Stufe 22
+Kristallmine
+Stufe 20
+Tritiumsynthesizer
+Stufe 18
+Raumschiffwerft
+Stufe 8
+Produktionsanlage
+Stufe 9
+Flotte
+—
+Verteidigung
+Nicht sichtbar
+Forschung
+Nicht sichtbar
+Flottenaktivität
+Eingehende Aktivität
+nicht erkannt
+Ausgehende Aktivität
+nicht erkannt
+Aktivitätsdaten sind bis zu 5 Minuten verzögert und stellen keine Echtzeitbeobachtung dar.
+Impressum
+Datenschutz

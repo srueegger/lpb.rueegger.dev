@@ -428,4 +428,33 @@ final class SpyReportParserTest extends TestCase
         self::assertTrue($mine->known);
         self::assertSame([], $report->warnings);
     }
+
+    public function testWholeCopiedPageIsReducedToTheOpenReport(): void
+    {
+        $report = $this->parseFixture('report_fullpage');
+
+        self::assertSame('Flow', $report->playerName);
+        self::assertSame([47, 42, 12], [$report->sysX, $report->sysY, $report->position]);
+        self::assertSame('2026-12-13 10:24:54', $report->reportedAt->format('Y-m-d H:i:s'));
+        self::assertSame(0, $report->defensePercent);
+        self::assertSame(11, $report->spyTechTarget);
+        self::assertSame(27723, $report->value(Section::Resources, 'Metall')?->number);
+        self::assertCount(3, $report->valuesFor(Section::Resources));
+        self::assertCount(7, $report->valuesFor(Section::Buildings));
+        self::assertSame(SectionState::Empty, $report->sectionState(Section::Fleet));
+        self::assertSame(SectionState::NotVisible, $report->sectionState(Section::Defense));
+        self::assertSame(SectionState::NotVisible, $report->sectionState(Section::Research));
+        self::assertCount(2, $report->valuesFor(Section::Activity));
+        self::assertSame([], $report->unknownValues());
+        self::assertSame([], $report->warnings);
+    }
+
+    public function testWholePageWithTwoOpenReportsIsRejected(): void
+    {
+        $text = self::fixture('report_fullpage') . "\n" . self::fixture('report_partial');
+
+        $this->expectException(ParseException::class);
+        $this->expectExceptionMessage('mehrere');
+        $this->parser->parse($text);
+    }
 }

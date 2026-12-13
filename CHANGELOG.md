@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.8.0 (13.12.2026)
+
+- Bericht einfügen: Die ganze Spielseite kann markiert und eingefügt werden, der geöffnete Bericht wird automatisch herausgesucht
+
 ## 1.7.2 (13.12.2026)
 
 - Berichtsseite zeigt die Spionagetechnik des Ziels und deine eigene aus dem Profil, mit Sondenbedarf
