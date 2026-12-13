@@ -290,6 +290,16 @@ if (mapWrap) {
     const minCoord = parseInt(mapWrap.dataset.min, 10);
     const maxCoord = parseInt(mapWrap.dataset.max, 10);
     const inRange = (x, y) => x >= minCoord && y >= minCoord && x <= maxCoord && y <= maxCoord;
+
+    // Scale the map to the height left below its top edge, so it never needs scrolling.
+    const fitMap = () => {
+        const top = svg.getBoundingClientRect().top + window.scrollY;
+        const card = mapWrap.closest('.map-card');
+        const below = card ? parseFloat(getComputedStyle(card).paddingBottom) + 14 : 14;
+        mapWrap.style.setProperty('--map-avail', `${Math.max(360, window.innerHeight - top - below)}px`);
+    };
+    fitMap();
+    window.addEventListener('resize', fitMap);
     const galaxy = mapWrap.dataset.galaxy;
     const data = JSON.parse(document.getElementById('map-data')?.textContent || '{}');
     const dialog = document.getElementById('system-dialog');

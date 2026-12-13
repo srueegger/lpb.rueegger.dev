@@ -354,10 +354,23 @@ tr.expired td { opacity: .5; }
 .sw-anomaly { border: 2px solid var(--violet); border-radius: 50%; }
 .sw-npc { border: 2px solid var(--orange); transform: rotate(45deg) scale(.85); border-radius: 1px; }
 .sw-scanned { border: 1px solid var(--driftwood); background: transparent; }
-.map-wrap { margin-top: .4rem; }
-/* The whole galaxy fits on screen below the sticky top bar, also on notebooks: no scrolling inside the map. */
-.galaxy-map { width: min(100%, calc(100svh - var(--topbar-h, 110px) - 1.5rem)); aspect-ratio: 1; display: block; margin: 0 auto; font-family: var(--sans); }
-@media (max-width: 700px) {
+/* Map left, title, search and legend right. The map is scaled by app.js to the height that is left
+   on screen (--map-avail), so the whole galaxy is visible without scrolling at any screen size. */
+.map-layout { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 1rem; align-items: start; }
+.map-card { order: 1; padding: .6rem; }
+.map-side { order: 2; position: sticky; top: calc(var(--topbar-h, 110px) + .8rem); }
+.map-side h1 { font-size: 1.5rem; margin: 0 0 .8rem; }
+.map-side .map-toolbar { display: grid; gap: 1rem; }
+.map-side .map-goto { flex-wrap: wrap; }
+.map-side .map-goto input[name="system"] { width: 5.5rem; }
+.map-side .map-legend { display: grid; gap: .45rem; font-size: .88rem; }
+.map-side .hint { margin: 1rem 0 0; }
+.galaxy-map { width: min(100%, var(--map-avail, 80vh)); aspect-ratio: 1; display: block; margin: 0 auto; font-family: var(--sans); }
+@media (max-width: 900px) {
+    .map-layout { grid-template-columns: minmax(0, 1fr); }
+    .map-card { min-width: 0; }
+    .map-side { order: 0; position: static; }
+    .map-side .map-legend { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
     .map-wrap { overflow-x: auto; }
     .galaxy-map { width: 100%; min-width: 620px; }
 }

@@ -29,8 +29,9 @@ foreach ($systems as $key => $s) {
     ];
 }
 ?>
-<h1>Galaxiekarte</h1>
-<section class="card">
+<div class="map-layout">
+<aside class="card map-side">
+    <h1>Galaxiekarte</h1>
     <div class="map-toolbar">
         <form method="get" action="/map" class="map-goto" data-map-goto>
             <?php if (count($galaxies) > 1): ?>
@@ -61,6 +62,8 @@ foreach ($systems as $key => $s) {
         </div>
     </div>
     <p class="hint">Jedes Feld ist ein Sonnensystem X:Y, X nach rechts, Y nach unten. Klick auf ein Feld zeigt alle 16 Positionen.</p>
+</aside>
+<section class="card map-card">
     <div class="map-wrap" data-map data-galaxy="<?= e($galaxy) ?>" data-min="<?= e($min) ?>" data-max="<?= e($max) ?>"<?= $openSystem !== null ? ' data-open="' . e($openSystem) . '"' : '' ?>>
         <svg class="galaxy-map" viewBox="<?= $min - 6 ?> <?= $min - 6 ?> <?= $end - $min + 7 ?> <?= $end - $min + 7 ?>" role="img" aria-label="Galaxiekarte">
             <rect x="<?= $min ?>" y="<?= $min ?>" width="<?= $end - $min ?>" height="<?= $end - $min ?>" class="map-bg"/>
@@ -96,6 +99,7 @@ foreach ($systems as $key => $s) {
     </div>
     <script type="application/json" id="map-data"><?= json_encode($mapData, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
 </section>
+</div>
 
 <dialog id="system-dialog" class="dialog dialog-system" aria-labelledby="system-title">
     <div class="system-content"><p class="dialog-body muted">Lade System …</p></div>
