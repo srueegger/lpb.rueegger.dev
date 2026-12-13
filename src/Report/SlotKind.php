@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Report;
+
+/** What a position of a solar system holds according to the system view. */
+enum SlotKind: string
+{
+    /** Nothing at all: a planet must first be created with a Voyager. */
+    case Empty = 'empty';
+    /** "Unbewohnt": a planet that can be colonised. */
+    case Free = 'free';
+    case Player = 'player';
+    /** NPC such as Marauder; disappears again after 48 to 72 hours. */
+    case Npc = 'npc';
+    case Anomaly = 'anomaly';
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::Empty => 'leer, Planet mit Voyager erschaffen',
+            self::Free => 'unbewohnt, kolonisierbar',
+            self::Player => 'Spieler',
+            self::Npc => 'NPC',
+            self::Anomaly => 'Anomalie',
+        };
+    }
+}

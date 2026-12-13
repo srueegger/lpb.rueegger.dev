@@ -17,6 +17,10 @@ final class AnomalyController extends Controller
     {
         $old = Session::get('anomaly_form');
         Session::remove('anomaly_form');
+        $prefill = trim($request->query('system', ''));
+        if (!is_array($old) && preg_match('/^\d+:\d+:\d+$/', $prefill) === 1) {
+            $old = ['system' => $prefill];
+        }
         return $this->render('anomalies/index', [
             'title' => 'Anomalien',
             'anomalies' => $this->app->anomalies->all(),

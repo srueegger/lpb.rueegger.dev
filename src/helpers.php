@@ -50,6 +50,13 @@ function age_badge(?string $utc, string $prefix = ''): string
     );
 }
 
+/** Relative age as plain text, e.g. for tooltips. */
+function age_text(?string $utc): string
+{
+    $date = utc_to_local($utc);
+    return $date === null ? 'unbekannt' : Age::between($date, new DateTimeImmutable('now'))->text;
+}
+
 function fmt_number(int|string|null $value): string
 {
     return $value === null || $value === '' ? '–' : number_format((int) $value, 0, ',', '.');
@@ -265,4 +272,38 @@ function player_link(int|string|null $playerId, ?string $name, ?string $status):
     $label = e($name ?? 'unbekannt');
     $html = $playerId === null ? $label : sprintf('<a href="/players/%d">%s</a>', (int) $playerId, $label);
     return '<span class="pname">' . $html . player_status_suffix($status) . '</span>';
+}
+
+/**
+ * Describes a position of a pasted system view (planet column).
+ *
+ * @param array<string, mixed> $slot row of system_slots or an equivalent array
+ */
+function slot_kind_text(array $slot, string $observedUtc): string
+{
+    $planet = $slot['planet_name'] === null || $slot['planet_name'] === '' ? '' : e($slot['planet_name']) . ' ';
+    return match ($slot['kind']) {
+        'empty' => '<span class="muted">leer, Planet mit Voyager erschaffen</span>',
+        'free' => '<span class="tag tag-free">unbewohnt</span> <span class="muted">kolonisierbar</span>',
+        'npc' => $planet . '<span class="tag tag-npc">NPC</span> ' . npc_expiry_text($observedUtc),
+        'anomaly' => '<span class="tag tag-anomaly">Anomalie</span>'
+            . ($slot['alliance_tag'] === null ? '' : ' <span class="muted">gehalten von [' . e($slot['alliance_tag']) . ']</span>'),
+        default => $planet,
+    };
+}
+
+/** When an NPC (Marauder) seen at this time will be gone: 48 to 72 hours later. */
+function npc_expiry_text(string $observedUtc): string
+{
+    if (!App\Repository\SystemScanRepository::npcMayBePresent($observedUtc)) {
+        return '<span class="muted">vermutlich verschwunden</span>';
+    }
+    $seen = new DateTimeImmutable($observedUtc, new DateTimeZone('UTC'));
+    $from = utc_to_local($seen->modify('+48 hours')->format('Y-m-d H:i:s'));
+    $to = utc_to_local($seen->modify('+72 hours')->format('Y-m-d H:i:s'));
+    return sprintf(
+        '<span class="muted">verschwindet zwischen %s und %s</span>',
+        e($from->format('d.m. H:i')),
+        e($to->format('d.m. H:i'))
+    );
 }

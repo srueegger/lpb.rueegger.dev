@@ -1,5 +1,5 @@
 <section class="hero">
-    <a class="button primary big" href="/reports/new">Spionagebericht einfügen</a>
+    <a class="button primary big" href="/reports/new">Bericht oder System einfügen</a>
 </section>
 
 <section class="card">

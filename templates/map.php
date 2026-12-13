@@ -16,6 +16,11 @@ foreach ($systems as $key => $s) {
         'players' => (string) ($s['players'] ?? ''),
         'alliances' => (string) ($s['alliances'] ?? ''),
         'anomalies' => $s['anomalies'],
+        'scan' => isset($s['scan']) ? [
+            'age' => age_text($s['scan']['scanned_at']),
+            'free' => (int) $s['scan']['free_count'],
+            'npc' => (bool) $s['scan']['npc_active'],
+        ] : null,
     ];
 }
 ?>
@@ -44,6 +49,8 @@ foreach ($systems as $key => $s) {
             <span><i class="sw sw-enemy"></i>Feind</span>
             <span><i class="sw sw-protected"></i>Verbündet / NAP</span>
             <span><i class="sw sw-anomaly"></i>Anomalie</span>
+            <span><i class="sw sw-npc"></i>Marauder (NPC)</span>
+            <span><i class="sw sw-scanned"></i>System eingelesen, keine Spieler</span>
         </div>
     </div>
     <p class="hint">Jedes Feld ist ein Sonnensystem X:Y, X nach rechts, Y nach unten. Klick auf ein Feld zeigt alle 16 Positionen.</p>
@@ -63,6 +70,11 @@ foreach ($systems as $key => $s) {
                 $y = (int) $s['sys_y']; ?>
                 <?php if ((int) $s['planet_count'] > 0): ?>
                     <rect x="<?= $x + .05 ?>" y="<?= $y + .05 ?>" width=".9" height=".9" rx=".15" class="sys sys-<?= e($category($s)) ?>"/>
+                <?php elseif (isset($s['scan'])): ?>
+                    <rect x="<?= $x + .2 ?>" y="<?= $y + .2 ?>" width=".6" height=".6" rx=".1" class="sys-scanned"/>
+                <?php endif; ?>
+                <?php if (($s['scan']['npc_active'] ?? false) === true): ?>
+                    <path d="M<?= $x + .5 ?> <?= $y - .15 ?> L<?= $x + 1.15 ?> <?= $y + .5 ?> L<?= $x + .5 ?> <?= $y + 1.15 ?> L<?= $x - .15 ?> <?= $y + .5 ?> Z" class="sys-npc"/>
                 <?php endif; ?>
                 <?php if ($s['anomalies'] !== []): ?>
                     <circle cx="<?= $x + .5 ?>" cy="<?= $y + .5 ?>" r=".62" class="sys-anomaly"/>

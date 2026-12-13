@@ -14,6 +14,8 @@ Text, den ein Mensch im Spiel kopiert und hier einfügt (Spielregeln: keine Auto
   jeder Anmeldung und danach spätestens alle 24 Stunden erneut geprüft.
 - Spionagebericht einfügen, Vorschau aller erkannten Werte, dann speichern. Doppelte Berichte
   (gleicher Planet, gleiche Zeit) werden erkannt.
+- Sonnensystem einfügen (ganze Seite): übernimmt Spieler, Allianz, Status und Planeten, zeigt freie
+  Positionen, Marauder (NPC, 48 bis 72 Stunden sichtbar) und Anomalien auf der Karte.
 - Suche nach Spieler, Allianz oder Koordinaten (`70:46` = System, `70:46:3` = Planet,
   `1:70:46:3` = mit Galaxie).
 - Spielerseite mit allen Planeten, neustem Bericht und Verlauf. Ist ein Abschnitt im neusten Bericht

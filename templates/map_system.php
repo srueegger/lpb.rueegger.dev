@@ -2,6 +2,9 @@
 /** @var int $galaxy @var int $x @var int $y @var array<int, array{planet: ?array, anomalies: list<array>}> $rows */
 $systemKey = $x . ':' . $y;
 $occupied = count(array_filter($rows, static fn (array $r): bool => $r['planet'] !== null));
+/** @var array{scan: array, slots: array<int, array>}|null $scan */
+$scanSlots = $scan['slots'] ?? [];
+$scannedAt = $scan['scan']['scanned_at'] ?? null;
 ?>
 <div class="system-view" data-system="<?= e($systemKey) ?>">
     <div class="dialog-head system-head">
@@ -16,7 +19,12 @@ $occupied = count(array_filter($rows, static fn (array $r): bool => $r['planet']
     </div>
     <div class="dialog-body">
         <div class="system-links">
-            <span class="meta"><?= $occupied === 0 ? 'Keine Planeten bekannt.' : $occupied . ' von 16 Positionen bekannt.' ?></span>
+            <span class="meta"><?= $occupied === 0 ? 'Keine Planeten bekannt.' : $occupied . ' von 16 Positionen bekannt.' ?>
+                <?php if ($scannedAt !== null): ?>
+                    <span class="scan-meta">System eingelesen <?= age_badge($scannedAt) ?> von <?= e(user_name($scan['scan']['uploaded_by_display'], $scan['scan']['uploaded_by_name'])) ?></span>
+                <?php else: ?>
+                    <span class="scan-meta">System noch nie eingelesen.</span>
+                <?php endif; ?></span>
             <?= game_system_link($galaxy, $x, $y) ?>
         </div>
         <table class="system-table">
@@ -24,9 +32,14 @@ $occupied = count(array_filter($rows, static fn (array $r): bool => $r['planet']
             <tbody>
             <?php foreach ($rows as $pos => $row):
                 $pl = $row['planet'];
+                $slot = $scanSlots[$pos] ?? null;
+                $fromScan = $pl === null && $row['anomalies'] === [] && $slot !== null && $slot['kind'] !== 'empty';
                 $classes = [];
-                if ($pl === null && $row['anomalies'] === []) {
+                if ($pl === null && $row['anomalies'] === [] && !$fromScan) {
                     $classes[] = 'is-empty';
+                }
+                if ($slot !== null && $slot['kind'] === 'npc') {
+                    $classes[] = 'slot-npc';
                 }
                 if ($pl !== null && in_array($pl['diplomacy'] ?? null, ['ally', 'nap', 'enemy'], true)) {
                     $classes[] = 'dip-row-' . $pl['diplomacy'];
@@ -40,14 +53,27 @@ $occupied = count(array_filter($rows, static fn (array $r): bool => $r['planet']
                             <?php if ($pl['note']): ?><div class="note-inline"><?= e($pl['note']) ?></div><?php endif; ?>
                         <?php endif; ?>
                         <?php foreach ($row['anomalies'] as $an): ?>
-                            <div><span class="tag tag-anomaly"><?= e($an['type']) ?></span> <?= expiry_badge($an['valid_until']) ?></div>
+                            <div><span class="tag tag-anomaly"><?= e($an['type']) ?></span> <?= expiry_badge($an['valid_until']) ?>
+                                <?php if ($slot !== null && $slot['kind'] === 'anomaly' && $slot['alliance_tag'] !== null): ?><span class="muted">gehalten von [<?= e($slot['alliance_tag']) ?>]</span><?php endif; ?></div>
                         <?php endforeach; ?>
+                        <?php if ($fromScan): ?>
+                            <?= slot_kind_text($slot, (string) $scannedAt) ?>
+                        <?php elseif ($pl !== null && $slot !== null && $slot['kind'] === 'npc'): ?>
+                            <span class="tag tag-npc">NPC</span> <?= npc_expiry_text((string) $scannedAt) ?>
+                        <?php elseif ($pl === null && $row['anomalies'] === [] && $slot !== null): ?>
+                            <span class="muted">leer, Planet mit Voyager erschaffen</span>
+                        <?php endif; ?>
+                        <?php if ($slot !== null && (int) $slot['debris'] === 1): ?><span class="tag tag-debris" title="Trümmerfeld">TF</span><?php endif; ?>
                     </td>
                     <td><?php if ($pl !== null && $pl['player_id'] !== null): ?>
                             <?= player_link($pl['player_id'], $pl['player_name'], $pl['player_status']) ?>
+                        <?php elseif ($fromScan && $slot['player_name'] !== null): ?>
+                            <?= e($slot['player_name']) ?>
                         <?php endif; ?></td>
                     <td><?php if ($pl !== null && $pl['alliance_id'] !== null): ?>
                             <a href="/alliances/<?= e($pl['alliance_id']) ?>"><?= e($pl['alliance_tag']) ?></a> <?= diplomacy_badge($pl['diplomacy']) ?>
+                        <?php elseif ($fromScan && $slot['kind'] !== 'anomaly' && $slot['alliance_tag'] !== null): ?>
+                            <?= e($slot['alliance_tag']) ?>
                         <?php endif; ?></td>
                     <td><?= $pl !== null && $pl['last_report_at'] ? age_badge($pl['last_report_at']) : '' ?></td>
                 </tr>

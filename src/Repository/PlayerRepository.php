@@ -58,6 +58,14 @@ final class PlayerRepository
         );
     }
 
+    public function setStatus(int $id, ?string $status, int $userId): void
+    {
+        $this->db->run(
+            'UPDATE players SET status = ?, updated_at = ?, updated_by = ? WHERE id = ?',
+            [$status, Database::now(), $userId, $id]
+        );
+    }
+
     public function update(int $id, ?string $status, ?string $note, ?int $allianceId, int $userId): void
     {
         $this->db->run(

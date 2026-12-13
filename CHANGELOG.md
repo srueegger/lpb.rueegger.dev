@@ -2,6 +2,14 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.9.0 (13.12.2026)
+
+- Sonnensysteme einlesen: ganze Systemseite einfügen, wird automatisch erkannt
+- Übernimmt Spieler, Allianz, Status wie (i) oder (u) und Planetennamen, legt neue Planeten an
+- Freie Positionen: «unbewohnt» ist kolonisierbar, «leer» braucht einen Voyager
+- Marauder (NPC) werden auf der Karte orange markiert und verschwinden dort nach 72 Stunden
+- Anomalien aus dem System mit haltender Allianz, Trümmerfelder als «TF»
+
 ## 1.8.0 (13.12.2026)
 
 - Bericht einfügen: Die ganze Spielseite kann markiert und eingefügt werden, der geöffnete Bericht wird automatisch herausgesucht

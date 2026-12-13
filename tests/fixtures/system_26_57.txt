@@ -1,0 +1,103 @@
+Galaxie 1
+Serverzeit: 2026-12-13 12:14:57 (GMT+1)
+Metall
+779.426
+Kristall
+610.764
+Tritium
+139.118
+Energie
+700
+Planet
+
+33:51:14 - Bajor
+‹
+Planet
+›
+Hauptmenü
+Home
+Konstruktionen
+Wirtschaft
+Forschungslabor
+Raumschiffwerft
+Sonnensystem
+Spielermenü
+Nachrichten
+Adressbuch
+Allianzmenü
+Statistik
+Logout
+Sonnensystem
+−
+System 26:57 öffnen
++
+Bildschirmlupe: AUS (Z)
+Sichtweite: 7 Astronomie (Radius: 25.18)
+26
+57
+Nr.
+TF
+Allianz
+Planet
+Spieler
+[S]
+1
+2
+Outpost
+Marauder
+🔎
+3
+4
+#
+Unbewohnt
+5
+6
+7
+8
+Unbewohnt
+9
+10
+11
+Unbewohnt
+12
+13
+14
+15
+16
+[-GOT-]
+Tengen
+znot
+🔎
+Farben:
+Eigene Allianz
+Bündnis
+NAP
+Krieg
+Entfernung: 6.32 parsec
+Flugdauer Orbit 08
+
+Frachtschiff CS-25
+00:42:40
+Eigener Planet
+stationierte Langstreckensonde
+Von
+:
+33:51:14
+Ziel
+:
+26:57
+Inaktive Loots
+IW
+Marauder
+Eigene und geteilte Allianz-Flüge
+
+Auf Karte anzeigen
+Nach Ziel
+Nach Flug
+Flug-Zusammenfassung
+Eigene Flüge
+Alle
+Angriff
+Spieler, Mission oder Koordinaten filtern
+12:34:5· 1 Flug
+[XYZ] Testpilot · Angriff · Hinflug · von 10:10:10 · Rest 00:10:00

@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Core\Request;
 use App\Core\Response;
+use App\Repository\SystemScanRepository;
 use App\Support\CoordinateQuery;
 
 final class MapController extends Controller
@@ -25,6 +26,16 @@ final class MapController extends Controller
         }
 
         $systems = $this->app->map->systems($galaxy);
+        foreach ($this->app->scans->summaries($galaxy) as $key => $scan) {
+            $systems[$key] ??= [
+                'sys_x' => $scan['sys_x'], 'sys_y' => $scan['sys_y'], 'planet_count' => 0, 'players' => null,
+                'alliances' => null, 'has_enemy' => 0, 'has_protected' => 0, 'has_inactive' => 0,
+                'last_report_at' => null, 'anomalies' => [],
+            ];
+            $scan['npc_active'] = (int) $scan['npc_count'] > 0
+                && SystemScanRepository::npcMayBePresent((string) $scan['scanned_at']);
+            $systems[$key]['scan'] = $scan;
+        }
         $size = self::MIN_SIZE;
         foreach ($systems as $s) {
             $size = max($size, (int) $s['sys_x'] + 1, (int) $s['sys_y'] + 1);
@@ -53,6 +64,7 @@ final class MapController extends Controller
         }
 
         $planets = $this->app->planets->findByCoordinateQuery($galaxy, $x, $y, null);
+        $scan = $this->app->scans->latest($galaxy, $x, $y);
         $anomalies = $this->app->anomalies->activeInSystem($galaxy, $x, $y);
         $rows = array_fill(1, self::POSITIONS, ['planet' => null, 'anomalies' => []]);
         $extraPlanets = [];
@@ -81,6 +93,7 @@ final class MapController extends Controller
             'rows' => $rows,
             'extraPlanets' => $extraPlanets,
             'unplacedAnomalies' => $unplaced,
+            'scan' => $scan,
         ]);
         return new Response($html, 200, ['Content-Type' => 'text/html; charset=utf-8']);
     }

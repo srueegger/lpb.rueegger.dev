@@ -1,0 +1,202 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Report;
+
+/**
+ * Parses the solar system view ("Sonnensystem") that a member copied from the game by hand,
+ * usually the whole page (select all, copy).
+ *
+ * The parser only works on pasted text. It never talks to the game.
+ */
+final class SystemViewParser
+{
+    public const POSITIONS = 16;
+    /** NPC players that appear on planets for a few days. */
+    public const NPC_NAMES = ['Marauder'];
+
+    private const SYSTEM = '/^System\s+(?<x>\d+)\s*:\s*(?<y>\d+)\s+öffnen$/u';
+    private const GALAXY = '/^Galaxie\s+(?<g>\d+)$/u';
+    private const SERVER_TIME = '/^Serverzeit:\s*(?<value>\d{4}-\d{2}-\d{2}\s+\d{1,2}:\d{2}:\d{2})/u';
+    private const TAG = '/^\[(?<tag>[^\[\]]{1,20})\]$/u';
+    private const STATUS_SUFFIX = '/^(?<name>.+?)\s*\((?<code>[a-zA-Z ]{1,6})\)$/u';
+    private const TABLE_START = '[S]';
+    private const TABLE_END = ['Farben:', 'Eigene Allianz'];
+    private const FREE = 'Unbewohnt';
+    private const SPY_ICON = '🔎';
+    private const DEBRIS = '#';
+
+    /** Quick check whether a pasted text is a system view and not a spy report. */
+    public static function looksLikeSystem(string $text): bool
+    {
+        return preg_match('/^\s*System\s+\d+\s*:\s*\d+\s+öffnen\s*$/mu', $text) === 1
+            && preg_match('/^\s*\[S\]\s*$/mu', $text) === 1;
+    }
+
+    public function parse(string $text, ?\DateTimeImmutable $now = null): ParsedSystem
+    {
+        $lines = $this->normalizeLines($text);
+        if ($lines === []) {
+            throw new ParseException('Der eingefügte Text ist leer.');
+        }
+
+        $galaxy = null;
+        $system = null;
+        $serverTime = null;
+        $tableStart = null;
+        foreach ($lines as $i => $line) {
+            if ($galaxy === null && preg_match(self::GALAXY, $line, $m) === 1) {
+                $galaxy = (int) $m['g'];
+            } elseif ($serverTime === null && preg_match(self::SERVER_TIME, $line, $m) === 1) {
+                $serverTime = $m['value'];
+            } elseif (preg_match(self::SYSTEM, $line, $m) === 1) {
+                $current = [(int) $m['x'], (int) $m['y']];
+                if ($system !== null && $system !== $current) {
+                    throw new ParseException('Der Text enthält mehrere Sonnensysteme. Bitte füge jeweils nur ein System ein.');
+                }
+                $system = $current;
+            } elseif ($line === self::TABLE_START && $system !== null && $tableStart === null) {
+                $tableStart = $i + 1;
+            }
+        }
+
+        if ($system === null) {
+            throw new ParseException(
+                'Die Zeile «System X:Y öffnen» wurde nicht gefunden. Bitte markiere im Spiel die ganze Seite des Sonnensystems.'
+            );
+        }
+        if ($tableStart === null) {
+            throw new ParseException(
+                'Die Tabelle mit den Positionen wurde nicht gefunden. Bitte markiere im Spiel die ganze Seite des Sonnensystems.'
+            );
+        }
+
+        $tz = new \DateTimeZone(SpyReportParser::TIMEZONE);
+        $observedAt = null;
+        if ($serverTime !== null) {
+            $parsed = \DateTimeImmutable::createFromFormat('!Y-m-d H:i:s', (string) preg_replace('/\s+/', ' ', $serverTime), $tz);
+            $observedAt = $parsed === false ? null : $parsed;
+        }
+        $fromText = $observedAt !== null;
+        $observedAt ??= ($now ?? new \DateTimeImmutable('now'))->setTimezone($tz);
+
+        // Collect the lines of each row. A row starts with its number, 1 to 16, in order.
+        $rows = [];
+        $expected = 1;
+        $current = null;
+        for ($i = $tableStart, $n = count($lines); $i < $n; $i++) {
+            $line = $lines[$i];
+            if (in_array($line, self::TABLE_END, true)) {
+                break;
+            }
+            if ($expected <= self::POSITIONS && $line === (string) $expected) {
+                $current = $expected;
+                $rows[$current] = [];
+                $expected++;
+                continue;
+            }
+            if ($current !== null) {
+                $rows[$current][] = $line;
+            }
+        }
+
+        $warnings = [];
+        if (count($rows) !== self::POSITIONS) {
+            throw new ParseException(sprintf(
+                'Es wurden nur %d von 16 Positionen erkannt. Bitte markiere im Spiel die ganze Seite des Sonnensystems.',
+                count($rows)
+            ));
+        }
+
+        $slots = [];
+        foreach ($rows as $position => $cells) {
+            $slots[$position] = $this->parseRow($position, $cells, $warnings);
+        }
+
+        return new ParsedSystem($galaxy, $system[0], $system[1], $observedAt, $fromText, $slots, $warnings);
+    }
+
+    /**
+     * @param list<string> $cells
+     * @param list<string> $warnings
+     */
+    private function parseRow(int $position, array $cells, array &$warnings): SystemSlot
+    {
+        $debris = false;
+        $spyIcon = false;
+        $tag = null;
+        $names = [];
+        foreach ($cells as $cell) {
+            if ($cell === self::DEBRIS) {
+                $debris = true;
+            } elseif ($cell === self::SPY_ICON) {
+                $spyIcon = true;
+            } elseif ($tag === null && $names === [] && preg_match(self::TAG, $cell, $m) === 1) {
+                $tag = trim($m['tag']);
+            } else {
+                $names[] = $cell;
+            }
+        }
+
+        if ($names === [self::FREE]) {
+            return new SystemSlot($position, SlotKind::Free, debris: $debris);
+        }
+        if ($names === []) {
+            if ($tag !== null || $spyIcon) {
+                return new SystemSlot($position, SlotKind::Anomaly, allianceTag: $tag, debris: $debris);
+            }
+            return new SystemSlot($position, SlotKind::Empty, debris: $debris);
+        }
+
+        if (count($names) === 1) {
+            $warnings[] = sprintf('Position %d: nur «%s» erkannt, ohne Planetennamen. Der Eintrag gilt als Spielername.', $position, $names[0]);
+            $planet = null;
+            $player = $names[0];
+        } else {
+            if (count($names) > 2) {
+                $warnings[] = sprintf('Position %d hat mehr Zeilen als erwartet: %s.', $position, implode(' / ', $names));
+            }
+            $planet = $names[0];
+            $player = $names[count($names) - 1];
+        }
+
+        $status = null;
+        $code = null;
+        if (preg_match(self::STATUS_SUFFIX, $player, $m) === 1) {
+            $player = $m['name'];
+            $code = str_replace(' ', '', $m['code']);
+            $status = self::statusFromCode($code);
+        }
+
+        $kind = in_array($player, self::NPC_NAMES, true) ? SlotKind::Npc : SlotKind::Player;
+        return new SystemSlot($position, $kind, $tag, $planet, $player, $status, $code, $debris);
+    }
+
+    /** Maps the letters behind a player name to a player status. */
+    public static function statusFromCode(string $code): ?string
+    {
+        return match (true) {
+            str_contains($code, 'u') || str_contains($code, 'U') => 'vacation',
+            str_contains($code, 'i') || str_contains($code, 'I') => 'inactive',
+            str_contains($code, 'n') || str_contains($code, 'N') => 'newbie',
+            default => null,
+        };
+    }
+
+    /** @return list<string> */
+    private function normalizeLines(string $text): array
+    {
+        $text = str_replace(["\r\n", "\r"], "\n", $text);
+        $text = (string) preg_replace('/[\h\x{00A0}\x{2007}\x{202F}\x{200B}\x{FEFF}]+/u', ' ', $text);
+        $text = str_replace("\u{FE0F}", '', $text);
+        $lines = [];
+        foreach (explode("\n", $text) as $line) {
+            $line = trim($line);
+            if ($line !== '') {
+                $lines[] = $line;
+            }
+        }
+        return $lines;
+    }
+}

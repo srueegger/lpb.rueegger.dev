@@ -9,6 +9,7 @@ use App\Core\Response;
 use App\Report\ParseException;
 use App\Report\ParsedReport;
 use App\Report\Section;
+use App\Report\SystemViewParser;
 
 final class ReportController extends Controller
 {
@@ -45,7 +46,7 @@ final class ReportController extends Controller
 
     public function create(Request $request): Response
     {
-        return $this->render('reports/new', ['title' => 'Bericht einfügen', 'text' => '', 'error' => null]);
+        return $this->render('reports/new', ['title' => 'Einfügen', 'text' => '', 'error' => null]);
     }
 
     public function preview(Request $request): Response
@@ -54,14 +55,17 @@ final class ReportController extends Controller
         $userId = $this->app->userId();
         if (!$this->app->rateLimiter->attempt('paste:' . $userId, self::PASTE_LIMIT, self::PASTE_WINDOW)) {
             return $this->render('reports/new', [
-                'title' => 'Bericht einfügen',
+                'title' => 'Einfügen',
                 'text' => $text,
                 'error' => 'Zu viele Berichte in kurzer Zeit. Bitte warte ein paar Minuten.',
             ], 429);
         }
+        if (SystemViewParser::looksLikeSystem($text)) {
+            return $this->previewSystem($text);
+        }
         $result = $this->parse($text);
         if (is_string($result)) {
-            return $this->render('reports/new', ['title' => 'Bericht einfügen', 'text' => $text, 'error' => $result], 422);
+            return $this->render('reports/new', ['title' => 'Einfügen', 'text' => $text, 'error' => $result], 422);
         }
 
         $inspection = $this->app->importer->inspect($result);
@@ -80,7 +84,7 @@ final class ReportController extends Controller
         $text = $request->input('report');
         $result = $this->parse($text);
         if (is_string($result)) {
-            return $this->render('reports/new', ['title' => 'Bericht einfügen', 'text' => $text, 'error' => $result], 422);
+            return $this->render('reports/new', ['title' => 'Einfügen', 'text' => $text, 'error' => $result], 422);
         }
         $tag = self::clean($request->input('alliance_tag'), 20);
         $saved = $this->app->importer->save($result, $text, $tag, $this->app->userId());
@@ -122,6 +126,27 @@ final class ReportController extends Controller
             'reported_at' => $report['reported_at'],
         ]);
         return $this->redirect('/planets/' . $report['planet_id'], 'Bericht gelöscht.');
+    }
+
+    private function previewSystem(string $text): Response
+    {
+        if (mb_strlen($text) > self::MAX_LENGTH) {
+            return $this->render('reports/new', [
+                'title' => 'Einfügen', 'text' => $text, 'error' => 'Der Text ist zu lang.',
+            ], 422);
+        }
+        try {
+            $system = $this->app->systemParser->parse($text);
+        } catch (ParseException $e) {
+            return $this->render('reports/new', ['title' => 'Einfügen', 'text' => $text, 'error' => $e->getMessage()], 422);
+        }
+        return $this->render('systems/preview', [
+            'title' => 'Vorschau System',
+            'system' => $system,
+            'text' => $text,
+            'galaxy' => $this->app->systemImporter->galaxyOf($system),
+            'inspection' => $this->app->systemImporter->inspect($system),
+        ]);
     }
 
     /** @return ParsedReport|string the parsed report or an error message */

@@ -19,6 +19,7 @@ use App\Controller\ToolController;
 use App\Controller\PlanetController;
 use App\Controller\PlayerController;
 use App\Controller\ReportController;
+use App\Controller\SystemController;
 use App\Core\Config;
 use App\Core\Csrf;
 use App\Core\Database;
@@ -29,6 +30,7 @@ use App\Core\Router;
 use App\Core\Session;
 use App\Core\View;
 use App\Report\SpyReportParser;
+use App\Report\SystemViewParser;
 use App\Repository\AllianceRepository;
 use App\Repository\AnomalyRepository;
 use App\Repository\AuditLog;
@@ -39,12 +41,14 @@ use App\Repository\PlanetRepository;
 use App\Repository\PlayerRepository;
 use App\Repository\RateLimiter;
 use App\Repository\ReportRepository;
+use App\Repository\SystemScanRepository;
 use App\Repository\UserRepository;
 use App\Service\DiscordWebhook;
 use App\Support\Changelog;
 use App\Service\FreighterCalculator;
 use App\Service\PlanetIntel;
 use App\Service\ReportImporter;
+use App\Service\SystemImporter;
 
 /**
  * Wires services, routes and the request lifecycle.
@@ -69,6 +73,9 @@ final class App
     public readonly ReportImporter $importer;
     public readonly PlanetIntel $intel;
     public readonly SpyReportParser $parser;
+    public readonly SystemViewParser $systemParser;
+    public readonly SystemScanRepository $scans;
+    public readonly SystemImporter $systemImporter;
     public readonly FreighterCalculator $freighters;
 
     public function __construct(public readonly Config $config, string $rootDir)
@@ -88,6 +95,8 @@ final class App
         $this->webhook = new DiscordWebhook($config);
         $this->rateLimiter = new RateLimiter($this->db);
         $this->parser = new SpyReportParser();
+        $this->systemParser = new SystemViewParser();
+        $this->scans = new SystemScanRepository($this->db);
         $this->intel = new PlanetIntel($this->reports);
         $this->freighters = FreighterCalculator::fromConfig($config);
         $this->view->share('freighters', $this->freighters);
@@ -100,6 +109,10 @@ final class App
         $this->view->share('revision', $revision);
         $this->importer = new ReportImporter(
             $this->db, $config, $this->players, $this->planets, $this->alliances, $this->reports, $this->audit
+        );
+        $this->systemImporter = new SystemImporter(
+            $this->db, $config, $this->players, $this->planets, $this->alliances, $this->reports,
+            $this->anomalies, $this->scans, $this->audit
         );
         $discord = new DiscordClient($config);
         $membership = new MembershipChecker($config, $discord, $this->users, new TokenCipher($config->require('APP_KEY')));
@@ -122,6 +135,7 @@ final class App
         $map = new MapController($this);
         $profile = new ProfileController($this);
         $tools = new ToolController($this);
+        $systems = new SystemController($this);
 
         $r->get('/login', $auth->loginPage(...), public: true);
         $r->get('/auth/discord', $auth->redirectToDiscord(...), public: true);
@@ -138,6 +152,7 @@ final class App
         $r->get('/reports/incomplete', $reports->incomplete(...));
         $r->post('/reports/preview', $reports->preview(...));
         $r->post('/reports/save', $reports->save(...));
+        $r->post('/systems/save', $systems->save(...));
         $r->get('/reports/{id}', $reports->show(...));
         $r->post('/reports/{id}/delete', $reports->delete(...));
 

@@ -317,6 +317,15 @@ if (mapWrap) {
             lines.push(`Allianzen: ${info.alliances}`);
         }
         (info?.anomalies || []).forEach((a) => lines.push(`Anomalie: ${a}`));
+        if (info?.scan) {
+            if (info.scan.npc) {
+                lines.push('Marauder (NPC) gesichtet');
+            }
+            if (info.scan.free) {
+                lines.push(`${info.scan.free} kolonisierbar`);
+            }
+            lines.push(`System eingelesen ${info.scan.age}`);
+        }
         lines.forEach((text) => {
             const line = document.createElement('span');
             line.textContent = text;

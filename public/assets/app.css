@@ -348,6 +348,8 @@ tr.expired td { opacity: .5; }
 .sw-enemy { background: var(--red); }
 .sw-protected { background: var(--green); }
 .sw-anomaly { border: 2px solid var(--violet); border-radius: 50%; }
+.sw-npc { border: 2px solid var(--orange); transform: rotate(45deg) scale(.85); border-radius: 1px; }
+.sw-scanned { border: 1px solid var(--driftwood); background: transparent; }
 .map-wrap { overflow: auto; max-height: 80vh; margin-top: .4rem; }
 .galaxy-map { width: 100%; min-width: 620px; display: block; font-family: var(--sans); }
 .map-bg { fill: #1a181e; }
@@ -358,6 +360,8 @@ tr.expired td { opacity: .5; }
 .sys-inactive { fill: var(--brass); }
 .sys-enemy { fill: var(--red); }
 .sys-protected { fill: var(--green); }
+.sys-scanned { fill: none; stroke: var(--driftwood); stroke-width: .1; opacity: .7; }
+.sys-npc { fill: none; stroke: var(--orange); stroke-width: .16; pointer-events: none; }
 .sys-anomaly { fill: none; stroke: var(--violet); stroke-width: .18; transform-box: fill-box; transform-origin: center; animation: anomaly 3s ease-in-out infinite; }
 .galaxy-map a:hover .sys { transform: scale(1.6); }
 @keyframes anomaly { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(1.15); } }
@@ -613,3 +617,15 @@ td.gain { color: var(--green); }
 .pstat-vacation, .pstat-newbie { color: var(--slate); }
 h1 .pstat { font-family: var(--sans); font-size: .6em; vertical-align: middle; }
 .planet-title-link { margin-left: auto; font-family: var(--sans); font-size: .88rem; font-weight: 400; }
+
+/* ---------- System views ---------- */
+.change-list { margin: .2rem 0 0; padding-left: 1.2rem; }
+.change-list li { margin: .2rem 0; }
+.tag-free { color: var(--green); border-color: rgba(111, 207, 143, .45); }
+.tag-npc { color: var(--orange); border-color: rgba(240, 136, 62, .5); }
+.tag-debris { color: var(--slate); border-color: rgba(143, 166, 178, .45); }
+.system-table tr.slot-empty td { color: #5d5562; }
+.system-table tr.slot-empty td.pos { font-weight: 400; }
+.system-table tr.slot-npc td:first-child { box-shadow: inset 3px 0 0 var(--orange); }
+.small-link { font-size: .82rem; margin-left: .3rem; }
+.scan-meta { display: block; margin-top: .15rem; }

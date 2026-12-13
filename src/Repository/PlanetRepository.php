@@ -37,13 +37,13 @@ final class PlanetRepository
         );
     }
 
-    public function create(int $galaxy, int $x, int $y, int $position, ?int $playerId, ?int $userId): int
+    public function create(int $galaxy, int $x, int $y, int $position, ?int $playerId, ?int $userId, ?string $name = null): int
     {
         $now = Database::now();
         return $this->db->insert(
-            'INSERT INTO planets (galaxy, sys_x, sys_y, position, player_id, created_at, updated_at, updated_by)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-            [$galaxy, $x, $y, $position, $playerId, $now, $now, $userId]
+            'INSERT INTO planets (galaxy, sys_x, sys_y, position, player_id, name, created_at, updated_at, updated_by)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+            [$galaxy, $x, $y, $position, $playerId, $name, $now, $now, $userId]
         );
     }
 
@@ -52,6 +52,14 @@ final class PlanetRepository
         $this->db->run(
             'UPDATE planets SET player_id = ?, updated_at = ?, updated_by = ? WHERE id = ?',
             [$playerId, Database::now(), $userId, $id]
+        );
+    }
+
+    public function setName(int $id, ?string $name, ?int $userId): void
+    {
+        $this->db->run(
+            'UPDATE planets SET name = ?, updated_at = ?, updated_by = ? WHERE id = ?',
+            [$name, Database::now(), $userId, $id]
         );
     }
 
