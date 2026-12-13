@@ -2,6 +2,11 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.10.1 (13.12.2026)
+
+- Einfügen: Grenze von 60 auf 1000 Vorschauen pro 10 Minuten erhöht, damit viele Systeme am Stück gehen
+- Sonnensystem: Galaxie wird auch als «G1» erkannt (schmales Spielfenster)
+
 ## 1.10.0 (13.12.2026)
 
 - Eigene Allianz: neue Diplomatie-Stufe «eigene Allianz» (LPB), blau auf Karte und in Systemen, mit Angriffswarnung

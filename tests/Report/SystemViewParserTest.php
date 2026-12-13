@@ -236,4 +236,11 @@ final class SystemViewParserTest extends TestCase
         self::assertSame('i', $slot?->statusCode);
         self::assertSame('inactive', $slot->playerStatus);
     }
+
+    /** In a narrow window the game shows "G1" instead of "Galaxie 1". */
+    public function testShortGalaxyLabel(): void
+    {
+        $text = str_replace("Galaxie 1\n", "G2\n", self::fixture('system_35_45'));
+        self::assertSame(2, $this->parser->parse($text)->galaxy);
+    }
 }

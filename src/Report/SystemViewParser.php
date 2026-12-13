@@ -17,7 +17,8 @@ final class SystemViewParser
     public const NPC_NAMES = ['Marauder'];
 
     private const SYSTEM = '/^System\s+(?<x>\d+)\s*:\s*(?<y>\d+)\s+öffnen$/u';
-    private const GALAXY = '/^Galaxie\s+(?<g>\d+)$/u';
+    /** "Galaxie 1", or "G1" when the game window is narrow. */
+    private const GALAXY = '/^(?:Galaxie\s+|G)(?<g>\d+)$/u';
     private const SERVER_TIME = '/^Serverzeit:\s*(?<value>\d{4}-\d{2}-\d{2}\s+\d{1,2}:\d{2}:\d{2})/u';
     private const TAG = '/^\[(?<tag>[^\[\]]{1,20})\]$/u';
     private const STATUS_SUFFIX = '/^(?<name>.+?)\s*\((?<code>[a-zA-Z ]{1,6})\)$/u';

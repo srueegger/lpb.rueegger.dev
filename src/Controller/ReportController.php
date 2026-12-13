@@ -14,7 +14,8 @@ use App\Report\SystemViewParser;
 final class ReportController extends Controller
 {
     private const MAX_LENGTH = 50_000;
-    private const PASTE_LIMIT = 60;
+    /** Only a brake against runaway scripts: pasting systems by hand is fast mass work. */
+    private const PASTE_LIMIT = 1000;
     private const PASTE_WINDOW = 600;
     private const PER_PAGE = 50;
 
@@ -57,7 +58,7 @@ final class ReportController extends Controller
             return $this->render('reports/new', [
                 'title' => 'Einfügen',
                 'text' => $text,
-                'error' => 'Zu viele Berichte in kurzer Zeit. Bitte warte ein paar Minuten.',
+                'error' => 'Mehr als 1000 Vorschauen in 10 Minuten. Bitte warte kurz.',
             ], 429);
         }
         if (SystemViewParser::looksLikeSystem($text)) {
