@@ -3,13 +3,14 @@
 <section class="card">
 <div class="table-wrap">
 <table class="table">
-    <thead><tr><th>Name</th><th>Discord-ID</th><th>Letzter Login</th><th>Rolle geprüft</th><th class="num">Berichte</th><th class="num">Systeme</th><th>Status</th><th></th></tr></thead>
+    <thead><tr><th>Name</th><th>Discord-ID</th><th>Letzte Aktivität</th><th>Letzter Login</th><th>Rolle geprüft</th><th class="num">Berichte</th><th class="num">Systeme</th><th>Status</th><th></th></tr></thead>
     <tbody>
     <?php foreach ($users as $u): ?>
         <tr>
             <td><strong><?= e(user_name($u['display_name'], $u['username'])) ?></strong> <span class="muted">@<?= e($u['username']) ?></span>
                 <?php if ((int) $u['is_admin'] === 1): ?><span class="tag">Admin</span><?php endif; ?></td>
             <td class="muted"><?= e($u['discord_id']) ?></td>
+            <td title="Letztes Einfügen, Bearbeiten, Bestätigen oder Anmelden"><?= $u['last_activity_at'] ? age_badge($u['last_activity_at']) : '–' ?></td>
             <td><?= $u['last_login_at'] ? age_badge($u['last_login_at']) : '–' ?></td>
             <td><?= $u['roles_checked_at'] ? age_badge($u['roles_checked_at']) : '–' ?></td>
             <td class="num"><?= e($u['report_count']) ?></td>

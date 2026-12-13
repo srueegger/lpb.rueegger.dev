@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.13.5 (13.12.2026)
+
+- Admin, Benutzer: Spalte «Letzte Aktivität» (letztes Einfügen, Bearbeiten, Bestätigen oder Anmelden), danach sortiert
+
 ## 1.13.4 (13.12.2026)
 
 - «Als leer bestätigen» schliesst das Systemfenster sofort, markiert das System auf der Karte und zeigt eine kurze Bestätigung
