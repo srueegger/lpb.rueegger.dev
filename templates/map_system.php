@@ -19,13 +19,25 @@ $scannedAt = $scan['scan']['scanned_at'] ?? null;
     </div>
     <div class="dialog-body">
         <div class="system-links">
-            <span class="meta"><?= $occupied === 0 ? 'Keine Planeten bekannt.' : $occupied . ' von 16 Positionen bekannt.' ?>
+            <span class="meta"><?= $occupied === 0 ? 'Keine Planeten bekannt' : $occupied . ' von 16 Positionen bekannt' ?> ·
                 <?php if ($scannedAt !== null): ?>
-                    <span class="scan-meta"><?= (int) $scan['scan']['manual'] === 1 ? 'Als leer bestätigt' : 'System eingelesen' ?> <?= age_badge($scannedAt) ?> von <?= e(user_name($scan['scan']['uploaded_by_display'], $scan['scan']['uploaded_by_name'])) ?></span>
+                    <?= (int) $scan['scan']['manual'] === 1 ? 'als leer bestätigt' : 'eingelesen' ?> <?= age_badge($scannedAt) ?> von <?= e(user_name($scan['scan']['uploaded_by_display'], $scan['scan']['uploaded_by_name'])) ?>
                 <?php else: ?>
-                    <span class="scan-meta">System noch nie eingelesen.</span>
+                    noch nie eingelesen
                 <?php endif; ?></span>
-            <?= game_system_link($galaxy, $x, $y) ?>
+            <span class="system-actions">
+                <?php $hasPlayers = array_filter($rows, static fn (array $r): bool => $r['planet'] !== null && $r['planet']['player_id'] !== null) !== []; ?>
+                <?php if (!$hasPlayers): ?>
+                    <form method="post" action="/systems/mark-empty" class="mark-empty" title="Im Spiel nachgeschaut und hier wohnt niemand? Ein Klick genügt, ohne Einfügen.">
+                        <?= csrf_field() ?>
+                        <input type="hidden" name="g" value="<?= e($galaxy) ?>">
+                        <input type="hidden" name="x" value="<?= e($x) ?>">
+                        <input type="hidden" name="y" value="<?= e($y) ?>">
+                        <button class="button small" type="submit">Als leer bestätigen</button>
+                    </form>
+                <?php endif; ?>
+                <?= game_system_link($galaxy, $x, $y) ?>
+            </span>
         </div>
         <table class="system-table">
             <thead><tr><th class="num">Nr.</th><th>Planet</th><th>Spieler</th><th>Allianz</th><th>Bericht</th></tr></thead>
@@ -69,6 +81,7 @@ $scannedAt = $scan['scan']['scanned_at'] ?? null;
                             <span class="muted">leer, Planet mit Voyager erschaffen</span>
                         <?php endif; ?>
                         <?php if ($slot !== null && (int) $slot['debris'] === 1): ?><span class="tag tag-debris" title="Trümmerfeld">TF</span><?php endif; ?>
+                        <?php if ($pos === 8): ?><span class="pos-transfer" title="Flüge in andere Systeme laufen immer über Position 8">Übergangspunkt</span><?php endif; ?>
                     </td>
                     <td><?php if ($pl !== null && $pl['player_id'] !== null): ?>
                             <?= player_link($pl['player_id'], $pl['player_name'], $pl['player_status']) ?>
@@ -92,17 +105,5 @@ $scannedAt = $scan['scan']['scanned_at'] ?? null;
                     <span class="tag tag-anomaly"><?= e($an['type']) ?></span>
                 <?php endforeach; ?></p>
         <?php endif; ?>
-        <?php $hasPlayers = array_filter($rows, static fn (array $r): bool => $r['planet'] !== null && $r['planet']['player_id'] !== null) !== []; ?>
-        <?php if (!$hasPlayers): ?>
-            <form method="post" action="/systems/mark-empty" class="mark-empty">
-                <?= csrf_field() ?>
-                <input type="hidden" name="g" value="<?= e($galaxy) ?>">
-                <input type="hidden" name="x" value="<?= e($x) ?>">
-                <input type="hidden" name="y" value="<?= e($y) ?>">
-                <button class="button small" type="submit">Als leer bestätigen</button>
-                <span class="hint">Im Spiel nachgeschaut und hier wohnt niemand? Ein Klick genügt, ohne Einfügen.</span>
-            </form>
-        <?php endif; ?>
-        <p class="hint">Position 8 ist der Übergangspunkt: Flüge in andere Systeme laufen immer über Position 8.</p>
     </div>
 </div>

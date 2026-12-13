@@ -2,6 +2,11 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.13.1 (13.12.2026)
+
+- Systemfenster kompakter: alle 16 Positionen ohne Scrollen sichtbar, auch auf Notebooks
+- «Als leer bestätigen» steht oben neben «Im Spiel öffnen», Position 8 ist als Übergangspunkt markiert
+
 ## 1.13.0 (13.12.2026)
 
 - Karte: Knopf «Als leer bestätigen» im Systemfenster, wenn dort keine Spieler bekannt sind: ein Klick statt Einfügen
