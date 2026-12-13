@@ -159,6 +159,10 @@ document.querySelectorAll('input[data-suggest]').forEach((input) => {
 // Top bar shadow once the page is scrolled.
 const topbar = document.querySelector('.topbar');
 if (topbar) {
+    // Height of the sticky bar, so the galaxy map can fill exactly the rest of the screen.
+    const setTopbarHeight = () => document.documentElement.style.setProperty('--topbar-h', `${topbar.offsetHeight}px`);
+    setTopbarHeight();
+    window.addEventListener('resize', setTopbarHeight);
     const onScroll = () => topbar.classList.toggle('scrolled', window.scrollY > 4);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();

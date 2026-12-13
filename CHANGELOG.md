@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.10.3 (13.12.2026)
+
+- Galaxiekarte passt sich der Bildschirmhöhe an: die ganze Karte ist auf einmal sichtbar, kein Scrollen in der Karte mehr (auch auf Notebooks)
+
 ## 1.10.2 (13.12.2026)
 
 - Galaxiekarte zeigt genau die Systeme 01:01 bis 99:99, Nachbar-Pfeile halten am Rand an
