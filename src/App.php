@@ -43,6 +43,7 @@ use App\Repository\PlanetRepository;
 use App\Repository\PlayerRepository;
 use App\Repository\RateLimiter;
 use App\Repository\ReportRepository;
+use App\Repository\StatsRepository;
 use App\Repository\SystemScanRepository;
 use App\Repository\UserRepository;
 use App\Service\DiscordWebhook;
@@ -79,6 +80,7 @@ final class App
     public readonly SystemScanRepository $scans;
     public readonly FarmRepository $farm;
     public readonly SystemImporter $systemImporter;
+    public readonly StatsRepository $stats;
     public readonly FreighterCalculator $freighters;
 
     public function __construct(public readonly Config $config, string $rootDir)
@@ -101,6 +103,7 @@ final class App
         $this->systemParser = new SystemViewParser();
         $this->scans = new SystemScanRepository($this->db);
         $this->farm = new FarmRepository($this->db);
+        $this->stats = new StatsRepository($this->db);
         $this->intel = new PlanetIntel($this->reports);
         $this->freighters = FreighterCalculator::fromConfig($config);
         $this->view->share('freighters', $this->freighters);

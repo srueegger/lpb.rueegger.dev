@@ -18,6 +18,8 @@ final class HomeController extends Controller
             'systems' => $this->app->scans->latestUploads(10),
             'incomplete' => $this->app->reports->incomplete(8),
             'incompleteTotal' => $this->app->reports->countIncomplete(),
+            'stats' => $this->app->stats->overview(),
+            'systemTotal' => (MapController::MAX_COORD - MapController::MIN_COORD + 1) ** 2,
         ]);
     }
 
