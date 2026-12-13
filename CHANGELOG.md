@@ -2,6 +2,11 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.13.6 (13.12.2026)
+
+- Schneller bei vielen eingelesenen Systemen: Karte, Systemliste und Startseite lesen nur noch den neusten Stand je System
+- Alte Systemansichten werden nach 30 Tagen automatisch entfernt, der neuste Stand je System bleibt immer erhalten
+
 ## 1.13.5 (13.12.2026)
 
 - Admin, Benutzer: Spalte «Letzte Aktivität» (letztes Einfügen, Bearbeiten, Bestätigen oder Anmelden), danach sortiert

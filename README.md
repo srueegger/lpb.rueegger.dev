@@ -93,9 +93,11 @@ und in der Vorschau als «nicht erkannt» markiert.
    ```bash
    php bin/migrate.php
    ```
-7. **Cronjob (empfohlen):** Prüft täglich die Discord-Rollen aller Benutzer und räumt alte Einträge auf.
+7. **Cronjobs (empfohlen):** Prüft täglich die Discord-Rollen aller Benutzer und räumt alte Einträge auf.
+   Der zweite entfernt Systemansichten, die älter als 30 Tage und nicht der neuste Stand ihres Systems sind.
    ```
    15 4 * * * /usr/local/bin/php ~/lpb/bin/check-roles.php > /dev/null
+   45 4 * * * /usr/local/bin/php ~/lpb/bin/prune.php 30 > /dev/null
    ```
    Den genauen PHP-Pfad zeigt `which php` auf dem Server.
 

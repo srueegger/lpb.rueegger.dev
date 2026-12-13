@@ -89,8 +89,6 @@ final class UserRepository
     {
         return $this->db->all(
             'SELECT u.*, (SELECT COUNT(*) FROM spy_reports r WHERE r.uploaded_by = u.id) AS report_count,
-                (SELECT COUNT(*) FROM system_scans s WHERE s.uploaded_by = u.id) AS system_count,
-                (SELECT COUNT(*) FROM system_scans s WHERE s.uploaded_by = u.id AND s.manual = 1) AS system_manual_count,
                 NULLIF(GREATEST(COALESCE(u.last_login_at, \'1970-01-01\'),
                     COALESCE((SELECT MAX(a.created_at) FROM audit_log a WHERE a.user_id = u.id), \'1970-01-01\')),
                     \'1970-01-01\') AS last_activity_at

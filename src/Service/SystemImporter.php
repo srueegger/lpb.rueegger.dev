@@ -94,6 +94,8 @@ final class SystemImporter
                     $slot->playerName, $slot->statusCode, $slot->debris
                 );
             }
+            $this->scans->refreshLatest($scanId);
+            $this->scans->countContribution($userId, false);
             $this->audit->record($userId, 'create', 'system_scan', $scanId, [
                 'system' => "{$galaxy}:{$system->sysX}:{$system->sysY}",
                 'scanned_at' => $scannedAt,
@@ -133,6 +135,8 @@ final class SystemImporter
             foreach (range(1, SystemViewParser::POSITIONS) as $position) {
                 $this->scans->addSlot($scanId, $position, SlotKind::None->value, null, null, null, null, false);
             }
+            $this->scans->refreshLatest($scanId);
+            $this->scans->countContribution($userId, true);
             $this->audit->record($userId, 'create', 'system_scan', $scanId, [
                 'system' => "{$galaxy}:{$x}:{$y}", 'manual' => 'leer bestätigt',
             ]);
