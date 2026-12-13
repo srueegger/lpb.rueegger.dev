@@ -209,6 +209,34 @@ final class SystemViewParserTest extends TestCase
         self::assertSame([], $system->warnings);
     }
 
+    /** Planets named like a row number ("2", "4") must not shift the rows. */
+    public function testPlanetNamedLikeRowNumber(): void
+    {
+        $system = $this->parser->parse(self::fixture('system_43_53'));
+
+        self::assertSame([1, 4, 10, 12], array_map(
+            static fn ($slot): int => $slot->position,
+            $system->ofKind(SlotKind::Player)
+        ));
+        self::assertSame('2', $system->slot(1)?->planetName);
+        self::assertSame('merre', $system->slot(1)->playerName);
+        self::assertSame('vacation', $system->slot(1)->playerStatus);
+        self::assertSame(SlotKind::Empty, $system->slot(2)?->kind);
+        self::assertSame(SlotKind::Free, $system->slot(3)?->kind);
+        self::assertSame('4', $system->slot(4)?->planetName);
+        self::assertSame('merre', $system->slot(4)->playerName);
+        self::assertSame('Colony', $system->slot(12)?->planetName);
+        self::assertSame([], $system->warnings);
+    }
+
+    public function testPlanetNamedLikeNextRowNumberWithoutSpyIcon(): void
+    {
+        $text = str_replace("merre (u)\n🔎\n2\n3\n", "merre (u)\n2\n3\n", self::fixture('system_43_53'));
+        $system = $this->parser->parse($text);
+        self::assertSame('2', $system->slot(1)?->planetName);
+        self::assertSame(SlotKind::Empty, $system->slot(2)?->kind);
+    }
+
     public function testRelicScanIconNextToDebrisAndPlayer(): void
     {
         $text = str_replace("3\nUnbewohnt\n🔭\n", "3\n#\nUnbewohnt\n🔭\n", self::fixture('system_66_44'));

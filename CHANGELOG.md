@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.13.7 (13.12.2026)
+
+- Systemansicht: Planeten, die wie eine Positionsnummer heissen (z. B. «2»), verschieben die Zeilen nicht mehr
+
 ## 1.13.6 (13.12.2026)
 
 - Schneller bei vielen eingelesenen Systemen: Karte, Systemliste und Startseite lesen nur noch den neusten Stand je System

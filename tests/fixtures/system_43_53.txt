@@ -1,0 +1,51 @@
+Galaxie 1
+Serverzeit: 2026-12-13 15:41:06 (GMT+1)
+Sonnensystem
+−
+System 43:53 öffnen
++
+Bildschirmlupe: AUS (Z)
+Sichtweite: 7 Astronomie (Radius: 25.18)
+43
+53
+Nr.
+TF
+Allianz
+Planet
+Spieler
+[S]
+1
+2
+merre (u)
+🔎
+2
+3
+Unbewohnt
+4
+4
+merre (u)
+🔎
+5
+6
+7
+8
+9
+10
+Colony
+merre (u)
+🔎
+11
+12
+Colony
+merre (u)
+🔎
+13
+14
+15
+16
+Farben:
+Eigene Allianz
+Bündnis
+NAP
+Krieg
+Entfernung: 10.20 parsec

@@ -82,25 +82,15 @@ final class SystemViewParser
         $fromText = $observedAt !== null;
         $observedAt ??= ($now ?? new \DateTimeImmutable('now'))->setTimezone($tz);
 
-        // Collect the lines of each row. A row starts with its number, 1 to 16, in order.
-        $rows = [];
-        $expected = 1;
-        $current = null;
+        // Collect the lines of each table row. A row starts with its number, 1 to 16, in order.
+        $table = [];
         for ($i = $tableStart, $n = count($lines); $i < $n; $i++) {
-            $line = $lines[$i];
-            if (in_array($line, self::TABLE_END, true)) {
+            if (in_array($lines[$i], self::TABLE_END, true)) {
                 break;
             }
-            if ($expected <= self::POSITIONS && $line === (string) $expected) {
-                $current = $expected;
-                $rows[$current] = [];
-                $expected++;
-                continue;
-            }
-            if ($current !== null) {
-                $rows[$current][] = $line;
-            }
+            $table[] = $lines[$i];
         }
+        $rows = $this->splitRows($table);
 
         $warnings = [];
         if (count($rows) !== self::POSITIONS) {
@@ -116,6 +106,123 @@ final class SystemViewParser
         }
 
         return new ParsedSystem($galaxy, $system[0], $system[1], $observedAt, $fromText, $slots, $warnings);
+    }
+
+    /**
+     * Splits the table lines into the 16 rows.
+     *
+     * A planet can be named like a number ("2", "4"), so a line that matches the next row number
+     * is not always the start of that row. All possible splits are tried and the one whose rows
+     * look most like real table rows wins; on a tie the earliest row start is taken.
+     *
+     * @param list<string> $table
+     * @return array<int, list<string>>
+     */
+    private function splitRows(array $table): array
+    {
+        $n = count($table);
+        $starts = [];
+        foreach ($table as $i => $line) {
+            if (preg_match('/^\d{1,2}$/', $line) === 1 && (int) $line >= 1 && (int) $line <= self::POSITIONS) {
+                $starts[(int) $line][] = $i;
+            }
+        }
+
+        // best[row][index] = [penalty, next index] for rows row..16 when row starts at index.
+        $best = [];
+        for ($row = self::POSITIONS; $row >= 1; $row--) {
+            foreach ($starts[$row] ?? [] as $i) {
+                if ($row === self::POSITIONS) {
+                    $best[$row][$i] = [self::rowPenalty(array_slice($table, $i + 1)), null];
+                    continue;
+                }
+                $choice = null;
+                foreach ($starts[$row + 1] ?? [] as $j) {
+                    if ($j <= $i || !isset($best[$row + 1][$j])) {
+                        continue;
+                    }
+                    $cost = self::rowPenalty(array_slice($table, $i + 1, $j - $i - 1)) + $best[$row + 1][$j][0];
+                    if ($choice === null || $cost < $choice[0]) {
+                        $choice = [$cost, $j];
+                    }
+                }
+                if ($choice !== null) {
+                    $best[$row][$i] = $choice;
+                }
+            }
+        }
+
+        $start = null;
+        foreach ($best[1] ?? [] as $i => $entry) {
+            if ($start === null || $entry[0] < $best[1][$start][0]) {
+                $start = $i;
+            }
+        }
+        if ($start === null) {
+            // No complete split: keep the rows that were found so the error names how many.
+            $rows = [];
+            $expected = 1;
+            $current = null;
+            foreach ($table as $line) {
+                if ($expected <= self::POSITIONS && $line === (string) $expected) {
+                    $current = $expected++;
+                    $rows[$current] = [];
+                } elseif ($current !== null) {
+                    $rows[$current][] = $line;
+                }
+            }
+            return $rows;
+        }
+
+        $rows = [];
+        $i = $start;
+        for ($row = 1; $row <= self::POSITIONS; $row++) {
+            $next = $best[$row][$i][1];
+            $rows[$row] = array_slice($table, $i + 1, $next === null ? null : $next - $i - 1);
+            $i = $next;
+        }
+        return $rows;
+    }
+
+    /**
+     * How unlike a real table row the given cells are; 0 is a clean row.
+     * Order in a row: debris, alliance tag, planet, player, icons.
+     *
+     * @param list<string> $cells
+     */
+    private static function rowPenalty(array $cells): int
+    {
+        $penalty = 0;
+        $names = [];
+        $afterIcon = false;
+        foreach ($cells as $cell) {
+            if ($cell === self::DEBRIS) {
+                $penalty += ($names !== [] || $afterIcon) ? 1 : 0;
+            } elseif ($cell === self::SPY_ICON || self::isActionIcon($cell)) {
+                $afterIcon = true;
+            } elseif ($names === [] && preg_match(self::TAG, $cell) === 1) {
+                $penalty += $afterIcon ? 1 : 0;
+            } else {
+                $penalty += $afterIcon ? 3 : 0;
+                $names[] = $cell;
+            }
+        }
+        $count = count($names);
+        if (in_array(self::FREE, $names, true) && $count > 1) {
+            $penalty += 3;
+        }
+        if ($count === 1 && $names !== [self::FREE]) {
+            $penalty += 1;
+        }
+        if ($count > 2) {
+            $penalty += 2 * ($count - 2);
+        }
+        if ($count >= 2) {
+            // A status suffix belongs to the player, not the planet; a bare number is a planet.
+            $penalty += preg_match(self::STATUS_SUFFIX, $names[0]) === 1 ? 1 : 0;
+            $penalty += preg_match('/^\d+$/', $names[$count - 1]) === 1 ? 1 : 0;
+        }
+        return $penalty;
     }
 
     /**
