@@ -9,6 +9,11 @@
 </section>
 
 <section class="card">
+    <h2>Zuletzt eingelesene Systeme</h2>
+    <?= $view->partial('partials/system_scan_table', ['systems' => $systems]) ?>
+</section>
+
+<section class="card">
     <h2>Unvollständige Berichte <span class="muted">(<?= e($incompleteTotal) ?>)</span></h2>
     <?php if ($incomplete === []): ?>
         <p class="empty">Alle Berichte sind vollständig.</p>

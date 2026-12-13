@@ -60,6 +60,28 @@ final class SystemScanRepository
         return ['scan' => $scan, 'slots' => $slots];
     }
 
+    /**
+     * Most recently pasted system views with counts, newest upload first.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function latestUploads(int $limit): array
+    {
+        return $this->db->all(
+            "SELECT s.*, u.username AS uploaded_by_name, u.display_name AS uploaded_by_display,
+                SUM(sl.kind = 'player') AS player_count,
+                SUM(sl.kind = 'free') AS free_count,
+                SUM(sl.kind = 'npc') AS npc_count,
+                SUM(sl.kind = 'anomaly') AS anomaly_count
+             FROM system_scans s
+             LEFT JOIN users u ON u.id = s.uploaded_by
+             JOIN system_slots sl ON sl.scan_id = s.id
+             GROUP BY s.id, u.username, u.display_name
+             ORDER BY s.uploaded_at DESC, s.id DESC
+             LIMIT " . max(1, $limit)
+        );
+    }
+
     public function create(int $galaxy, int $x, int $y, string $scannedAtUtc, int $userId): int
     {
         return $this->db->insert(

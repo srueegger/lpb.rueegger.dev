@@ -15,6 +15,7 @@ final class HomeController extends Controller
         return $this->render('home', [
             'title' => 'Übersicht',
             'reports' => $this->app->reports->latest(15),
+            'systems' => $this->app->scans->latestUploads(10),
             'incomplete' => $this->app->reports->incomplete(8),
             'incompleteTotal' => $this->app->reports->countIncomplete(),
         ]);

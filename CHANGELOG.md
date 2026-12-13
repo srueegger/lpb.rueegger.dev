@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.9.3 (13.12.2026)
+
+- Startseite: zuletzt eingelesene Systeme mit Inhalt und wer sie eingefügt hat
+
 ## 1.9.2 (13.12.2026)
 
 - Sonnensystem: Kürzel (s) wird nicht gespeichert, weil es nur für die Person gilt, die das System anschaut
