@@ -190,4 +190,35 @@ final class SystemViewParserTest extends TestCase
         $this->expectExceptionMessage('mehrere');
         $this->parser->parse($text);
     }
+
+    public function testRelicScanIconOfRelicResearchIsIgnored(): void
+    {
+        $system = $this->parser->parse(self::fixture('system_66_44'));
+
+        self::assertSame([66, 44], [$system->sysX, $system->sysY]);
+        self::assertSame([3, 4, 6, 8, 13, 16], array_map(
+            static fn ($slot): int => $slot->position,
+            $system->ofKind(SlotKind::Free)
+        ));
+        self::assertSame([], $system->ofKind(SlotKind::Anomaly));
+        $artos = $system->slot(2);
+        self::assertSame(SlotKind::Player, $artos?->kind);
+        self::assertSame('Melpomène', $artos->planetName);
+        self::assertSame('Artos', $artos->playerName);
+        self::assertCount(1, $system->ofKind(SlotKind::Player));
+        self::assertSame([], $system->warnings);
+    }
+
+    public function testRelicScanIconNextToDebrisAndPlayer(): void
+    {
+        $text = str_replace("3\nUnbewohnt\n🔭\n", "3\n#\nUnbewohnt\n🔭\n", self::fixture('system_66_44'));
+        $text = str_replace("Artos\n🔎\n", "Artos (i)\n🔎\n🔭\n", $text);
+        $system = $this->parser->parse($text);
+
+        self::assertSame(SlotKind::Free, $system->slot(3)?->kind);
+        self::assertTrue($system->slot(3)->debris);
+        self::assertSame('Artos', $system->slot(2)?->playerName);
+        self::assertSame('inactive', $system->slot(2)->playerStatus);
+        self::assertSame([], $system->warnings);
+    }
 }

@@ -132,6 +132,9 @@ final class SystemViewParser
                 $debris = true;
             } elseif ($cell === self::SPY_ICON) {
                 $spyIcon = true;
+            } elseif (self::isActionIcon($cell)) {
+                // Buttons such as 🔭 (relic scan, only with relic research) carry no information.
+                continue;
             } elseif ($tag === null && $names === [] && preg_match(self::TAG, $cell, $m) === 1) {
                 $tag = trim($m['tag']);
             } else {
@@ -171,6 +174,12 @@ final class SystemViewParser
 
         $kind = in_array($player, self::NPC_NAMES, true) ? SlotKind::Npc : SlotKind::Player;
         return new SystemSlot($position, $kind, $tag, $planet, $player, $status, $code, $debris);
+    }
+
+    /** A cell that holds only symbols, no letters or digits, e.g. 🔭. */
+    private static function isActionIcon(string $cell): bool
+    {
+        return preg_match('/[\p{L}\p{N}]/u', $cell) !== 1;
     }
 
     /** Maps the letters behind a player name to a player status. */

@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.9.1 (13.12.2026)
+
+- Sonnensystem: Ansicht mit Reliktforschung (Symbol 🔭 bei unbewohnten Planeten) wird korrekt gelesen
+
 ## 1.9.0 (13.12.2026)
 
 - Sonnensysteme einlesen: ganze Systemseite einfügen, wird automatisch erkannt
