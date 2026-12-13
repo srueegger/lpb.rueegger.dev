@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.10.5 (13.12.2026)
+
+- Galaxiekarte: eingelesene Systeme als dezente, zusammenhängende Fläche statt einzelner Rahmen
+
 ## 1.10.4 (13.12.2026)
 
 - Galaxiekarte: Karte links, Suche und Legende rechts daneben
