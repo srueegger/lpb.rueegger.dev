@@ -30,11 +30,11 @@ document.addEventListener('input', (event) => {
     });
 });
 
-// Selects marked with data-autosubmit submit their form on change.
+// Selects and checkboxes marked with data-autosubmit submit their form on change.
 document.addEventListener('change', (event) => {
-    const select = event.target;
-    if (select instanceof HTMLSelectElement && select.hasAttribute('data-autosubmit')) {
-        select.form?.submit();
+    const field = event.target;
+    if ((field instanceof HTMLSelectElement || field instanceof HTMLInputElement) && field.hasAttribute('data-autosubmit')) {
+        field.form?.submit();
     }
 });
 

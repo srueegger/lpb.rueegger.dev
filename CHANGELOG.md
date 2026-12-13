@@ -2,6 +2,12 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.12.0 (13.12.2026)
+
+- Neue Seite «Inaktive»: alle Planeten inaktiver und abgefarmter Spieler als Farmziele
+- Mit Beute nach deinem Anteil, nötigen Frachtern, Flotte und Verteidigung aus dem neusten Bericht, der sie zeigte
+- Sortierung nach Beute, Bericht oder Koordinaten, Filter «nur ohne Flotte und Verteidigung»
+
 ## 1.11.0 (13.12.2026)
 
 - Neue Seite «Systeme»: Abdeckung der Galaxie nach Sektoren (10 × 10 Systeme) mit Prozent eingelesen

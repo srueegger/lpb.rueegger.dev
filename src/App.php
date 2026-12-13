@@ -11,6 +11,7 @@ use App\Auth\TokenCipher;
 use App\Controller\AdminController;
 use App\Controller\AllianceController;
 use App\Controller\AnomalyController;
+use App\Controller\FarmController;
 use App\Controller\AuthController;
 use App\Controller\HomeController;
 use App\Controller\MapController;
@@ -34,6 +35,7 @@ use App\Report\SystemViewParser;
 use App\Repository\AllianceRepository;
 use App\Repository\AnomalyRepository;
 use App\Repository\AuditLog;
+use App\Repository\FarmRepository;
 use App\Repository\MapRepository;
 use App\Repository\ResearchRepository;
 use App\Game\UnitCatalog;
@@ -75,6 +77,7 @@ final class App
     public readonly SpyReportParser $parser;
     public readonly SystemViewParser $systemParser;
     public readonly SystemScanRepository $scans;
+    public readonly FarmRepository $farm;
     public readonly SystemImporter $systemImporter;
     public readonly FreighterCalculator $freighters;
 
@@ -97,6 +100,7 @@ final class App
         $this->parser = new SpyReportParser();
         $this->systemParser = new SystemViewParser();
         $this->scans = new SystemScanRepository($this->db);
+        $this->farm = new FarmRepository($this->db);
         $this->intel = new PlanetIntel($this->reports);
         $this->freighters = FreighterCalculator::fromConfig($config);
         $this->view->share('freighters', $this->freighters);
@@ -137,6 +141,7 @@ final class App
         $profile = new ProfileController($this);
         $tools = new ToolController($this);
         $systems = new SystemController($this);
+        $farm = new FarmController($this);
 
         $r->get('/login', $auth->loginPage(...), public: true);
         $r->get('/auth/discord', $auth->redirectToDiscord(...), public: true);
@@ -154,6 +159,7 @@ final class App
         $r->post('/reports/preview', $reports->preview(...));
         $r->post('/reports/save', $reports->save(...));
         $r->get('/systems', $systems->index(...));
+        $r->get('/inactive', $farm->index(...));
         $r->post('/systems/save', $systems->save(...));
         $r->get('/reports/{id}', $reports->show(...));
         $r->post('/reports/{id}/delete', $reports->delete(...));

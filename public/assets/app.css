@@ -691,3 +691,12 @@ h1 .pstat { font-family: var(--sans); font-size: .6em; vertical-align: middle; }
 .sys-cell.is-done { background: rgba(226, 182, 90, .2); border: 1px solid transparent; color: var(--driftwood); }
 .sys-cell.is-done:hover { border-color: var(--brass); }
 @media (max-width: 600px) { .sys-cell { font-size: .62rem; } }
+
+/* ---------- Inactive players (loot targets) ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; align-items: center; margin: .6rem 0 .9rem; }
+.filters label { display: inline-flex; align-items: center; gap: .45rem; margin: 0; }
+.filters .check input { margin: 0; accent-color: var(--brass); }
+.farm-table td { vertical-align: top; }
+.guard { font-weight: 600; }
+.guard-none { color: var(--green); }
+.guard-some { color: var(--orange); }

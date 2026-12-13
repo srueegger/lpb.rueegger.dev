@@ -8,6 +8,7 @@ $nav = [
     '/reports/new' => 'Einfügen',
     '/reports' => 'Neueste Berichte',
     '/systems' => 'Systeme',
+    '/inactive' => 'Inaktive',
     '/alliances' => 'Allianzen',
     '/anomalies' => 'Anomalien',
     '/map' => 'Karte',
@@ -25,8 +26,8 @@ $nav = [
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta name="theme-color" content="#17151a">
-    <link rel="stylesheet" href="/assets/app.css?v=30">
-    <script src="/assets/app.js?v=14" defer></script>
+    <link rel="stylesheet" href="/assets/app.css?v=31">
+    <script src="/assets/app.js?v=15" defer></script>
 </head>
 <body>
 <header class="topbar">
