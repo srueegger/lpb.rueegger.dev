@@ -209,6 +209,24 @@ final class SystemViewParserTest extends TestCase
         self::assertSame([], $system->warnings);
     }
 
+    /** Firefox does not copy the coordinate input fields; such a paste is refused. */
+    public function testPasteWithoutCoordinateFieldsIsRefused(): void
+    {
+        $text = str_replace("(Radius: 25.18)\n35\n45\n", "(Radius: 25.18)\n", self::fixture('system_35_45'));
+        self::assertTrue(SystemViewParser::looksLikeSystem($text));
+        $this->expectException(ParseException::class);
+        $this->expectExceptionMessage('Firefox');
+        $this->parser->parse($text);
+    }
+
+    public function testCoordinateFieldsMustMatchSystemLine(): void
+    {
+        $text = str_replace("(Radius: 25.18)\n35\n45\n", "(Radius: 25.18)\n35\n46\n", self::fixture('system_35_45'));
+        $this->expectException(ParseException::class);
+        $this->expectExceptionMessage('passen nicht zusammen');
+        $this->parser->parse($text);
+    }
+
     /** Planets named like a row number ("2", "4") must not shift the rows. */
     public function testPlanetNamedLikeRowNumber(): void
     {

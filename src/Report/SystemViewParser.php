@@ -46,6 +46,7 @@ final class SystemViewParser
         $system = null;
         $serverTime = null;
         $tableStart = null;
+        $systemLine = null;
         foreach ($lines as $i => $line) {
             if ($galaxy === null && preg_match(self::GALAXY, $line, $m) === 1) {
                 $galaxy = (int) $m['g'];
@@ -57,6 +58,7 @@ final class SystemViewParser
                     throw new ParseException('Der Text enthält mehrere Sonnensysteme. Bitte füge jeweils nur ein System ein.');
                 }
                 $system = $current;
+                $systemLine ??= $i;
             } elseif ($line === self::TABLE_START && $system !== null && $tableStart === null) {
                 $tableStart = $i + 1;
             }
@@ -72,6 +74,8 @@ final class SystemViewParser
                 'Die Tabelle mit den Positionen wurde nicht gefunden. Bitte markiere im Spiel die ganze Seite des Sonnensystems.'
             );
         }
+
+        $this->assertCoordinateFields($lines, (int) $systemLine, $tableStart, $system);
 
         $tz = new \DateTimeZone(SpyReportParser::TIMEZONE);
         $observedAt = null;
@@ -106,6 +110,41 @@ final class SystemViewParser
         }
 
         return new ParsedSystem($galaxy, $system[0], $system[1], $observedAt, $fromText, $slots, $warnings);
+    }
+
+    /**
+     * The page shows the system that is open in two input fields above the table. Chromium
+     * browsers copy their values, Firefox does not. Without them it is not certain which system
+     * the table belongs to, so the paste is refused.
+     *
+     * @param list<string> $lines
+     * @param array{int, int} $system
+     */
+    private function assertCoordinateFields(array $lines, int $from, int $tableStart, array $system): void
+    {
+        $numbers = [];
+        for ($i = $from + 1; $i < $tableStart; $i++) {
+            if ($lines[$i] === 'Nr.') {
+                break;
+            }
+            if (preg_match('/^\d{1,2}$/', $lines[$i]) === 1) {
+                $numbers[] = (int) $lines[$i];
+            }
+        }
+        $fields = array_slice($numbers, -2);
+        if (count($fields) !== 2) {
+            throw new ParseException(
+                'Die Koordinaten des Systems fehlen im eingefügten Text. Das passiert mit Firefox, der die Eingabefelder '
+                . 'beim Markieren nicht mitkopiert. Bitte kopiere das System mit Google Chrome, Edge, Brave, Vivaldi oder Opera.'
+            );
+        }
+        if ($fields !== $system) {
+            throw new ParseException(sprintf(
+                'Die Koordinaten passen nicht zusammen: «System %d:%d öffnen», aber angezeigt wird %d:%d. '
+                . 'Bitte öffne das System im Spiel und kopiere die Seite erneut.',
+                $system[0], $system[1], $fields[0], $fields[1]
+            ));
+        }
     }
 
     /**

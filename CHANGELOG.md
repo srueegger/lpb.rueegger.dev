@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.13.8 (13.12.2026)
+
+- Systemansicht: Text ohne die Koordinaten über der Tabelle (Firefox kopiert sie nicht mit) wird abgelehnt, mit Hinweis auf Chrome, Edge, Brave, Vivaldi oder Opera
+
 ## 1.13.7 (13.12.2026)
 
 - Systemansicht: Planeten, die wie eine Positionsnummer heissen (z. B. «2»), verschieben die Zeilen nicht mehr
