@@ -45,6 +45,12 @@ final class Request
         return (string) ($this->server['REMOTE_ADDR'] ?? '0.0.0.0');
     }
 
+    /** True for requests sent by our own scripts with fetch() that expect JSON back. */
+    public function wantsJson(): bool
+    {
+        return str_contains((string) ($this->server['HTTP_ACCEPT'] ?? ''), 'application/json');
+    }
+
     public function isPost(): bool
     {
         return $this->method === 'POST';

@@ -70,12 +70,18 @@ final class SystemController extends Controller
         if (!MapController::inRange($x, $y)) {
             return $this->redirect('/map', 'Ungültiges System.', 'error');
         }
-        $target = '/map?' . http_build_query(['g' => $galaxy, 'system' => "{$x}:{$y}"]);
         $error = $this->app->systemImporter->markEmpty($galaxy, $x, $y, $this->app->userId());
-        if ($error !== null) {
-            return $this->redirect($target, $error, 'error');
+        $message = $error ?? sprintf('System %02d:%02d als leer bestätigt.', $x, $y);
+        if ($request->wantsJson()) {
+            return new Response(
+                (string) json_encode(['ok' => $error === null, 'message' => $message], JSON_UNESCAPED_UNICODE),
+                $error === null ? 200 : 409,
+                ['Content-Type' => 'application/json; charset=utf-8']
+            );
         }
-        return $this->redirect($target, sprintf('System %02d:%02d als leer bestätigt.', $x, $y));
+        // Without JavaScript: back to the map, dialog closed on success.
+        $query = ['g' => $galaxy] + ($error === null ? [] : ['system' => "{$x}:{$y}"]);
+        return $this->redirect('/map?' . http_build_query($query), $message, $error === null ? 'success' : 'error');
     }
 
     public function save(Request $request): Response

@@ -88,7 +88,7 @@ foreach ($systems as $key => $s) {
                     <?php endif; ?>
                 <?php elseif (isset($s['scan'])): ?>
                     <?php $stale = strtotime($s['scan']['scanned_at'] . ' UTC') < time() - 7 * 86400; ?>
-                    <rect x="<?= $x + .05 ?>" y="<?= $y + .05 ?>" width=".9" height=".9" rx=".15" class="sys-scanned<?= $stale ? ' is-stale' : '' ?>"/>
+                    <rect x="<?= $x + .05 ?>" y="<?= $y + .05 ?>" width=".9" height=".9" rx=".15" class="sys-scanned<?= $stale ? ' is-stale' : '' ?>" data-cell="<?= e($x . ':' . $y) ?>"/>
                 <?php endif; ?>
                 <?php if (($s['scan']['npc_active'] ?? false) === true): ?>
                     <path d="M<?= $x + .5 ?> <?= $y - .15 ?> L<?= $x + 1.15 ?> <?= $y + .5 ?> L<?= $x + .5 ?> <?= $y + 1.15 ?> L<?= $x - .15 ?> <?= $y + .5 ?> Z" class="sys-npc"/>

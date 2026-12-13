@@ -445,6 +445,64 @@ if (mapWrap) {
         }
     });
 
+    // A short message at the bottom of the screen that fades out on its own.
+    const toast = (message, type = 'success') => {
+        const el = document.createElement('div');
+        el.className = `toast toast-${type}`;
+        el.setAttribute('role', 'status');
+        el.textContent = message;
+        document.body.append(el);
+        requestAnimationFrame(() => el.classList.add('is-visible'));
+        setTimeout(() => {
+            el.classList.remove('is-visible');
+            setTimeout(() => el.remove(), 400);
+        }, 2600);
+    };
+
+    // "Als leer bestätigen": save in the background, close the dialog and mark the system at once.
+    dialog.addEventListener('submit', async (event) => {
+        const form = event.target.closest('.mark-empty');
+        if (!form) {
+            return;
+        }
+        event.preventDefault();
+        const x = parseInt(form.elements.x.value, 10);
+        const y = parseInt(form.elements.y.value, 10);
+        form.querySelector('button').disabled = true;
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' },
+            });
+            const result = await response.json();
+            if (!result.ok) {
+                toast(result.message, 'error');
+                form.querySelector('button').disabled = false;
+                return;
+            }
+            closeDialog(dialog);
+            const key = `${x}:${y}`;
+            data[key] = { ...(data[key] || { planets: 0, players: '', alliances: '', anomalies: [] }), scan: { age: 'gerade eben', free: 0, npc: false } };
+            const existing = svg.querySelector(`.sys-scanned[data-cell="${key}"]`);
+            if (existing) {
+                existing.classList.remove('is-stale');
+            } else if (!(data[key].planets > 0)) {
+                const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                rect.setAttribute('x', x + 0.05);
+                rect.setAttribute('y', y + 0.05);
+                rect.setAttribute('width', 0.9);
+                rect.setAttribute('height', 0.9);
+                rect.setAttribute('rx', 0.15);
+                rect.setAttribute('class', 'sys-scanned');
+                rect.dataset.cell = key;
+                svg.insertBefore(rect, cursor);
+            }
+            toast(result.message);
+        } catch (error) {
+            toast('Speichern fehlgeschlagen. Bitte versuche es noch einmal.', 'error');
+            form.querySelector('button').disabled = false;
+        }
+    });
+
     dialog.addEventListener('click', (event) => {
         const step = event.target.closest('[data-go]');
         if (step) {
