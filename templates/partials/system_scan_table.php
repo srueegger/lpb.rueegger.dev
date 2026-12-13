@@ -5,7 +5,7 @@
 <div class="table-wrap">
 <table class="table">
     <thead>
-    <tr><th>Stand</th><th>System</th><th>Inhalt</th><th>Eingefügt</th></tr>
+    <tr><th>Stand</th><th>System</th><th>Inhalt</th><th>Eingefügt</th><th></th></tr>
     </thead>
     <tbody>
     <?php foreach ($systems as $s):
@@ -24,6 +24,7 @@
                 <?php if ((int) $s['npc_count'] > 0): ?><span class="tag tag-npc">Marauder</span><?php endif; ?>
                 <?php if ((int) $s['anomaly_count'] > 0): ?><span class="tag tag-anomaly">Anomalie</span><?php endif; ?></td>
             <td class="muted"><?= e(user_name($s['uploaded_by_display'], $s['uploaded_by_name'])) ?>, <?= e(fmt_datetime($s['uploaded_at'])) ?></td>
+            <td><?= game_system_link((int) $s['galaxy'], (int) $s['sys_x'], (int) $s['sys_y']) ?></td>
         </tr>
     <?php endforeach; ?>
     </tbody>

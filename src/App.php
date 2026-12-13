@@ -153,6 +153,7 @@ final class App
         $r->get('/reports/incomplete', $reports->incomplete(...));
         $r->post('/reports/preview', $reports->preview(...));
         $r->post('/reports/save', $reports->save(...));
+        $r->get('/systems', $systems->index(...));
         $r->post('/systems/save', $systems->save(...));
         $r->get('/reports/{id}', $reports->show(...));
         $r->post('/reports/{id}/delete', $reports->delete(...));

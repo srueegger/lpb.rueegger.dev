@@ -11,6 +11,7 @@
 <section class="card">
     <h2>Zuletzt eingelesene Systeme</h2>
     <?= $view->partial('partials/system_scan_table', ['systems' => $systems]) ?>
+    <p><a href="/systems">Alle Systeme, älteste zuerst</a></p>
 </section>
 
 <section class="card">

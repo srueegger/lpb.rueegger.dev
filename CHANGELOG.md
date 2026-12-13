@@ -2,6 +2,12 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.11.0 (13.12.2026)
+
+- Neue Seite «Systeme»: Abdeckung der Galaxie nach Sektoren (10 × 10 Systeme) mit Prozent eingelesen
+- Klick auf einen Sektor zeigt dessen Systeme als Raster: fehlende öffnen direkt das Spiel, eingelesene die Karte
+- Liste aller eingelesenen Systeme mit neustem Stand, älteste zuerst, damit sie regelmässig aufgefrischt werden
+
 ## 1.10.5 (13.12.2026)
 
 - Galaxiekarte: eingelesene Systeme ohne Spieler lassen sich in der Legende ein- und ausblenden (wird im Browser gemerkt)

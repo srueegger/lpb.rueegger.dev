@@ -662,3 +662,32 @@ h1 .pstat { font-family: var(--sans); font-size: .6em; vertical-align: middle; }
 .system-table tr.slot-npc td:first-child { box-shadow: inset 3px 0 0 var(--orange); }
 .small-link { font-size: .82rem; margin-left: .3rem; }
 .scan-meta { display: block; margin-top: .15rem; }
+
+/* ---------- Coverage of read-in systems ---------- */
+.coverage { display: grid; grid-template-columns: 2.2rem repeat(10, minmax(0, 1fr)); gap: 3px; max-width: 34rem; margin: .8rem 0; }
+.cov-axis { font-size: .72rem; color: var(--driftwood); align-self: end; padding-left: 2px; font-family: var(--mono); }
+.cov-axis-y { align-self: center; text-align: right; padding-right: .35rem; }
+.cov-cell { aspect-ratio: 1; display: grid; place-items: center; border-radius: 3px; font-size: .74rem; font-family: var(--mono);
+    color: var(--driftwood); background: #1d1b21; border: 1px solid var(--rope); text-decoration: none; transition: transform .15s var(--ease); }
+.cov-cell:hover { transform: scale(1.08); border-color: var(--brass); color: var(--bone); }
+.cov-cell.is-open { outline: 2px solid var(--brass); outline-offset: 1px; }
+.cov-1 { background: rgba(226, 182, 90, .08); }
+.cov-2 { background: rgba(226, 182, 90, .14); }
+.cov-3 { background: rgba(226, 182, 90, .2); }
+.cov-4 { background: rgba(226, 182, 90, .26); }
+.cov-5 { background: rgba(226, 182, 90, .32); color: var(--bone); }
+.cov-6 { background: rgba(226, 182, 90, .4); color: var(--bone); }
+.cov-7 { background: rgba(226, 182, 90, .48); color: var(--bone); }
+.cov-8 { background: rgba(226, 182, 90, .58); color: #17151a; }
+.cov-9 { background: rgba(226, 182, 90, .7); color: #17151a; }
+.cov-10 { background: var(--brass); color: #17151a; font-weight: 700; }
+.cov-detail { border-top: 1px solid var(--rope); padding-top: .9rem; margin-top: .4rem; }
+.cov-detail h3 { margin: 0 0 .3rem; }
+.cov-sector { display: grid; grid-template-columns: 2.2rem repeat(10, minmax(0, 1fr)); gap: 3px; max-width: 46rem; margin-top: .6rem; }
+.cov-sector[data-cols="9"] { grid-template-columns: 2.2rem repeat(9, minmax(0, 1fr)); }
+.sys-cell { display: grid; place-items: center; padding: .42rem 0; border-radius: 4px; font: .76rem var(--mono); text-decoration: none; }
+.sys-cell.is-missing { border: 1px dashed #5d5562; color: var(--bone); }
+.sys-cell.is-missing:hover { border: 1px solid var(--brass); color: var(--brass); }
+.sys-cell.is-done { background: rgba(226, 182, 90, .2); border: 1px solid transparent; color: var(--driftwood); }
+.sys-cell.is-done:hover { border-color: var(--brass); }
+@media (max-width: 600px) { .sys-cell { font-size: .62rem; } }

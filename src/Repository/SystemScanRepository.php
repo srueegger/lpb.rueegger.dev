@@ -82,6 +82,35 @@ final class SystemScanRepository
         );
     }
 
+    /**
+     * Newest view of every read-in system, the stalest first, to know what needs a fresh look.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function stalestFirst(int $limit, int $offset = 0): array
+    {
+        return $this->db->all(
+            "SELECT s.*, u.username AS uploaded_by_name, u.display_name AS uploaded_by_display,
+                SUM(sl.kind = 'player') AS player_count,
+                SUM(sl.kind = 'free') AS free_count,
+                SUM(sl.kind = 'npc') AS npc_count,
+                SUM(sl.kind = 'anomaly') AS anomaly_count
+             FROM system_scans s
+             JOIN (SELECT galaxy, sys_x, sys_y, MAX(scanned_at) AS newest FROM system_scans GROUP BY galaxy, sys_x, sys_y) n
+                ON n.galaxy = s.galaxy AND n.sys_x = s.sys_x AND n.sys_y = s.sys_y AND n.newest = s.scanned_at
+             LEFT JOIN users u ON u.id = s.uploaded_by
+             JOIN system_slots sl ON sl.scan_id = s.id
+             GROUP BY s.id, u.username, u.display_name
+             ORDER BY s.scanned_at ASC, s.galaxy, s.sys_x, s.sys_y
+             LIMIT " . max(1, $limit) . ' OFFSET ' . max(0, $offset)
+        );
+    }
+
+    public function countSystems(): int
+    {
+        return (int) $this->db->value('SELECT COUNT(*) FROM (SELECT 1 FROM system_scans GROUP BY galaxy, sys_x, sys_y) t');
+    }
+
     public function create(int $galaxy, int $x, int $y, string $scannedAtUtc, int $userId): int
     {
         return $this->db->insert(

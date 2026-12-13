@@ -11,6 +11,55 @@ use App\Report\ParseException;
 final class SystemController extends Controller
 {
     private const MAX_LENGTH = 50_000;
+    private const PER_PAGE = 100;
+
+    /** All read-in systems, the stalest first, so members know what to refresh. */
+    public function index(Request $request): Response
+    {
+        $page = max(1, (int) $request->query('page', '1'));
+        $total = $this->app->scans->countSystems();
+        $galaxy = $this->app->config->defaultGalaxy();
+        $covered = $this->app->scans->summaries($galaxy);
+
+        // Coverage per sector of 10 x 10 systems (the first row and column hold 01-09).
+        $sectors = [];
+        foreach (range(0, 9) as $sy) {
+            foreach (range(0, 9) as $sx) {
+                $xs = range(max(MapController::MIN_COORD, $sx * 10), $sx * 10 + 9);
+                $ys = range(max(MapController::MIN_COORD, $sy * 10), $sy * 10 + 9);
+                $missing = [];
+                $done = 0;
+                foreach ($ys as $y) {
+                    foreach ($xs as $x) {
+                        if (isset($covered["{$x}:{$y}"])) {
+                            $done++;
+                        } else {
+                            $missing[] = [$x, $y];
+                        }
+                    }
+                }
+                $sectors["{$sx}:{$sy}"] = [
+                    'sx' => $sx, 'sy' => $sy, 'xs' => $xs, 'ys' => $ys,
+                    'done' => $done, 'size' => count($xs) * count($ys), 'missing' => $missing,
+                ];
+            }
+        }
+        $open = $request->query('sector');
+        $openSector = $sectors[$open] ?? null;
+
+        return $this->render('systems/index', [
+            'title' => 'Eingelesene Systeme',
+            'galaxy' => $galaxy,
+            'sectors' => $sectors,
+            'openSector' => $openSector,
+            'coveredTotal' => count($covered),
+            'allSystems' => (MapController::MAX_COORD - MapController::MIN_COORD + 1) ** 2,
+            'systems' => $this->app->scans->stalestFirst(self::PER_PAGE, ($page - 1) * self::PER_PAGE),
+            'total' => $total,
+            'page' => $page,
+            'pages' => max(1, (int) ceil($total / self::PER_PAGE)),
+        ]);
+    }
 
     public function save(Request $request): Response
     {
