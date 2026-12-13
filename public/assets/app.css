@@ -193,10 +193,23 @@ button.link:hover { text-decoration: underline; text-underline-offset: 3px; }
     display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto auto; column-gap: .75rem;
     background: var(--hull); border: 1px solid var(--rope); border-radius: var(--radius);
     padding: .9rem 1rem; color: var(--bone); text-decoration: none;
-    transition: border-color .15s var(--ease), background .15s var(--ease);
+    transition: border-color .2s var(--ease), background .2s var(--ease), transform .25s var(--spring), box-shadow .25s var(--ease);
 }
-a.stat-tile:hover, a.stat-tile:focus-visible { border-color: var(--brass-deep); background: var(--hull-2); }
-.stat-icon { grid-row: 1 / span 3; width: 2.1rem; height: 2.1rem; color: var(--brass); align-self: start; margin-top: .1rem; }
+a.stat-tile:hover, a.stat-tile:focus-visible {
+    color: var(--bone); text-decoration: none; border-color: var(--brass-deep); background: var(--hull-2);
+    transform: translateY(-3px); box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .7);
+}
+a.stat-tile:active { transform: translateY(-1px); transition-duration: .08s; }
+.stat-icon {
+    grid-row: 1 / span 3; width: 2.1rem; height: 2.1rem; color: var(--brass); align-self: start; margin-top: .1rem;
+    transition: transform .3s var(--spring);
+}
+a.stat-tile:hover .stat-icon, a.stat-tile:focus-visible .stat-icon { transform: scale(1.12) rotate(-6deg); }
+@media (prefers-reduced-motion: reduce) {
+    .stat-tile, .stat-icon { transition: border-color .2s, background .2s; }
+    a.stat-tile:hover, a.stat-tile:focus-visible, a.stat-tile:active,
+    a.stat-tile:hover .stat-icon, a.stat-tile:focus-visible .stat-icon { transform: none; }
+}
 .stat-label { color: var(--driftwood); font-size: .82rem; }
 .stat-value { font-family: var(--serif); font-size: 1.75rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .stat-detail { color: var(--driftwood); font-size: .78rem; line-height: 1.35; }

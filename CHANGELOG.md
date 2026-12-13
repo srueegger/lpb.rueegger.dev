@@ -4,7 +4,7 @@ Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst
 
 ## 1.14.0 (13.12.2026)
 
-- Startseite: Kacheln mit Kennzahlen (Spieler, Allianzen, Planeten, Systeme, Spionageberichte, Inaktive, Anomalien, freie Positionen)
+- Startseite: Kacheln mit Kennzahlen; beim Darüberfahren heben sie sich leicht an statt Text zu unterstreichen (Spieler, Allianzen, Planeten, Systeme, Spionageberichte, Inaktive, Anomalien, freie Positionen)
 
 ## 1.13.8 (13.12.2026)
 
