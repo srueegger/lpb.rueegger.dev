@@ -59,7 +59,9 @@ foreach ($systems as $key => $s) {
             <span><i class="sw sw-anomaly"></i>Anomalie</span>
             <span><i class="sw sw-npc"></i>Marauder (NPC)</span>
             <label class="map-toggle"><input type="checkbox" data-toggle-scanned checked>
-                <i class="sw sw-scanned"></i>System eingelesen, keine Spieler</label>
+                Eingelesene Systeme ohne Spieler zeigen:</label>
+            <span class="map-legend-sub"><i class="sw sw-scanned"></i>Stand bis 7 Tage</span>
+            <span class="map-legend-sub"><i class="sw sw-scanned is-stale"></i>älter als 7 Tage, neu einlesen</span>
         </div>
     </div>
     <p class="hint">Jedes Feld ist ein Sonnensystem X:Y, X nach rechts, Y nach unten. Klick auf ein Feld zeigt alle 16 Positionen.</p>
@@ -85,7 +87,8 @@ foreach ($systems as $key => $s) {
                         <rect x="<?= $x - .3 ?>" y="<?= $y - .3 ?>" width="1.6" height="1.6" rx=".3" class="sys-me-ring"/>
                     <?php endif; ?>
                 <?php elseif (isset($s['scan'])): ?>
-                    <rect x="<?= $x + .2 ?>" y="<?= $y + .2 ?>" width=".6" height=".6" rx=".1" class="sys-scanned"/>
+                    <?php $stale = strtotime($s['scan']['scanned_at'] . ' UTC') < time() - 7 * 86400; ?>
+                    <rect x="<?= $x + .05 ?>" y="<?= $y + .05 ?>" width=".9" height=".9" rx=".15" class="sys-scanned<?= $stale ? ' is-stale' : '' ?>"/>
                 <?php endif; ?>
                 <?php if (($s['scan']['npc_active'] ?? false) === true): ?>
                     <path d="M<?= $x + .5 ?> <?= $y - .15 ?> L<?= $x + 1.15 ?> <?= $y + .5 ?> L<?= $x + .5 ?> <?= $y + 1.15 ?> L<?= $x - .15 ?> <?= $y + .5 ?> Z" class="sys-npc"/>
