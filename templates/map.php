@@ -1,5 +1,7 @@
 <?php
-/** @var array<string, array> $systems @var int $size */
+/** @var array<string, array> $systems @var int $min @var int $max */
+$end = $max + 1; // cells run from $min to $max, each one unit wide
+$labels = array_values(array_unique([$min, ...range(10, $max, 10), $max]));
 $category = static function (array $s): string {
     return match (true) {
         (int) $s['has_me'] === 1 => 'me',
@@ -59,17 +61,17 @@ foreach ($systems as $key => $s) {
         </div>
     </div>
     <p class="hint">Jedes Feld ist ein Sonnensystem X:Y, X nach rechts, Y nach unten. Klick auf ein Feld zeigt alle 16 Positionen.</p>
-    <div class="map-wrap" data-map data-galaxy="<?= e($galaxy) ?>" data-size="<?= e($size) ?>"<?= $openSystem !== null ? ' data-open="' . e($openSystem) . '"' : '' ?>>
-        <svg class="galaxy-map" viewBox="-6 -6 <?= $size + 7 ?> <?= $size + 7 ?>" role="img" aria-label="Galaxiekarte">
-            <rect x="0" y="0" width="<?= $size ?>" height="<?= $size ?>" class="map-bg"/>
-            <?php for ($i = 0; $i <= $size; $i += 10): ?>
-                <line x1="<?= $i ?>" y1="0" x2="<?= $i ?>" y2="<?= $size ?>" class="map-grid"/>
-                <line x1="0" y1="<?= $i ?>" x2="<?= $size ?>" y2="<?= $i ?>" class="map-grid"/>
-                <?php if ($i < $size): ?>
-                    <text x="<?= $i + .5 ?>" y="-1.5" class="map-label"><?= $i ?></text>
-                    <text x="-1.5" y="<?= $i + 1 ?>" class="map-label map-label-y"><?= $i ?></text>
-                <?php endif; ?>
-            <?php endfor; ?>
+    <div class="map-wrap" data-map data-galaxy="<?= e($galaxy) ?>" data-min="<?= e($min) ?>" data-max="<?= e($max) ?>"<?= $openSystem !== null ? ' data-open="' . e($openSystem) . '"' : '' ?>>
+        <svg class="galaxy-map" viewBox="<?= $min - 6 ?> <?= $min - 6 ?> <?= $end - $min + 7 ?> <?= $end - $min + 7 ?>" role="img" aria-label="Galaxiekarte">
+            <rect x="<?= $min ?>" y="<?= $min ?>" width="<?= $end - $min ?>" height="<?= $end - $min ?>" class="map-bg"/>
+            <?php foreach (array_unique([$min, ...range(10, $max, 10), $end]) as $i): ?>
+                <line x1="<?= $i ?>" y1="<?= $min ?>" x2="<?= $i ?>" y2="<?= $end ?>" class="map-grid"/>
+                <line x1="<?= $min ?>" y1="<?= $i ?>" x2="<?= $end ?>" y2="<?= $i ?>" class="map-grid"/>
+            <?php endforeach; ?>
+            <?php foreach ($labels as $i): ?>
+                <text x="<?= $i + .5 ?>" y="<?= $min - 1.5 ?>" class="map-label map-label-x"><?= e(sprintf('%02d', $i)) ?></text>
+                <text x="<?= $min - 1.5 ?>" y="<?= $i + .9 ?>" class="map-label map-label-y"><?= e(sprintf('%02d', $i)) ?></text>
+            <?php endforeach; ?>
             <?php foreach ($systems as $key => $s):
                 $x = (int) $s['sys_x'];
                 $y = (int) $s['sys_y']; ?>
@@ -88,7 +90,7 @@ foreach ($systems as $key => $s) {
                     <circle cx="<?= $x + .5 ?>" cy="<?= $y + .5 ?>" r=".62" class="sys-anomaly"/>
                 <?php endif; ?>
             <?php endforeach; ?>
-            <rect class="map-cursor" x="0" y="0" width="1" height="1" visibility="hidden"/>
+            <rect class="map-cursor" x="<?= $min ?>" y="<?= $min ?>" width="1" height="1" visibility="hidden"/>
         </svg>
         <div class="map-tip" role="status" aria-live="polite" hidden></div>
     </div>

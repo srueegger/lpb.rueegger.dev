@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.10.2 (13.12.2026)
+
+- Galaxiekarte zeigt genau die Systeme 01:01 bis 99:99, Nachbar-Pfeile halten am Rand an
+
 ## 1.10.1 (13.12.2026)
 
 - Einfügen: Grenze von 60 auf 1000 Vorschauen pro 10 Minuten erhöht, damit viele Systeme am Stück gehen

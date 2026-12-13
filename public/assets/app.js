@@ -283,7 +283,9 @@ if (mapWrap) {
     const svg = mapWrap.querySelector('svg');
     const cursor = svg.querySelector('.map-cursor');
     const tip = mapWrap.querySelector('.map-tip');
-    const size = parseInt(mapWrap.dataset.size, 10);
+    const minCoord = parseInt(mapWrap.dataset.min, 10);
+    const maxCoord = parseInt(mapWrap.dataset.max, 10);
+    const inRange = (x, y) => x >= minCoord && y >= minCoord && x <= maxCoord && y <= maxCoord;
     const galaxy = mapWrap.dataset.galaxy;
     const data = JSON.parse(document.getElementById('map-data')?.textContent || '{}');
     const dialog = document.getElementById('system-dialog');
@@ -297,7 +299,7 @@ if (mapWrap) {
         const local = point.matrixTransform(svg.getScreenCTM().inverse());
         const x = Math.floor(local.x);
         const y = Math.floor(local.y);
-        return x >= 0 && y >= 0 && x < size && y < size ? { x, y } : null;
+        return inRange(x, y) ? { x, y } : null;
     };
 
     const pad = (n) => String(n).padStart(2, '0');
@@ -365,7 +367,7 @@ if (mapWrap) {
     });
 
     const openSystem = async (x, y) => {
-        if (x < 0 || y < 0) {
+        if (!inRange(x, y)) {
             return;
         }
         current = { x, y };

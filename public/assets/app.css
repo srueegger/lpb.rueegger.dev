@@ -359,6 +359,7 @@ tr.expired td { opacity: .5; }
 .map-bg { fill: #1a181e; }
 .map-grid { stroke: var(--rope); stroke-width: .08; }
 .map-label { fill: var(--driftwood); font-size: 1.6px; }
+.map-label-x { text-anchor: middle; }
 .map-label-y { text-anchor: end; }
 .sys { fill: var(--bone); transition: transform .2s var(--spring); transform-box: fill-box; transform-origin: center; }
 .sys-inactive { fill: var(--brass); }

@@ -10,10 +10,10 @@ $scannedAt = $scan['scan']['scanned_at'] ?? null;
     <div class="dialog-head system-head">
         <h2 id="system-title">System <span class="coords"><?= e($systemKey) ?></span></h2>
         <div class="system-nav" role="group" aria-label="Nachbarsysteme">
-            <button type="button" class="system-step" data-go="<?= e(($x - 1) . ':' . $y) ?>" aria-label="System links"<?= $x <= 0 ? ' disabled' : '' ?>>←</button>
-            <button type="button" class="system-step" data-go="<?= e(($x + 1) . ':' . $y) ?>" aria-label="System rechts">→</button>
-            <button type="button" class="system-step" data-go="<?= e($x . ':' . ($y - 1)) ?>" aria-label="System oben"<?= $y <= 0 ? ' disabled' : '' ?>>↑</button>
-            <button type="button" class="system-step" data-go="<?= e($x . ':' . ($y + 1)) ?>" aria-label="System unten">↓</button>
+            <button type="button" class="system-step" data-go="<?= e(($x - 1) . ':' . $y) ?>" aria-label="System links"<?= $x <= App\Controller\MapController::MIN_COORD ? ' disabled' : '' ?>>←</button>
+            <button type="button" class="system-step" data-go="<?= e(($x + 1) . ':' . $y) ?>" aria-label="System rechts"<?= $x >= App\Controller\MapController::MAX_COORD ? ' disabled' : '' ?>>→</button>
+            <button type="button" class="system-step" data-go="<?= e($x . ':' . ($y - 1)) ?>" aria-label="System oben"<?= $y <= App\Controller\MapController::MIN_COORD ? ' disabled' : '' ?>>↑</button>
+            <button type="button" class="system-step" data-go="<?= e($x . ':' . ($y + 1)) ?>" aria-label="System unten"<?= $y >= App\Controller\MapController::MAX_COORD ? ' disabled' : '' ?>>↓</button>
         </div>
         <button type="button" class="dialog-close" data-close-dialog aria-label="Schliessen">×</button>
     </div>

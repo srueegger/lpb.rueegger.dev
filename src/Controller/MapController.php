@@ -11,8 +11,9 @@ use App\Support\CoordinateQuery;
 
 final class MapController extends Controller
 {
-    /** The map shows at least systems 0..99 on both axes. */
-    private const MIN_SIZE = 100;
+    /** Systems run from 01:01 to 99:99. */
+    public const MIN_COORD = 1;
+    public const MAX_COORD = 99;
     public const POSITIONS = 16;
 
     public function show(Request $request): Response
@@ -36,10 +37,7 @@ final class MapController extends Controller
                 && SystemScanRepository::npcMayBePresent((string) $scan['scanned_at']);
             $systems[$key]['scan'] = $scan;
         }
-        $size = self::MIN_SIZE;
-        foreach ($systems as $s) {
-            $size = max($size, (int) $s['sys_x'] + 1, (int) $s['sys_y'] + 1);
-        }
+        $systems = array_filter($systems, static fn (array $s): bool => self::inRange((int) $s['sys_x'], (int) $s['sys_y']));
 
         $open = CoordinateQuery::parse($request->query('system'))[0] ?? null;
 
@@ -48,7 +46,8 @@ final class MapController extends Controller
             'galaxy' => $galaxy,
             'galaxies' => $galaxies,
             'systems' => $systems,
-            'size' => (int) (ceil($size / 10) * 10),
+            'min' => self::MIN_COORD,
+            'max' => self::MAX_COORD,
             'openSystem' => $open === null ? null : $open->x . ':' . $open->y,
         ]);
     }
@@ -59,7 +58,7 @@ final class MapController extends Controller
         $galaxy = (int) $request->query('g', (string) $this->app->config->defaultGalaxy());
         $x = (int) $request->query('x', '-1');
         $y = (int) $request->query('y', '-1');
-        if ($x < 0 || $y < 0 || $x > 999 || $y > 999) {
+        if (!self::inRange($x, $y)) {
             return new Response('Ungültiges System.', 422, ['Content-Type' => 'text/plain; charset=utf-8']);
         }
 
@@ -96,5 +95,10 @@ final class MapController extends Controller
             'scan' => $scan,
         ]);
         return new Response($html, 200, ['Content-Type' => 'text/html; charset=utf-8']);
+    }
+
+    public static function inRange(int $x, int $y): bool
+    {
+        return $x >= self::MIN_COORD && $y >= self::MIN_COORD && $x <= self::MAX_COORD && $y <= self::MAX_COORD;
     }
 }
