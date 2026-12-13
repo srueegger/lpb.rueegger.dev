@@ -84,6 +84,52 @@ final class SystemController extends Controller
         return $this->redirect('/map?' . http_build_query($query), $message, $error === null ? 'success' : 'error');
     }
 
+    /** Most systems one request may confirm as empty (selected on the map). */
+    public const MAX_BULK = 400;
+
+    /** Confirms many systems as empty at once; systems with known players are skipped. JSON only. */
+    public function markEmptyMany(Request $request): Response
+    {
+        $galaxy = (int) $request->input('g', (string) $this->app->config->defaultGalaxy());
+        $cells = [];
+        foreach (preg_split('/[\s,;]+/', $request->input('systems'), -1, PREG_SPLIT_NO_EMPTY) ?: [] as $item) {
+            if (preg_match('/^(\d{1,3}):(\d{1,3})$/', $item, $m) === 1 && MapController::inRange((int) $m[1], (int) $m[2])) {
+                $cells[(int) $m[1] . ':' . (int) $m[2]] = [(int) $m[1], (int) $m[2]];
+            }
+        }
+        $json = static fn (array $body, int $status = 200): Response => new Response(
+            (string) json_encode($body, JSON_UNESCAPED_UNICODE),
+            $status,
+            ['Content-Type' => 'application/json; charset=utf-8']
+        );
+        if ($cells === []) {
+            return $json(['ok' => false, 'message' => 'Keine Systeme ausgewählt.'], 422);
+        }
+        if (count($cells) > self::MAX_BULK) {
+            return $json(['ok' => false, 'message' => sprintf('Höchstens %d Systeme auf einmal.', self::MAX_BULK)], 422);
+        }
+
+        $confirmed = [];
+        $skipped = [];
+        foreach ($cells as $key => [$x, $y]) {
+            $error = $this->app->systemImporter->markEmpty($galaxy, $x, $y, $this->app->userId());
+            if ($error === null) {
+                $confirmed[] = $key;
+            } else {
+                $skipped[] = $key;
+            }
+        }
+        $message = sprintf('%d System%s als leer bestätigt.', count($confirmed), count($confirmed) === 1 ? '' : 'e');
+        if ($skipped !== []) {
+            $message .= sprintf(
+                ' %d übersprungen, weil dort Spieler bekannt sind: %s.',
+                count($skipped),
+                implode(', ', array_map(static fn (string $k): string => vsprintf('%02d:%02d', explode(':', $k)), $skipped))
+            );
+        }
+        return $json(['ok' => true, 'confirmed' => $confirmed, 'skipped' => $skipped, 'message' => $message]);
+    }
+
     public function save(Request $request): Response
     {
         $text = $request->input('report');

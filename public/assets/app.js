@@ -426,6 +426,9 @@ if (mapWrap) {
     };
 
     svg.addEventListener('click', (event) => {
+        if (mapWrap.classList.contains('is-selecting')) {
+            return;
+        }
         const cell = cellAt(event);
         if (cell) {
             openSystem(cell.x, cell.y);
@@ -456,8 +459,168 @@ if (mapWrap) {
         setTimeout(() => {
             el.classList.remove('is-visible');
             setTimeout(() => el.remove(), 400);
-        }, 2600);
+        }, Math.max(2600, message.length * 55));
     };
+
+    // Show a system as read in just now (after confirming it as empty).
+    const markScanned = (x, y) => {
+        const key = `${x}:${y}`;
+        data[key] = { ...(data[key] || { planets: 0, players: '', alliances: '', anomalies: [] }), scan: { age: 'gerade eben', free: 0, npc: false } };
+        const existing = svg.querySelector(`.sys-scanned[data-cell="${key}"]`);
+        if (existing) {
+            existing.classList.remove('is-stale');
+        } else if (!(data[key].planets > 0)) {
+            const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            rect.setAttribute('x', x + 0.05);
+            rect.setAttribute('y', y + 0.05);
+            rect.setAttribute('width', 0.9);
+            rect.setAttribute('height', 0.9);
+            rect.setAttribute('rx', 0.15);
+            rect.setAttribute('class', 'sys-scanned');
+            rect.dataset.cell = key;
+            svg.insertBefore(rect, svg.querySelector('.map-selection'));
+        }
+    };
+
+    // Select many systems (click or drag a rectangle) and confirm them as empty in one go.
+    const selectPanel = document.querySelector('[data-map-select]');
+    const selectForm = selectPanel?.querySelector('[data-select-form]');
+    const selectLayer = svg.querySelector('.map-selection');
+    const selectBox = svg.querySelector('.map-select-box');
+    const maxSelect = parseInt(mapWrap.dataset.maxSelect || '400', 10);
+    const selected = new Set();
+    let selecting = false;
+    let drag = null;
+    const selectable = (key) => !(data[key]?.planets > 0);
+
+    const renderSelection = () => {
+        selectLayer.replaceChildren();
+        selected.forEach((key) => {
+            const [x, y] = key.split(':').map(Number);
+            const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            rect.setAttribute('x', x + 0.1);
+            rect.setAttribute('y', y + 0.1);
+            rect.setAttribute('width', 0.8);
+            rect.setAttribute('height', 0.8);
+            rect.setAttribute('rx', 0.12);
+            rect.setAttribute('class', 'sys-selected');
+            selectLayer.append(rect);
+        });
+        const count = selected.size;
+        const counter = selectForm.querySelector('[data-select-count]');
+        counter.textContent = count === 0 ? 'Noch nichts ausgewählt'
+            : count > maxSelect ? `${count} ausgewählt, höchstens ${maxSelect} auf einmal`
+                : `${count} System${count === 1 ? '' : 'e'} ausgewählt`;
+        counter.classList.toggle('is-over', count > maxSelect);
+        selectForm.querySelector('button[type="submit"]').disabled = count === 0 || count > maxSelect;
+    };
+
+    const setSelecting = (on) => {
+        selecting = on;
+        selected.clear();
+        drag = null;
+        selectBox.setAttribute('visibility', 'hidden');
+        mapWrap.classList.toggle('is-selecting', on);
+        selectForm.hidden = !on;
+        selectPanel.querySelector('[data-select-start]').hidden = on;
+        renderSelection();
+    };
+
+    const dragRange = (a, b) => ({
+        x1: Math.min(a.x, b.x), x2: Math.max(a.x, b.x), y1: Math.min(a.y, b.y), y2: Math.max(a.y, b.y),
+    });
+
+    if (selectPanel && selectForm) {
+        selectPanel.querySelector('[data-select-start]').addEventListener('click', () => setSelecting(true));
+        selectForm.querySelector('[data-select-cancel]').addEventListener('click', () => setSelecting(false));
+        document.addEventListener('keydown', (event) => {
+            if (selecting && event.key === 'Escape' && !dialog.open) {
+                setSelecting(false);
+            }
+        });
+
+        svg.addEventListener('pointerdown', (event) => {
+            if (!selecting || event.button !== 0) {
+                return;
+            }
+            const cell = cellAt(event);
+            if (!cell) {
+                return;
+            }
+            event.preventDefault();
+            svg.setPointerCapture(event.pointerId);
+            drag = { start: cell, end: cell, adding: !selected.has(`${cell.x}:${cell.y}`) };
+        });
+        svg.addEventListener('pointermove', (event) => {
+            if (!drag) {
+                return;
+            }
+            const cell = cellAt(event);
+            if (cell) {
+                drag.end = cell;
+            }
+            const r = dragRange(drag.start, drag.end);
+            selectBox.setAttribute('x', r.x1);
+            selectBox.setAttribute('y', r.y1);
+            selectBox.setAttribute('width', r.x2 - r.x1 + 1);
+            selectBox.setAttribute('height', r.y2 - r.y1 + 1);
+            selectBox.classList.toggle('is-removing', !drag.adding);
+            selectBox.setAttribute('visibility', 'visible');
+        });
+        const finishDrag = () => {
+            if (!drag) {
+                return;
+            }
+            const r = dragRange(drag.start, drag.end);
+            for (let x = r.x1; x <= r.x2; x++) {
+                for (let y = r.y1; y <= r.y2; y++) {
+                    const key = `${x}:${y}`;
+                    if (!drag.adding) {
+                        selected.delete(key);
+                    } else if (selectable(key)) {
+                        selected.add(key);
+                    }
+                }
+            }
+            drag = null;
+            selectBox.setAttribute('visibility', 'hidden');
+            renderSelection();
+        };
+        svg.addEventListener('pointerup', finishDrag);
+        svg.addEventListener('pointercancel', finishDrag);
+
+        selectForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (selected.size === 0 || selected.size > maxSelect) {
+                return;
+            }
+            const button = selectForm.querySelector('button[type="submit"]');
+            button.disabled = true;
+            button.textContent = 'Speichere …';
+            selectForm.elements.systems.value = [...selected].join(',');
+            try {
+                const response = await fetch(selectForm.action, {
+                    method: 'POST', body: new FormData(selectForm), headers: { Accept: 'application/json' },
+                });
+                const result = await response.json();
+                if (!result.ok) {
+                    toast(result.message, 'error');
+                    return;
+                }
+                result.confirmed.forEach((key) => {
+                    const [x, y] = key.split(':').map(Number);
+                    markScanned(x, y);
+                });
+                setSelecting(false);
+                toast(result.message, result.skipped.length > 0 ? 'info' : 'success');
+            } catch (error) {
+                toast('Speichern fehlgeschlagen. Bitte versuche es noch einmal.', 'error');
+            } finally {
+                button.textContent = 'Als leer bestätigen';
+                button.disabled = selected.size === 0;
+            }
+        });
+    }
 
     // "Als leer bestätigen": save in the background, close the dialog and mark the system at once.
     dialog.addEventListener('submit', async (event) => {
@@ -480,22 +643,7 @@ if (mapWrap) {
                 return;
             }
             closeDialog(dialog);
-            const key = `${x}:${y}`;
-            data[key] = { ...(data[key] || { planets: 0, players: '', alliances: '', anomalies: [] }), scan: { age: 'gerade eben', free: 0, npc: false } };
-            const existing = svg.querySelector(`.sys-scanned[data-cell="${key}"]`);
-            if (existing) {
-                existing.classList.remove('is-stale');
-            } else if (!(data[key].planets > 0)) {
-                const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-                rect.setAttribute('x', x + 0.05);
-                rect.setAttribute('y', y + 0.05);
-                rect.setAttribute('width', 0.9);
-                rect.setAttribute('height', 0.9);
-                rect.setAttribute('rx', 0.15);
-                rect.setAttribute('class', 'sys-scanned');
-                rect.dataset.cell = key;
-                svg.insertBefore(rect, cursor);
-            }
+            markScanned(x, y);
             toast(result.message);
         } catch (error) {
             toast('Speichern fehlgeschlagen. Bitte versuche es noch einmal.', 'error');

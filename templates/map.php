@@ -65,9 +65,24 @@ foreach ($systems as $key => $s) {
         </div>
     </div>
     <p class="hint">Jedes Feld ist ein Sonnensystem X:Y, X nach rechts, Y nach unten. Klick auf ein Feld zeigt alle 16 Positionen.</p>
+    <div class="map-select" data-map-select>
+        <button type="button" class="button small" data-select-start>Mehrere als leer bestätigen</button>
+        <form class="map-select-bar" method="post" action="/systems/mark-empty-many" data-select-form hidden>
+            <?= csrf_field() ?>
+            <input type="hidden" name="g" value="<?= e($galaxy) ?>">
+            <input type="hidden" name="systems" value="">
+            <p class="hint">Klicke Systeme an oder ziehe mit der Maus ein Rechteck. Nochmals klicken oder darüberziehen hebt die Auswahl auf.
+                Systeme mit bekannten Spielern lassen sich nicht wählen.</p>
+            <p class="map-select-count" data-select-count aria-live="polite">Noch nichts ausgewählt</p>
+            <div class="map-select-actions">
+                <button class="button primary small" type="submit" disabled>Als leer bestätigen</button>
+                <button type="button" class="button small" data-select-cancel>Abbrechen</button>
+            </div>
+        </form>
+    </div>
 </aside>
 <section class="card map-card">
-    <div class="map-wrap" data-map data-galaxy="<?= e($galaxy) ?>" data-min="<?= e($min) ?>" data-max="<?= e($max) ?>"<?= $openSystem !== null ? ' data-open="' . e($openSystem) . '"' : '' ?>>
+    <div class="map-wrap" data-map data-galaxy="<?= e($galaxy) ?>" data-max-select="<?= e(\App\Controller\SystemController::MAX_BULK) ?>" data-min="<?= e($min) ?>" data-max="<?= e($max) ?>"<?= $openSystem !== null ? ' data-open="' . e($openSystem) . '"' : '' ?>>
         <svg class="galaxy-map" viewBox="<?= $min - 6 ?> <?= $min - 6 ?> <?= $end - $min + 7 ?> <?= $end - $min + 7 ?>" role="img" aria-label="Galaxiekarte">
             <rect x="<?= $min ?>" y="<?= $min ?>" width="<?= $end - $min ?>" height="<?= $end - $min ?>" class="map-bg"/>
             <?php foreach (array_unique([$min, ...range(10, $max, 10), $end]) as $i): ?>
@@ -97,6 +112,8 @@ foreach ($systems as $key => $s) {
                     <circle cx="<?= $x + .5 ?>" cy="<?= $y + .5 ?>" r=".62" class="sys-anomaly"/>
                 <?php endif; ?>
             <?php endforeach; ?>
+            <g class="map-selection"></g>
+            <rect class="map-select-box" x="0" y="0" width="0" height="0" visibility="hidden"/>
             <rect class="map-cursor" x="<?= $min ?>" y="<?= $min ?>" width="1" height="1" visibility="hidden"/>
         </svg>
         <div class="map-tip" role="status" aria-live="polite" hidden></div>

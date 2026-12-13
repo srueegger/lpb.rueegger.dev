@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.15.0 (13.12.2026)
+
+- Karte: «Mehrere als leer bestätigen». Systeme anklicken oder ein Rechteck ziehen und alle auf einmal als leer bestätigen; Systeme mit bekannten Spielern werden übersprungen
+
 ## 1.14.0 (13.12.2026)
 
 - Startseite: Kacheln mit Kennzahlen; beim Darüberfahren heben sie sich leicht an statt Text zu unterstreichen (Spieler, Allianzen, Planeten, Systeme, Spionageberichte, Inaktive, Anomalien, freie Positionen)

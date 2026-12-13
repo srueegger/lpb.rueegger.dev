@@ -616,6 +616,20 @@ td.gain { color: var(--green); }
 .map-goto label { margin: 0; }
 .map-goto input[name="system"] { width: 6.5rem; font-family: var(--mono); }
 .map-cursor { fill: rgba(226, 182, 90, .22); stroke: var(--brass); stroke-width: .12; pointer-events: none; }
+
+/* Selecting many systems to confirm them as empty */
+.map-select [hidden] { display: none; }
+.map-select { margin-top: .9rem; padding-top: .9rem; border-top: 1px solid var(--rope); }
+.map-select-bar .hint { margin: 0 0 .6rem; }
+.map-select-count { margin: 0 0 .6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.map-select-count.is-over { color: var(--red); }
+.map-select-actions .button:disabled { opacity: .45; cursor: not-allowed; filter: grayscale(.4); }
+.map-select-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.map-wrap.is-selecting svg { cursor: crosshair !important; touch-action: none; user-select: none; }
+.map-wrap.is-selecting .map-bg { stroke: var(--brass-deep); stroke-width: .25; }
+.sys-selected { fill: var(--brass); stroke: #f0cd82; stroke-width: .08; pointer-events: none; }
+.map-select-box { fill: rgba(226, 182, 90, .14); stroke: var(--brass); stroke-width: .15; stroke-dasharray: .5 .35; pointer-events: none; }
+.map-select-box.is-removing { fill: rgba(239, 91, 91, .12); stroke: var(--red); }
 .galaxy-map .sys, .galaxy-map .sys-anomaly { pointer-events: none; }
 .map-tip {
     position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none;
@@ -751,4 +765,6 @@ h1 .pstat { font-family: var(--sans); font-size: .6em; vertical-align: middle; }
     color: var(--bone); box-shadow: 0 12px 30px rgba(0, 0, 0, .5); transition: opacity .25s var(--ease), transform .25s var(--ease); }
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 .toast-error { border-left-color: var(--red); }
+.toast-info { border-left-color: var(--orange); }
+.toast { max-width: min(92vw, 560px); }
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
