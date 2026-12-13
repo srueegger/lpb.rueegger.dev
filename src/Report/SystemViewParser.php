@@ -168,8 +168,10 @@ final class SystemViewParser
         $code = null;
         if (preg_match(self::STATUS_SUFFIX, $player, $m) === 1) {
             $player = $m['name'];
-            $code = str_replace(' ', '', $m['code']);
-            $status = self::statusFromCode($code);
+            // "s" (much weaker than me) depends on who looks at the system, so it is not kept.
+            $code = str_replace([' ', 's', 'S'], '', $m['code']);
+            $code = $code === '' ? null : $code;
+            $status = $code === null ? null : self::statusFromCode($code);
         }
 
         $kind = in_array($player, self::NPC_NAMES, true) ? SlotKind::Npc : SlotKind::Player;

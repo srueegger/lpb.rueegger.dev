@@ -221,4 +221,19 @@ final class SystemViewParserTest extends TestCase
         self::assertSame('inactive', $system->slot(2)->playerStatus);
         self::assertSame([], $system->warnings);
     }
+
+    /** "(s)" means "much weaker than the one looking" and differs per member. */
+    public function testWeakMarkerIsNotKept(): void
+    {
+        $text = str_replace('Amatak', 'Amatak (s)', self::fixture('system_35_45'));
+        $slot = $this->parser->parse($text)->slot(6);
+        self::assertSame('Amatak', $slot?->playerName);
+        self::assertNull($slot->statusCode);
+        self::assertNull($slot->playerStatus);
+
+        $text = str_replace('Amatak', 'Amatak (i s)', self::fixture('system_35_45'));
+        $slot = $this->parser->parse($text)->slot(6);
+        self::assertSame('i', $slot?->statusCode);
+        self::assertSame('inactive', $slot->playerStatus);
+    }
 }

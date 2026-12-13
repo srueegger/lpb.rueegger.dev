@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.9.2 (13.12.2026)
+
+- Sonnensystem: Kürzel (s) wird nicht gespeichert, weil es nur für die Person gilt, die das System anschaut
+
 ## 1.9.1 (13.12.2026)
 
 - Sonnensystem: Ansicht mit Reliktforschung (Symbol 🔭 bei unbewohnten Planeten) wird korrekt gelesen
