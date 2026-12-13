@@ -300,6 +300,18 @@ if (mapWrap) {
     };
     fitMap();
     window.addEventListener('resize', fitMap);
+
+    // Show or hide read-in systems without players; the choice is remembered in this browser.
+    const scannedToggle = document.querySelector('[data-toggle-scanned]');
+    if (scannedToggle) {
+        const apply = () => mapWrap.classList.toggle('hide-scanned', !scannedToggle.checked);
+        scannedToggle.checked = localStorage.getItem('lpb-map-scanned') !== 'off';
+        apply();
+        scannedToggle.addEventListener('change', () => {
+            localStorage.setItem('lpb-map-scanned', scannedToggle.checked ? 'on' : 'off');
+            apply();
+        });
+    }
     const galaxy = mapWrap.dataset.galaxy;
     const data = JSON.parse(document.getElementById('map-data')?.textContent || '{}');
     const dialog = document.getElementById('system-dialog');

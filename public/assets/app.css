@@ -353,7 +353,10 @@ tr.expired td { opacity: .5; }
 .sw-protected { background: var(--green); }
 .sw-anomaly { border: 2px solid var(--violet); border-radius: 50%; }
 .sw-npc { border: 2px solid var(--orange); transform: rotate(45deg) scale(.85); border-radius: 1px; }
-.sw-scanned { background: rgba(165, 155, 140, .22); border-radius: 0; }
+.sw-scanned { border: 1px solid var(--driftwood); background: transparent; }
+.map-toggle { display: inline-flex; align-items: center; gap: .35rem; cursor: pointer; margin: 0; }
+.map-toggle input { margin: 0; accent-color: var(--brass); }
+.map-wrap.hide-scanned .sys-scanned { display: none; }
 /* Map left, title, search and legend right. The map is scaled by app.js to the height that is left
    on screen (--map-avail), so the whole galaxy is visible without scrolling at any screen size. */
 .map-layout { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 1rem; align-items: start; }
@@ -385,7 +388,7 @@ tr.expired td { opacity: .5; }
 .sys-protected { fill: var(--green); }
 .sys-own, .sys-me { fill: var(--own); }
 .sys-me-ring { fill: none; stroke: var(--brass); stroke-width: .18; pointer-events: none; }
-.sys-scanned { fill: rgba(165, 155, 140, .11); }
+.sys-scanned { fill: none; stroke: var(--driftwood); stroke-width: .1; opacity: .7; }
 .sys-npc { fill: none; stroke: var(--orange); stroke-width: .16; pointer-events: none; }
 .sys-anomaly { fill: none; stroke: var(--violet); stroke-width: .18; transform-box: fill-box; transform-origin: center; animation: anomaly 3s ease-in-out infinite; }
 .galaxy-map a:hover .sys { transform: scale(1.6); }

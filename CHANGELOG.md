@@ -4,7 +4,7 @@ Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst
 
 ## 1.10.5 (13.12.2026)
 
-- Galaxiekarte: eingelesene Systeme als dezente, zusammenhängende Fläche statt einzelner Rahmen
+- Galaxiekarte: eingelesene Systeme ohne Spieler lassen sich in der Legende ein- und ausblenden (wird im Browser gemerkt)
 
 ## 1.10.4 (13.12.2026)
 
