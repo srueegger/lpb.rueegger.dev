@@ -482,9 +482,6 @@ tr.expired td { opacity: .5; }
 .probe { white-space: nowrap; color: var(--driftwood); }
 .probe-n { color: var(--brass); font-weight: 700; font-variant-numeric: tabular-nums; }
 
-.combat-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 1.2rem; }
-.combat-columns .card { margin-bottom: 0; }
-.combat-form > .button { margin-top: 1.2rem; }
 .count-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: .55rem .8rem; margin-bottom: .8rem; }
 .count-grid label { font-size: .84rem; }
 .count-grid input { display: block; width: 100%; margin-top: .2rem; text-align: right; }

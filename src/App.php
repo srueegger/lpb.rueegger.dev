@@ -181,7 +181,6 @@ final class App
         $r->get('/me', $profile->show(...));
         $r->post('/me', $profile->update(...));
         $r->get('/tools/ships', $tools->ships(...));
-        $r->get('/tools/combat', $tools->combat(...));
         $r->get('/anomalies', $anomalies->index(...));
         $r->post('/anomalies', $anomalies->store(...));
         $r->post('/anomalies/{id}/delete', $anomalies->delete(...));

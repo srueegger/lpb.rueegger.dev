@@ -12,7 +12,6 @@ $nav = [
     '/alliances' => 'Allianzen',
     '/anomalies' => 'Anomalien',
     '/map' => 'Karte',
-    '/tools/combat' => 'Kampf',
     '/tools/ships' => 'Schiffe',
 ];
 ?><!DOCTYPE html>

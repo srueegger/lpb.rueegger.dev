@@ -13,7 +13,6 @@ $latest = $intel['latest'];
         · Spionagetechnik Ziel <?= e($latest['spy_tech_target'] ?? '–') ?></p>
     <div class="intel-tools">
         <?= $view->partial('partials/probes', ['targetSpy' => $latest['spy_tech_target'] === null ? null : (int) $latest['spy_tech_target']]) ?>
-        <a class="button small" href="/tools/combat?planet=<?= e($planet['id']) ?>">Kampf schätzen</a>
     </div>
     <div class="sections">
         <?php foreach (Section::reportSections() as $section): ?>

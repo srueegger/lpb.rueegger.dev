@@ -20,7 +20,6 @@ $isAdmin = !empty($currentUser['is_admin']);
     </dl>
     <div class="intel-tools">
         <?= $view->partial('partials/probes', ['targetSpy' => $report['spy_tech_target'] === null ? null : (int) $report['spy_tech_target']]) ?>
-        <a class="button small" href="/tools/combat?planet=<?= e($report['planet_id']) ?>">Kampf schätzen</a>
     </div>
     <?php if ($report['spy_tech_own'] !== null): ?>
         <p class="meta">Im Bericht: Spionagetechnik <?= e($report['spy_tech_own']) ?> der spionierenden Person.</p>

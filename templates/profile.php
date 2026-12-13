@@ -37,8 +37,8 @@ $groupNotes = [
         <div class="welcome">
             <h2>Willkommen an Bord</h2>
             <p>Trag einmal deine Forschungsstufen und deinen üblichen Beuteanteil ein. Damit rechnet die Datenbank
-                für dich aus, wie viele Spionagesonden und Frachter du brauchst, wie schnell deine Schiffe sind und wie
-                ein Angriff ungefähr ausgeht. Die Stufen findest du im Spiel unter Forschung.</p>
+                für dich aus, wie viele Spionagesonden und Frachter du brauchst und wie schnell und stark deine Schiffe
+                sind. Die Stufen findest du im Spiel unter Forschung.</p>
         </div>
     <?php endif; ?>
 
@@ -95,7 +95,7 @@ $groupNotes = [
         <section class="ledger-group">
             <header class="ledger-head">
                 <h2>Raubzüge</h2>
-                <p>Wird im Frachter-Rechner und in der Kampfschätzung vorausgewählt.</p>
+                <p>Wird im Frachter-Rechner und bei den Inaktiven vorausgewählt.</p>
             </header>
             <div class="ledger-row">
                 <div class="ledger-label">

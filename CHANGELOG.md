@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.12.1 (13.12.2026)
+
+- Kampfschätzung entfernt: dafür gibt es im Spiel den WarSim
+
 ## 1.12.0 (13.12.2026)
 
 - Neue Seite «Inaktive»: alle Planeten inaktiver und abgefarmter Spieler als Farmziele

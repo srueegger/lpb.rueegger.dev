@@ -50,17 +50,13 @@ Die Galaxie steht nicht im Bericht und wird aus `DEFAULT_GALAXY` übernommen (St
 
 Beim ersten Login führt die Anwendung auf **Mein Profil**. Dort trägt jedes Mitglied seine Stufen ein:
 Waffensysteme, Schildsysteme, Materialforschung, Spionagetechnik, Triebwerktechnik, Impulstriebwerk und
-Hyperraumantrieb. Dazu kommt der übliche Beuteanteil (50 oder 60 %), der im Frachter-Rechner und in der
-Kampfschätzung vorausgewählt wird. Solange nichts eingetragen ist, erscheint oben ein Hinweis.
+Hyperraumantrieb. Dazu kommt der übliche Beuteanteil (50 oder 60 %), der im Frachter-Rechner und bei den
+Inaktiven vorausgewählt wird. Solange nichts eingetragen ist, erscheint oben ein Hinweis.
 
 - **Sonden-Rechner** auf jeder Planetenseite: Aus deiner Spionagetechnik und der Zieltechnik im letzten Bericht
   wird berechnet, wie viele Sonden für Gebäude, Flotte, Verteidigung und Forschung nötig sind
   (Bonus `floor(log2(Sonden))`, Schwellen 0 / 1 / 4 / 5).
 - **Schiffe:** Alle Schiffe und Verteidigungsanlagen mit deinen effektiven Werten (+10 % pro Stufe).
-- **Kampf schätzen:** Flotte, Verteidigung und Forschung des Ziels werden aus dem letzten bekannten Bericht
-  übernommen. Gerechnet wird nach den Regeln im Wiki (bis 6 Runden, Schilde absorbieren zuerst, Schaden wird
-  nach Strukturanteil verteilt, Teilschaden verfällt, 60 % der Verteidigung wird repariert). Das Spiel würfelt
-  zusätzlich, das Ergebnis ist eine Schätzung.
 
 Die Grundwerte stammen aus dem [Void Pioneers Wiki](https://voidpioneers.miraheze.org/wiki/Ships) und stehen in
 `src/Game/UnitCatalog.php`. Die deutschen Namen von Gebäuden, Forschungen, Schiffen und Verteidigung folgen dem
