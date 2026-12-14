@@ -209,13 +209,20 @@ final class SystemViewParserTest extends TestCase
         self::assertSame([], $system->warnings);
     }
 
-    /** Firefox does not copy the coordinate input fields; such a paste is refused. */
-    public function testPasteWithoutCoordinateFieldsIsRefused(): void
+    /** Firefox does not copy the coordinate input fields; the «System X:Y öffnen» line is enough. */
+    public function testPasteWithoutCoordinateFieldsUsesSystemLine(): void
     {
         $text = str_replace("(Radius: 25.18)\n35\n45\n", "(Radius: 25.18)\n", self::fixture('system_35_45'));
         self::assertTrue(SystemViewParser::looksLikeSystem($text));
+        $system = $this->parser->parse($text);
+        self::assertSame([35, 45], [$system->sysX, $system->sysY]);
+    }
+
+    public function testPasteWithoutSystemLineIsRefused(): void
+    {
+        $text = (string) preg_replace('/^System 35:45 öffnen$/mu', '', self::fixture('system_35_45'));
         $this->expectException(ParseException::class);
-        $this->expectExceptionMessage('Firefox');
+        $this->expectExceptionMessage('Koordinaten des Systems fehlen');
         $this->parser->parse($text);
     }
 

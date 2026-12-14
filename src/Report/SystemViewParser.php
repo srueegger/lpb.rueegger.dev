@@ -66,7 +66,8 @@ final class SystemViewParser
 
         if ($system === null) {
             throw new ParseException(
-                'Die Zeile «System X:Y öffnen» wurde nicht gefunden. Bitte markiere im Spiel die ganze Seite des Sonnensystems.'
+                'Die Koordinaten des Systems fehlen: Die Zeile «System X:Y öffnen» wurde nicht gefunden. '
+                . 'Bitte markiere im Spiel die ganze Seite des Sonnensystems.'
             );
         }
         if ($tableStart === null) {
@@ -75,7 +76,7 @@ final class SystemViewParser
             );
         }
 
-        $this->assertCoordinateFields($lines, (int) $systemLine, $tableStart, $system);
+        $this->checkCoordinateFields($lines, (int) $systemLine, $tableStart, $system);
 
         $tz = new \DateTimeZone(SpyReportParser::TIMEZONE);
         $observedAt = null;
@@ -113,14 +114,14 @@ final class SystemViewParser
     }
 
     /**
-     * The page shows the system that is open in two input fields above the table. Chromium
-     * browsers copy their values, Firefox does not. Without them it is not certain which system
-     * the table belongs to, so the paste is refused.
+     * The page also shows the open system in two input fields above the table. Some browsers
+     * (Firefox) do not copy their values; the coordinates then come from the «System X:Y öffnen»
+     * line alone. When the fields are there, they must agree with that line.
      *
      * @param list<string> $lines
      * @param array{int, int} $system
      */
-    private function assertCoordinateFields(array $lines, int $from, int $tableStart, array $system): void
+    private function checkCoordinateFields(array $lines, int $from, int $tableStart, array $system): void
     {
         $numbers = [];
         for ($i = $from + 1; $i < $tableStart; $i++) {
@@ -132,13 +133,7 @@ final class SystemViewParser
             }
         }
         $fields = array_slice($numbers, -2);
-        if (count($fields) !== 2) {
-            throw new ParseException(
-                'Die Koordinaten des Systems fehlen im eingefügten Text. Das passiert mit Firefox, der die Eingabefelder '
-                . 'beim Markieren nicht mitkopiert. Bitte kopiere das System mit Google Chrome, Edge, Brave, Vivaldi oder Opera.'
-            );
-        }
-        if ($fields !== $system) {
+        if (count($fields) === 2 && $fields !== $system) {
             throw new ParseException(sprintf(
                 'Die Koordinaten passen nicht zusammen: «System %d:%d öffnen», aber angezeigt wird %d:%d. '
                 . 'Bitte öffne das System im Spiel und kopiere die Seite erneut.',

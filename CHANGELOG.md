@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.15.1 (14.12.2026)
+
+- Systemansicht: Kopien aus Firefox werden wieder angenommen. Geprüft wird nur noch, ob die Koordinaten («System X:Y öffnen») im Text stehen
+
 ## 1.15.0 (13.12.2026)
 
 - Karte: «Mehrere als leer bestätigen». Systeme anklicken oder ein Rechteck ziehen und alle auf einmal als leer bestätigen; Systeme mit bekannten Spielern werden übersprungen

@@ -4,8 +4,7 @@
         kopiere sie und füge sie hier ein. Was es ist, wird automatisch erkannt. Menü, Nachrichtenliste und Flüge
         werden ignoriert. Danach siehst du eine Vorschau, erst dann wird gespeichert.</p>
     <p class="hint">Ein Sonnensystem liefert Spieler, Allianz, Status wie (i) oder (u), freie Positionen, Marauder und Anomalien,
-        aber keine Ressourcen oder Gebäude. Kopiere Systeme mit Google Chrome, Edge, Brave, Vivaldi oder Opera:
-        Firefox lässt beim Markieren die Koordinaten weg.</p>
+        aber keine Ressourcen oder Gebäude.</p>
     <?php if ($error !== null): ?>
         <div class="flash flash-error"><?= e($error) ?></div>
     <?php endif; ?>
