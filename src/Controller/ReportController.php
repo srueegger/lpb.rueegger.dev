@@ -61,8 +61,12 @@ final class ReportController extends Controller
                 'error' => 'Mehr als 1000 Vorschauen in 10 Minuten. Bitte warte kurz.',
             ], 429);
         }
+        $direct = (int) ($this->app->auth->user()['skip_preview'] ?? 0) === 1;
         if (SystemViewParser::looksLikeSystem($text)) {
-            return $this->previewSystem($text);
+            return $direct ? (new SystemController($this->app))->save($request) : $this->previewSystem($text);
+        }
+        if ($direct) {
+            return $this->save($request);
         }
         $result = $this->parse($text);
         if (is_string($result)) {

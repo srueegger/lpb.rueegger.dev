@@ -22,6 +22,7 @@ final class ProfileController extends Controller
             'updatedAt' => $stored['updated_at'] ?? null,
             'welcome' => $stored === null,
             'playerName' => $this->app->auth->user()['player_name'] ?? null,
+            'skipPreview' => (int) ($this->app->auth->user()['skip_preview'] ?? 0) === 1,
         ]);
     }
 
@@ -38,7 +39,11 @@ final class ProfileController extends Controller
         $this->app->research->save($userId, $research, $loot);
         $playerName = self::clean($request->input('player_name'), 100);
         $this->app->users->setPlayerName($userId, $playerName);
-        $this->app->audit->record($userId, 'update', 'profile', $userId, $research->toArray() + ['loot_percent' => $loot, 'player_name' => $playerName]);
+        $skipPreview = $request->input('skip_preview') === '1';
+        $this->app->users->setSkipPreview($userId, $skipPreview);
+        $this->app->audit->record($userId, 'update', 'profile', $userId, $research->toArray() + [
+            'loot_percent' => $loot, 'player_name' => $playerName, 'skip_preview' => $skipPreview,
+        ]);
         return $this->redirect('/me', 'Dein Profil ist gespeichert. Die Rechner verwenden jetzt diese Werte.');
     }
 }

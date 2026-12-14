@@ -113,6 +113,24 @@ $groupNotes = [
             </div>
         </section>
 
+        <section class="ledger-group">
+            <header class="ledger-head">
+                <h2>Einfügen</h2>
+                <p>Gilt für Spionageberichte und Sonnensysteme.</p>
+            </header>
+            <div class="ledger-row">
+                <div class="ledger-label">
+                    <label for="skip-preview">Ohne Vorschau speichern</label>
+                    <span class="ledger-hint">Eingefügter Text wird sofort gespeichert. Fehler im Text werden weiterhin
+                        gemeldet, ein schon gespeicherter Bericht wird nicht doppelt angelegt.</span>
+                </div>
+                <label class="switch">
+                    <input id="skip-preview" type="checkbox" name="skip_preview" value="1" role="switch"<?= $skipPreview ? ' checked' : '' ?>>
+                    <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                </label>
+            </div>
+        </section>
+
         <div class="ledger-actions">
             <button class="button primary" type="submit">Profil speichern</button>
             <?php if ($updatedAt !== null): ?>

@@ -11,6 +11,11 @@
     <form action="/reports/preview" method="post">
         <?= csrf_field() ?>
         <textarea name="report" rows="18" required autofocus placeholder="Ganze Seite des Spionageberichts oder des Sonnensystems"><?= e($text) ?></textarea>
-        <button class="button primary" type="submit">Vorschau anzeigen</button>
+        <?php if ((int) ($currentUser['skip_preview'] ?? 0) === 1): ?>
+            <button class="button primary" type="submit">Speichern</button>
+            <span class="meta">Ohne Vorschau, <a href="/me">im Profil umstellen</a></span>
+        <?php else: ?>
+            <button class="button primary" type="submit">Vorschau anzeigen</button>
+        <?php endif; ?>
     </form>
 </section>

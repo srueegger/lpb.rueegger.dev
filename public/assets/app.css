@@ -695,6 +695,23 @@ td.gain { color: var(--green); }
 .segment input:checked + span { background: linear-gradient(180deg, #ecc673, var(--brass) 60%, #d3a44a); color: var(--brass-ink); }
 .segment input:focus-visible + span { outline: 2px solid var(--brass); outline-offset: -2px; }
 
+/* Toggle switch (profile) */
+.switch { position: relative; display: inline-flex; flex-shrink: 0; margin: 0; cursor: pointer; }
+.switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.switch-track {
+    display: block; width: 3.1rem; height: 1.7rem; border: 1px solid var(--rope); border-radius: 999px;
+    background: var(--hull-2); transition: background-color .2s var(--ease), border-color .2s var(--ease);
+}
+.switch-thumb {
+    display: block; width: 1.25rem; height: 1.25rem; margin: calc(.225rem - 1px) .225rem; border-radius: 50%;
+    background: var(--driftwood); transition: transform .22s var(--ease), background-color .2s var(--ease);
+}
+.switch:hover .switch-thumb { background: var(--bone); }
+.switch input:checked + .switch-track { background: linear-gradient(180deg, #ecc673, var(--brass) 60%, #d3a44a); border-color: var(--brass-deep); }
+.switch input:checked + .switch-track .switch-thumb { transform: translateX(1.4rem); background: var(--brass-ink); }
+.switch input:focus-visible + .switch-track { outline: 2px solid var(--brass); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .switch-thumb, .switch-track { transition: none; } }
+
 /* Incomplete reports */
 .incomplete-table td { font-size: .9rem; }
 .incomplete-table .missing div + div { margin-top: .25rem; }

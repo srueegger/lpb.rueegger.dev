@@ -76,6 +76,11 @@ final class UserRepository
         $this->db->run('UPDATE users SET player_name = ? WHERE id = ?', [$playerName, $userId]);
     }
 
+    public function setSkipPreview(int $userId, bool $skip): void
+    {
+        $this->db->run('UPDATE users SET skip_preview = ? WHERE id = ?', [$skip ? 1 : 0, $userId]);
+    }
+
     public function setBanned(int $userId, bool $banned): void
     {
         $this->db->run('UPDATE users SET is_banned = ? WHERE id = ?', [(int) $banned, $userId]);

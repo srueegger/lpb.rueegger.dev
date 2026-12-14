@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.16.0 (14.12.2026)
+
+- Profil: Schalter «Ohne Vorschau speichern». Eingefügte Spionageberichte und Systeme werden dann sofort gespeichert
+
 ## 1.15.1 (14.12.2026)
 
 - Systemansicht: Kopien aus Firefox werden wieder angenommen. Geprüft wird nur noch, ob die Koordinaten («System X:Y öffnen») im Text stehen
