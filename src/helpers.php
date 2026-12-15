@@ -258,7 +258,7 @@ function player_status_suffix(?string $status, ?string $branch = null): string
 {
     $short = player_status_short($status);
     $html = $short === null ? '' : sprintf(
-        ' <abbr class="pstat pstat-%s" title="%s">(%s)</abbr>',
+        ' <abbr class="pstat pstat-%s tip" data-tip="%s">(%s)</abbr>',
         e($status),
         e(player_status_label($status)),
         e($short)
@@ -266,7 +266,7 @@ function player_status_suffix(?string $status, ?string $branch = null): string
     return $html . player_branch_icon($branch);
 }
 
-/** Icon for the research branch of a player (trader or warrior), with the name as tooltip. */
+/** Icon for the research branch of a player (trader or warrior), with the name as tooltip (CSS, see .tip). */
 function player_branch_icon(?string $branch): string
 {
     $icons = [
@@ -278,7 +278,7 @@ function player_branch_icon(?string $branch): string
     }
     [$label, $paths] = $icons[$branch];
     return sprintf(
-        ' <span class="pbranch pbranch-%s" title="%s" role="img" aria-label="%s">'
+        ' <span class="pbranch pbranch-%s tip" data-tip="%s" role="img" aria-label="%s">'
         . '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg></span>',
         e($branch), e($label), e($label), $paths
     );

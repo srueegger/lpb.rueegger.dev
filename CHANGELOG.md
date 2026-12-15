@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.17.1 (15.12.2026)
+
+- Händler, Krieger und Status wie (i): eigener Tooltip im Stil der Seite statt des Browser-Tooltips
+
 ## 1.17.0 (15.12.2026)
 
 - Spieler: Symbol für Händler (Geologie über 5) oder Krieger (Ökologie über 5) neben dem Namen, ermittelt aus dem neuesten Spionagebericht mit Forschung. Zeigt ein neuerer Bericht den anderen Zweig, wird umgestellt

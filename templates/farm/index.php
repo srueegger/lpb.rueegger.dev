@@ -15,7 +15,7 @@ $short = static fn (string $ship): string => preg_replace('/^Frachtschiff\s+/u',
 <h1>Inaktive <span class="muted">(<?= e(count($targets)) ?><?= $safeOnly ? ' von ' . e($total) : '' ?> Planeten)</span></h1>
 
 <section class="card">
-    <p class="hint">Planeten von inaktiven <abbr class="pstat pstat-inactive">(i)</abbr> und abgefarmten <abbr class="pstat pstat-farmed">(a)</abbr>
+    <p class="hint">Planeten von inaktiven <abbr class="pstat pstat-inactive tip" data-tip="inaktiv">(i)</abbr> und abgefarmten <abbr class="pstat pstat-farmed tip" data-tip="abgefarmt">(a)</abbr>
         Spielern zum Abholen. Eigene, verbündete und NAP-Allianzen sind ausgenommen. Die Ressourcen stammen aus dem neusten Bericht;
         da die Minen weiterlaufen, liegt meist mehr bereit. Beute mit deinem Anteil von <?= e($lootPercent) ?> %.</p>
     <form method="get" action="/inactive" class="filters">

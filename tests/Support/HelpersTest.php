@@ -62,7 +62,7 @@ final class HelpersTest extends TestCase
     {
         $html = player_link(7, 'SpaceRanger', 'inactive');
         self::assertStringContainsString('<a href="/players/7">SpaceRanger</a>', $html);
-        self::assertStringContainsString('title="inaktiv">(i)</abbr>', $html);
+        self::assertStringContainsString('data-tip="inaktiv">(i)</abbr>', $html);
 
         self::assertStringNotContainsString('abbr', player_link(7, 'Artos', 'active'));
         self::assertStringNotContainsString('<a ', player_link(null, '<b>x</b>', null));
@@ -73,9 +73,9 @@ final class HelpersTest extends TestCase
     {
         self::assertSame('', player_branch_icon(null));
         self::assertSame('', player_branch_icon('unknown'));
-        self::assertStringContainsString('title="Händler"', player_branch_icon('trader'));
-        self::assertStringContainsString('title="Krieger"', player_branch_icon('warrior'));
+        self::assertStringContainsString('data-tip="Händler"', player_branch_icon('trader'));
+        self::assertStringContainsString('data-tip="Krieger"', player_branch_icon('warrior'));
         $link = player_link(3, 'Artos', 'inactive', 'warrior');
-        self::assertStringContainsString('(i)</abbr> <span class="pbranch pbranch-warrior"', $link);
+        self::assertStringContainsString('(i)</abbr> <span class="pbranch pbranch-warrior tip"', $link);
     }
 }
