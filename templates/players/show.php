@@ -4,7 +4,7 @@ use App\Repository\PlayerRepository;
 $isAdmin = !empty($currentUser['is_admin']);
 ?>
 <?= diplomacy_warning($player['diplomacy'], $player['alliance_tag']) ?>
-<h1><?= e($player['name']) ?><?= player_status_suffix($player['status']) ?> <?= status_badge($player['status']) ?>
+<h1><?= e($player['name']) ?><?= player_status_suffix($player['status'], $player['branch']) ?> <?= status_badge($player['status']) ?>
     <?php if ($player['alliance_id'] !== null): ?>
         <a class="tag tag-alliance" href="/alliances/<?= e($player['alliance_id']) ?>"><?= e($player['alliance_tag']) ?></a> <?= diplomacy_badge($player['diplomacy']) ?>
     <?php endif; ?>

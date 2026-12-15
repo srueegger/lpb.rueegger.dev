@@ -722,6 +722,12 @@ td.gain { color: var(--green); }
 .pstat { text-decoration: none; cursor: help; font-size: .88em; font-weight: 600; margin-left: .15em; color: var(--driftwood); }
 .pstat-inactive, .pstat-farmed { color: var(--brass); }
 .pstat-vacation, .pstat-newbie { color: var(--slate); }
+
+.pbranch { display: inline-flex; vertical-align: -.12em; margin-left: .3em; cursor: help; }
+.pbranch svg { width: 1em; height: 1em; }
+.pbranch-trader { color: #e2b65a; }
+.pbranch-warrior { color: #d9735f; }
+h1 .pbranch { font-size: .6em; vertical-align: middle; }
 h1 .pstat { font-family: var(--sans); font-size: .6em; vertical-align: middle; }
 .planet-title-link { margin-left: auto; font-family: var(--sans); font-size: .88rem; font-weight: 400; }
 

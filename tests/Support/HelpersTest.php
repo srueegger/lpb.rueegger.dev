@@ -68,4 +68,14 @@ final class HelpersTest extends TestCase
         self::assertStringNotContainsString('<a ', player_link(null, '<b>x</b>', null));
         self::assertStringContainsString('&lt;b&gt;', player_link(null, '<b>x</b>', null));
     }
+
+    public function testPlayerBranchIcon(): void
+    {
+        self::assertSame('', player_branch_icon(null));
+        self::assertSame('', player_branch_icon('unknown'));
+        self::assertStringContainsString('title="Händler"', player_branch_icon('trader'));
+        self::assertStringContainsString('title="Krieger"', player_branch_icon('warrior'));
+        $link = player_link(3, 'Artos', 'inactive', 'warrior');
+        self::assertStringContainsString('(i)</abbr> <span class="pbranch pbranch-warrior"', $link);
+    }
 }

@@ -87,11 +87,38 @@ final class PlayerRepository
     }
 
     /** @return list<array{id: int, name: string, alliance_tag: ?string, status: ?string}> names starting with or containing the term */
+    /** Research level above which a player counts as trader (Geologie) or warrior (Ökologie). */
+    public const BRANCH_THRESHOLD = 5;
+
+    /**
+     * Sets the research branch from the newest spy report that shows Geologie or Ökologie above
+     * the threshold. A player can only follow one branch, so a newer report showing the other
+     * one means the player has switched.
+     */
+    public function refreshBranch(int $playerId): void
+    {
+        $key = $this->db->value(
+            "SELECT v.item_key FROM report_values v
+             JOIN spy_reports r ON r.id = v.report_id
+             WHERE r.player_id = ? AND v.section = 'research' AND v.item_key IN ('Geologie', 'Ökologie')
+               AND v.value_num > ?
+             ORDER BY r.reported_at DESC, v.value_num DESC
+             LIMIT 1",
+            [$playerId, self::BRANCH_THRESHOLD]
+        );
+        $branch = match ($key) {
+            'Geologie' => 'trader',
+            'Ökologie' => 'warrior',
+            default => null,
+        };
+        $this->db->run('UPDATE players SET branch = ? WHERE id = ?', [$branch, $playerId]);
+    }
+
     public function suggest(string $term, int $limit = 8): array
     {
         $escaped = addcslashes($term, '%_\\');
         return $this->db->all(
-            'SELECT p.id, p.name, p.status, a.tag AS alliance_tag, a.diplomacy FROM players p
+            'SELECT p.id, p.name, p.status, p.branch, a.tag AS alliance_tag, a.diplomacy FROM players p
              LEFT JOIN alliances a ON a.id = p.alliance_id
              WHERE p.name LIKE ? ORDER BY p.name LIKE ? DESC, p.name LIMIT ' . max(1, $limit),
             ['%' . $escaped . '%', $escaped . '%']

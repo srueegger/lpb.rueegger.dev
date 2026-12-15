@@ -84,7 +84,7 @@ $scannedAt = $scan['scan']['scanned_at'] ?? null;
                         <?php if ($pos === 8): ?><span class="pos-transfer" title="Flüge in andere Systeme laufen immer über Position 8">Übergangspunkt</span><?php endif; ?>
                     </td>
                     <td><?php if ($pl !== null && $pl['player_id'] !== null): ?>
-                            <?= player_link($pl['player_id'], $pl['player_name'], $pl['player_status']) ?>
+                            <?= player_link($pl['player_id'], $pl['player_name'], $pl['player_status'], $pl['player_branch']) ?>
                             <?php if ($isMe): ?><span class="tag tag-me">Du</span><?php endif; ?>
                         <?php elseif ($fromScan && $slot['player_name'] !== null): ?>
                             <?= e($slot['player_name']) ?>

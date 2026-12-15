@@ -39,7 +39,7 @@ $unknown = $report->unknownValues();
 
 <section class="card">
     <dl class="facts">
-        <div><dt>Spieler</dt><dd><strong><?= e($report->playerName) ?><?= player_status_suffix($player['status'] ?? null) ?></strong>
+        <div><dt>Spieler</dt><dd><strong><?= e($report->playerName) ?><?= player_status_suffix($player['status'] ?? null, $player['branch'] ?? null) ?></strong>
             <?php if ($player !== null): ?>
                 <a href="/players/<?= e($player['id']) ?>">bekannt</a>
             <?php else: ?><span class="tag tag-new">wird neu angelegt</span><?php endif; ?></dd></div>

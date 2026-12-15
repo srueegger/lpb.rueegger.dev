@@ -29,7 +29,7 @@ final class FarmRepository
     {
         $rows = $this->db->all(
             "SELECT pl.id AS planet_id, pl.galaxy, pl.sys_x, pl.sys_y, pl.position, pl.name AS planet_name,
-                p.id AS player_id, p.name AS player_name, p.status AS player_status,
+                p.id AS player_id, p.name AS player_name, p.status AS player_status, p.branch AS player_branch,
                 a.id AS alliance_id, a.tag AS alliance_tag, a.diplomacy,
                 r.id AS report_id, r.reported_at, r.defense_percent
              FROM planets pl

@@ -130,6 +130,9 @@ final class ReportController extends Controller
         $userId = $this->app->requireAdmin();
         $report = $this->orNotFound($this->app->reports->find((int) $id), 'Bericht nicht gefunden.');
         $this->app->reports->delete((int) $report['id']);
+        if ($report['player_id'] !== null) {
+            $this->app->players->refreshBranch((int) $report['player_id']);
+        }
         $this->app->audit->record($userId, 'delete', 'report', (int) $report['id'], [
             'player' => $report['player_name'],
             'coords' => coords($report),

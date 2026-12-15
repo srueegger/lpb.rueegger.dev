@@ -157,6 +157,8 @@ final class ReportImporter
                 );
             }
 
+            $this->players->refreshBranch($playerId);
+
             $this->audit->record($userId, 'create', 'report', $reportId, [
                 'player' => $report->playerName,
                 'coords' => "{$report->sysX}:{$report->sysY}:{$report->position}",

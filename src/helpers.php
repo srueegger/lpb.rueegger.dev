@@ -254,26 +254,42 @@ function player_status_short(?string $status): ?string
     };
 }
 
-function player_status_suffix(?string $status): string
+function player_status_suffix(?string $status, ?string $branch = null): string
 {
     $short = player_status_short($status);
-    if ($short === null) {
-        return '';
-    }
-    return sprintf(
+    $html = $short === null ? '' : sprintf(
         ' <abbr class="pstat pstat-%s" title="%s">(%s)</abbr>',
         e($status),
         e(player_status_label($status)),
         e($short)
     );
+    return $html . player_branch_icon($branch);
 }
 
-/** Player name with link (if known) and status marker, e.g. "SpaceRanger (i)". */
-function player_link(int|string|null $playerId, ?string $name, ?string $status): string
+/** Icon for the research branch of a player (trader or warrior), with the name as tooltip. */
+function player_branch_icon(?string $branch): string
+{
+    $icons = [
+        'trader' => ['Händler', '<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>'],
+        'warrior' => ['Krieger', '<path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="m5 14 4 4"/><path d="m7 17-3 3"/><path d="m3 19 2 2"/>'],
+    ];
+    if ($branch === null || !isset($icons[$branch])) {
+        return '';
+    }
+    [$label, $paths] = $icons[$branch];
+    return sprintf(
+        ' <span class="pbranch pbranch-%s" title="%s" role="img" aria-label="%s">'
+        . '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg></span>',
+        e($branch), e($label), e($label), $paths
+    );
+}
+
+/** Player name with link (if known), status marker and branch icon, e.g. "SpaceRanger (i)". */
+function player_link(int|string|null $playerId, ?string $name, ?string $status, ?string $branch = null): string
 {
     $label = e($name ?? 'unbekannt');
     $html = $playerId === null ? $label : sprintf('<a href="/players/%d">%s</a>', (int) $playerId, $label);
-    return '<span class="pname">' . $html . player_status_suffix($status) . '</span>';
+    return '<span class="pname">' . $html . player_status_suffix($status, $branch) . '</span>';
 }
 
 /**

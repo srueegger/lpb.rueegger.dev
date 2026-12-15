@@ -4,10 +4,10 @@ use App\Report\Section;
 $isAdmin = !empty($currentUser['is_admin']);
 ?>
 <p class="breadcrumbs"><a href="/planets/<?= e($report['planet_id']) ?>">Planet <?= e(coords($report)) ?></a>
-    <?php if ($report['player_id'] !== null): ?> · <?= player_link($report['player_id'], $report['player_name'], $report['player_status']) ?><?php endif; ?>
+    <?php if ($report['player_id'] !== null): ?> · <?= player_link($report['player_id'], $report['player_name'], $report['player_status'], $report['player_branch']) ?><?php endif; ?>
     · <?= game_system_link((int) $report['galaxy'], (int) $report['sys_x'], (int) $report['sys_y']) ?></p>
 <?= diplomacy_warning($report['diplomacy'], $report['alliance_tag']) ?>
-<h1>Spionagebericht <?= e($report['player_name']) ?><?= player_status_suffix($report['player_status']) ?> <span class="coords"><?= e(coords($report)) ?></span></h1>
+<h1>Spionagebericht <?= e($report['player_name']) ?><?= player_status_suffix($report['player_status'], $report['player_branch']) ?> <span class="coords"><?= e(coords($report)) ?></span></h1>
 
 <section class="card">
     <dl class="facts">

@@ -13,7 +13,7 @@
             <td><?= age_badge($r['reported_at']) ?></td>
             <td><a class="coords" href="/planets/<?= e($r['planet_id']) ?>"><?= e(coords($r)) ?></a></td>
             <td>
-                <?= player_link($r['player_id'], $r['player_name'], $r['player_status']) ?>
+                <?= player_link($r['player_id'], $r['player_name'], $r['player_status'], $r['player_branch'] ?? null) ?>
             </td>
             <td><?php if ($r['alliance_id'] !== null): ?><a href="/alliances/<?= e($r['alliance_id']) ?>"><?= e($r['alliance_tag']) ?></a> <?= diplomacy_badge($r['diplomacy']) ?><?php endif; ?></td>
             <td class="num"><?= $r['defense_percent'] === null ? '–' : e($r['defense_percent']) . '%' ?></td>

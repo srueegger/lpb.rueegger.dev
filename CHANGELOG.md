@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.17.0 (15.12.2026)
+
+- Spieler: Symbol für Händler (Geologie über 5) oder Krieger (Ökologie über 5) neben dem Namen, ermittelt aus dem neuesten Spionagebericht mit Forschung. Zeigt ein neuerer Bericht den anderen Zweig, wird umgestellt
+
 ## 1.16.0 (14.12.2026)
 
 - Profil: Schalter «Ohne Vorschau speichern». Eingefügte Spionageberichte und Systeme werden dann sofort gespeichert

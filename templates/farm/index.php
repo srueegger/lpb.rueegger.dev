@@ -43,7 +43,7 @@ $short = static fn (string $ship): string => preg_replace('/^Frachtschiff\s+/u',
                 <tr>
                     <td><a class="coords" href="/planets/<?= e($t['planet_id']) ?>"><?= e(coords($t)) ?></a>
                         <div class="small-link"><?= game_system_link((int) $t['galaxy'], (int) $t['sys_x'], (int) $t['sys_y']) ?></div></td>
-                    <td><?= player_link($t['player_id'], $t['player_name'], $t['player_status']) ?>
+                    <td><?= player_link($t['player_id'], $t['player_name'], $t['player_status'], $t['player_branch']) ?>
                         <?php if ($t['alliance_id'] !== null): ?><div><a class="muted" href="/alliances/<?= e($t['alliance_id']) ?>"><?= e($t['alliance_tag']) ?></a> <?= diplomacy_badge($t['diplomacy']) ?></div><?php endif; ?></td>
                     <td class="num"><?php if ($loot === null): ?><span class="muted">–</span><?php else: ?>
                         <strong><?= e(fmt_number($loot)) ?></strong><div class="muted small-num">von <?= e(fmt_number($t['resources'])) ?></div><?php endif; ?></td>
