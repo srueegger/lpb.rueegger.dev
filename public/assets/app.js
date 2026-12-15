@@ -224,6 +224,11 @@ const updateEffect = (input) => {
         return;
     }
     const level = Math.max(0, parseInt(input.value, 10) || 0);
+    if (effect.dataset.effectKind === 'radius') {
+        // Wiki: viewing radius = 7.5 + level × (55.5 − 7.5) / 19
+        effect.textContent = `Sichtweite ${(7.5 + level * 48 / 19).toFixed(2).replace('.', ',')} Systeme`;
+        return;
+    }
     effect.textContent = level > 0 ? `+${level * 10} % ${effect.dataset.unit}` : 'Kein Bonus';
     effect.classList.toggle('is-zero', level === 0);
 };
@@ -618,6 +623,127 @@ if (mapWrap) {
             } finally {
                 button.textContent = 'Als leer bestätigen';
                 button.disabled = selected.size === 0;
+            }
+        });
+    }
+
+    // Planet planner: fog outside the own sight range, suggested next planets with their range.
+    const plannerSide = document.querySelector('[data-planner]');
+    const plannerLayer = svg.querySelector('.map-planner');
+    if (plannerSide && plannerLayer) {
+        const panel = plannerSide.querySelector('[data-planner-panel]');
+        const body = plannerSide.querySelector('[data-planner-body]');
+        const startButton = plannerSide.querySelector('[data-planner-start]');
+        const ns = 'http://www.w3.org/2000/svg';
+        const node = (name, attrs, parent) => {
+            const el = document.createElementNS(ns, name);
+            Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+            parent.appendChild(el);
+            return el;
+        };
+        const pad = (n) => String(n).padStart(2, '0');
+        const fmt = (n) => String(n).replace('.', ',');
+        const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+        const draw = (plan) => {
+            plannerLayer.replaceChildren();
+            const x0 = Number(plannerLayer.dataset.x);
+            const y0 = Number(plannerLayer.dataset.y);
+            const size = Number(plannerLayer.dataset.size);
+            const defs = node('defs', {}, plannerLayer);
+            const clip = node('clipPath', { id: 'planner-clip' }, defs);
+            node('rect', { x: x0, y: y0, width: size, height: size }, clip);
+            const mask = node('mask', { id: 'planner-mask', maskUnits: 'userSpaceOnUse', x: x0, y: y0, width: size, height: size }, defs);
+            node('rect', { x: x0, y: y0, width: size, height: size, fill: '#fff' }, mask);
+            plan.suggestions.forEach((s) => node('circle', { cx: s.x + 0.5, cy: s.y + 0.5, r: plan.radius, fill: '#8c8c8c' }, mask));
+            plan.own.forEach((p) => node('circle', { cx: p.x + 0.5, cy: p.y + 0.5, r: plan.radius, fill: '#000' }, mask));
+            node('rect', { x: x0, y: y0, width: size, height: size, class: 'planner-fog', mask: 'url(#planner-mask)' }, plannerLayer);
+
+            const rings = node('g', { 'clip-path': 'url(#planner-clip)' }, plannerLayer);
+            const seen = new Set();
+            plan.own.forEach((p) => {
+                const key = `${p.x}:${p.y}`;
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    node('circle', { cx: p.x + 0.5, cy: p.y + 0.5, r: plan.radius, class: 'planner-ring' }, rings);
+                }
+            });
+            plan.suggestions.forEach((s) => node('circle', { cx: s.x + 0.5, cy: s.y + 0.5, r: plan.radius, class: 'planner-ring is-new' }, rings));
+            plan.suggestions.forEach((s, i) => {
+                const mark = node('g', { class: 'planner-mark', 'data-go': `${s.x}:${s.y}` }, plannerLayer);
+                node('circle', { cx: s.x + 0.5, cy: s.y + 0.5, r: 1.55 }, mark);
+                node('text', { x: s.x + 0.5, y: s.y + 0.5 }, mark).textContent = String(i + 1);
+            });
+        };
+
+        const describe = (plan) => {
+            const own = plan.own.length;
+            const lines = [
+                `<p>Astronomie ${plan.astronomy}: Sichtweite ${fmt(plan.radius)} Systeme um jeden Planeten.</p>`,
+                `<p>${plan.planet_count} von ${plan.max_planets} Planeten (${esc(plan.branch)}), ${own} davon in dieser Galaxie.
+                    Du siehst <strong>${fmt(plan.covered)} %</strong> der Karte.</p>`,
+            ];
+            if (own === 0) {
+                lines.push('<p class="hint">Hier sind noch keine Planeten von dir bekannt. Lies die Systeme mit deinen Planeten ein, damit der Planer von ihnen ausgeht.</p>');
+            }
+            if (plan.suggestions.length === 0) {
+                lines.push(plan.planet_count >= plan.max_planets
+                    ? '<p>Du hast alle Planeten, die dein Zweig erlaubt.</p>'
+                    : '<p>Du siehst schon die ganze Karte.</p>');
+            } else {
+                const items = plan.suggestions.map((s) => {
+                    const note = s.free === null ? 'Positionen nicht bekannt' : `${s.free} freie Position${s.free === 1 ? '' : 'en'} bekannt`;
+                    return `<li><button type="button" class="planner-go" data-go="${s.x}:${s.y}">System ${pad(s.x)}:${pad(s.y)}</button>
+                        <span class="planner-gain">+${fmt(s.gain)} % → ${fmt(s.covered)} %</span>
+                        <span class="planner-note">${note}</span></li>`;
+                }).join('');
+                lines.push(`<p class="planner-sub">Nächste Planeten, in dieser Reihenfolge:</p><ol class="planner-list">${items}</ol>`);
+                if (plan.suggestions.length < plan.max_planets - plan.planet_count) {
+                    lines.push('<p class="hint">Danach siehst du die ganze Karte, weitere Planeten bringen keine zusätzliche Sicht.</p>');
+                }
+                lines.push('<p class="hint">Systeme mit bekannten freien Positionen werden bevorzugt, wenn sie fast gleich viel bringen. Wie viele Kolonien du gerade gründen kannst, begrenzt zudem die Navigationstechnik (1 pro Stufe).</p>');
+            }
+            body.innerHTML = lines.join('');
+        };
+
+        const setPlanning = async (on) => {
+            mapWrap.classList.toggle('is-planning', on);
+            panel.hidden = !on;
+            startButton.hidden = on;
+            if (!on) {
+                plannerLayer.replaceChildren();
+                return;
+            }
+            if (selectForm && !selectForm.hidden) {
+                selectForm.querySelector('[data-select-cancel]').click();
+            }
+            body.innerHTML = '<p class="muted">Rechne …</p>';
+            try {
+                const response = await fetch(`/map/planner?g=${encodeURIComponent(galaxy)}`, { headers: { Accept: 'application/json' } });
+                const plan = await response.json();
+                if (!plan.ok) {
+                    body.innerHTML = `<p>${esc(plan.message)}</p><p><a href="/me">Zum Profil</a></p>`;
+                    return;
+                }
+                draw(plan);
+                describe(plan);
+            } catch (error) {
+                body.innerHTML = '<p>Der Planer konnte nicht rechnen. Bitte versuche es noch einmal.</p>';
+            }
+        };
+
+        startButton.addEventListener('click', () => setPlanning(true));
+        plannerSide.querySelector('[data-planner-close]').addEventListener('click', () => setPlanning(false));
+        body.addEventListener('click', (event) => {
+            const go = event.target.closest('[data-go]');
+            if (go) {
+                const [x, y] = go.dataset.go.split(':').map(Number);
+                openSystem(x, y);
+            }
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && mapWrap.classList.contains('is-planning') && !dialog.open) {
+                setPlanning(false);
             }
         });
     }

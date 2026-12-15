@@ -80,6 +80,14 @@ foreach ($systems as $key => $s) {
             </div>
         </form>
     </div>
+    <div class="map-planner-side" data-planner>
+        <button type="button" class="button small" data-planner-start>Planetenplaner</button>
+        <div class="map-planner-panel" data-planner-panel hidden>
+            <h2>Planetenplaner</h2>
+            <div data-planner-body aria-live="polite"><p class="muted">Rechne …</p></div>
+            <button type="button" class="button small" data-planner-close>Planer schliessen</button>
+        </div>
+    </div>
 </aside>
 <section class="card map-card">
     <div class="map-wrap" data-map data-galaxy="<?= e($galaxy) ?>" data-max-select="<?= e(\App\Controller\SystemController::MAX_BULK) ?>" data-min="<?= e($min) ?>" data-max="<?= e($max) ?>"<?= $openSystem !== null ? ' data-open="' . e($openSystem) . '"' : '' ?>>
@@ -112,6 +120,7 @@ foreach ($systems as $key => $s) {
                     <circle cx="<?= $x + .5 ?>" cy="<?= $y + .5 ?>" r=".62" class="sys-anomaly"/>
                 <?php endif; ?>
             <?php endforeach; ?>
+            <g class="map-planner" data-x="<?= $min ?>" data-y="<?= $min ?>" data-size="<?= $end - $min ?>"></g>
             <g class="map-selection"></g>
             <rect class="map-select-box" x="0" y="0" width="0" height="0" visibility="hidden"/>
             <rect class="map-cursor" x="<?= $min ?>" y="<?= $min ?>" width="1" height="1" visibility="hidden"/>

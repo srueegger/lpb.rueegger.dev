@@ -2,6 +2,11 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.18.0 (15.12.2026)
+
+- Profil: Astronomie-Stufe (mit Sichtweite) und Zweig Händler oder Krieger
+- Karte: «Planetenplaner». Zeigt die Sichtweite deiner Planeten wie im Spiel und schlägt vor, wo die nächsten Planeten am meisten zusätzliche Sicht bringen (Krieger 9, Händler 13 Planeten). Systeme mit bekannten freien Positionen werden bevorzugt
+
 ## 1.17.1 (15.12.2026)
 
 - Händler, Krieger und Status wie (i): eigener Tooltip im Stil der Seite statt des Browser-Tooltips

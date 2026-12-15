@@ -618,6 +618,33 @@ td.gain { color: var(--green); }
 .map-cursor { fill: rgba(226, 182, 90, .22); stroke: var(--brass); stroke-width: .12; pointer-events: none; }
 
 /* Selecting many systems to confirm them as empty */
+/* Planet planner */
+.map-planner-side [hidden] { display: none; }
+.map-planner-side { margin-top: .9rem; padding-top: .9rem; border-top: 1px solid var(--rope); }
+.map-planner-panel h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
+.map-planner-panel p { margin: 0 0 .6rem; }
+.planner-sub { color: var(--driftwood); font-size: .9rem; }
+.planner-list { margin: 0 0 .8rem; padding-left: 1.4rem; }
+.planner-list li { margin-bottom: .45rem; }
+.planner-list li::marker { color: var(--green); font-weight: 700; }
+.planner-go {
+    padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-weight: 600;
+    color: var(--brass); font-family: var(--mono); font-size: .95rem;
+}
+.planner-go:hover, .planner-go:focus-visible { color: #f0cd82; text-decoration: underline; }
+.planner-gain { display: block; font-variant-numeric: tabular-nums; font-size: .9rem; }
+.planner-note { display: block; color: var(--driftwood); font-size: .82rem; }
+.map-wrap.is-planning .sys:not(.sys-me), .map-wrap.is-planning .sys-scanned,
+.map-wrap.is-planning .sys-npc, .map-wrap.is-planning .sys-anomaly { opacity: 0; pointer-events: none; animation: none; }
+.map-wrap .sys, .map-wrap .sys-scanned, .map-wrap .sys-npc, .map-wrap .sys-anomaly { transition: opacity .25s var(--ease); }
+.planner-fog { fill: #4d4a5c; opacity: .92; pointer-events: none; }
+.planner-ring { fill: none; stroke: #6f7fb8; stroke-width: .22; pointer-events: none; }
+.planner-ring.is-new { stroke: var(--green); stroke-dasharray: .9 .6; }
+.planner-mark { cursor: pointer; }
+.planner-mark circle { fill: var(--green); stroke: var(--pitch); stroke-width: .25; }
+.planner-mark text { fill: var(--pitch); font: 700 1.9px var(--sans); text-anchor: middle; dominant-baseline: central; }
+.planner-mark:hover circle { fill: #9be3b2; }
+
 .map-select [hidden] { display: none; }
 .map-select { margin-top: .9rem; padding-top: .9rem; border-top: 1px solid var(--rope); }
 .map-select-bar .hint { margin: 0 0 .6rem; }

@@ -47,10 +47,10 @@ final class UnitCatalogTest extends TestCase
     public function testResearchFromReportLevels(): void
     {
         $research = Research::fromReportLevels(['Waffensysteme' => 6, 'Schildsysteme' => 6, 'Materialforschung' => 5,
-            'Spionagetechnik' => 6, 'Triebwerktechnik' => 6, 'Impulstriebwerk' => 4, 'Robotik' => 2]);
+            'Spionagetechnik' => 6, 'Triebwerktechnik' => 6, 'Impulstriebwerk' => 4, 'Robotik' => 2, 'Astronomie' => 7]);
 
         self::assertSame(
-            ['weapons' => 6, 'shields' => 6, 'armor' => 5, 'espionage' => 6, 'drive' => 6, 'impulse' => 4, 'hyperspace' => 0],
+            ['weapons' => 6, 'shields' => 6, 'armor' => 5, 'espionage' => 6, 'drive' => 6, 'impulse' => 4, 'hyperspace' => 0, 'astronomy' => 7],
             $research->toArray()
         );
     }

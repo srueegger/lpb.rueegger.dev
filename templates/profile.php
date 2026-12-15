@@ -94,6 +94,42 @@ $groupNotes = [
 
         <section class="ledger-group">
             <header class="ledger-head">
+                <h2>Kolonien</h2>
+                <p>Damit rechnet der Planetenplaner auf der Karte, wo deine nächsten Planeten am meisten Sicht bringen.</p>
+            </header>
+            <div class="ledger-row">
+                <div class="ledger-label">
+                    <label for="research-astronomy">Astronomie</label>
+                    <span class="ledger-effect" data-effect-for="research-astronomy" data-effect-kind="radius">
+                        Sichtweite <?= e(number_format(App\Game\PlanetPlanner::radius($values['astronomy']), 2, ',', '')) ?> Systeme
+                    </span>
+                    <span class="ledger-hint">Radius um jeden deiner Planeten, in dem du andere Systeme auf der Karte siehst.</span>
+                </div>
+                <div class="stepper">
+                    <button type="button" class="stepper-btn" data-step="-1" data-target="research-astronomy" aria-label="Astronomie eine Stufe tiefer">−</button>
+                    <input id="research-astronomy" type="number" name="astronomy" min="0" max="<?= Research::MAX_LEVEL ?>"
+                           inputmode="numeric" value="<?= e($values['astronomy']) ?>">
+                    <button type="button" class="stepper-btn" data-step="1" data-target="research-astronomy" aria-label="Astronomie eine Stufe höher">+</button>
+                </div>
+            </div>
+            <div class="ledger-row">
+                <div class="ledger-label">
+                    <span class="ledger-name" id="branch-label">Zweig</span>
+                    <span class="ledger-hint">Händler können 13 Planeten haben, Krieger 9 (Startplanet mitgezählt).</span>
+                </div>
+                <div class="segmented" role="radiogroup" aria-labelledby="branch-label">
+                    <?php foreach ($branches as $value => $label): ?>
+                        <label class="segment">
+                            <input type="radio" name="branch" value="<?= e($value) ?>"<?= $branch === $value ? ' checked' : '' ?>>
+                            <span><?= e($label) ?></span>
+                        </label>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        </section>
+
+        <section class="ledger-group">
+            <header class="ledger-head">
                 <h2>Raubzüge</h2>
                 <p>Wird im Frachter-Rechner und bei den Inaktiven vorausgewählt.</p>
             </header>

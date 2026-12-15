@@ -17,6 +17,7 @@ final class Research
         'drive' => 'Triebwerktechnik',
         'impulse' => 'Impulstriebwerk',
         'hyperspace' => 'Hyperraumantrieb',
+        'astronomy' => 'Astronomie',
     ];
 
     /** Names used in spy reports (German) and the wiki (English). */
@@ -28,6 +29,7 @@ final class Research
         'drive' => ['Triebwerktechnik', 'Drive Technology'],
         'impulse' => ['Impulstriebwerk', 'Impulse Drive'],
         'hyperspace' => ['Hyperraumantrieb', 'Hyperraumtriebwerk', 'Hyperspace Drive'],
+        'astronomy' => ['Astronomie', 'Astronomy'],
     ];
 
     public const MAX_LEVEL = 30;
@@ -40,6 +42,7 @@ final class Research
         public readonly int $drive = 0,
         public readonly int $impulse = 0,
         public readonly int $hyperspace = 0,
+        public readonly int $astronomy = 0,
     ) {
     }
 
@@ -49,7 +52,7 @@ final class Research
         $value = static fn (string $key): int => max(0, min(self::MAX_LEVEL, (int) ($row[$key] ?? 0)));
         return new self(
             $value('weapons'), $value('shields'), $value('armor'), $value('espionage'),
-            $value('drive'), $value('impulse'), $value('hyperspace'),
+            $value('drive'), $value('impulse'), $value('hyperspace'), $value('astronomy'),
         );
     }
 
@@ -78,7 +81,7 @@ final class Research
         return [
             'weapons' => $this->weapons, 'shields' => $this->shields, 'armor' => $this->armor,
             'espionage' => $this->espionage, 'drive' => $this->drive, 'impulse' => $this->impulse,
-            'hyperspace' => $this->hyperspace,
+            'hyperspace' => $this->hyperspace, 'astronomy' => $this->astronomy,
         ];
     }
 

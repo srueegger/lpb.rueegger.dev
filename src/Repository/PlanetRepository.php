@@ -18,6 +18,21 @@ final class PlanetRepository
 
     private const ORDER = ' ORDER BY pl.galaxy, pl.sys_x, pl.sys_y, pl.position';
 
+    /**
+     * Planets of a player in all galaxies, by exact player name.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function ownedByName(string $playerName): array
+    {
+        return $this->db->all(
+            'SELECT pl.galaxy, pl.sys_x, pl.sys_y, pl.position, pl.name FROM planets pl
+             JOIN players p ON p.id = pl.player_id
+             WHERE p.name = ?' . self::ORDER,
+            [$playerName]
+        );
+    }
+
     public function __construct(private readonly Database $db)
     {
     }

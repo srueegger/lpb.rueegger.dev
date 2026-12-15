@@ -183,6 +183,7 @@ final class App
 
         $r->get('/map', $map->show(...));
         $r->get('/map/system', $map->system(...));
+        $r->get('/map/planner', $map->planner(...));
         $r->get('/me', $profile->show(...));
         $r->post('/me', $profile->update(...));
         $r->get('/tools/ships', $tools->ships(...));
