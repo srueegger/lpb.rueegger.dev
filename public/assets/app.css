@@ -750,27 +750,25 @@ td.gain { color: var(--green); }
 .pstat-inactive, .pstat-farmed { color: var(--brass); }
 .pstat-vacation, .pstat-newbie { color: var(--slate); }
 
-/* Tooltip for small markers: <span class="tip" data-tip="Text"> */
-.tip { position: relative; }
-.tip::before, .tip::after {
-    position: absolute; left: 50%; z-index: 30; pointer-events: none; opacity: 0;
-    transition: opacity .14s var(--ease), transform .18s var(--ease);
-}
-.tip::after {
-    content: attr(data-tip); bottom: calc(100% + 9px); transform: translate(-50%, 4px);
-    padding: .32rem .65rem; white-space: nowrap; border-radius: 5px;
+/* Tooltip in the site's style: any element with data-tip="Text" (positioned by app.js) */
+[data-tip] { cursor: help; }
+a[data-tip], button[data-tip], form[data-tip] { cursor: pointer; }
+.tooltip {
+    position: fixed; inset: auto; left: 0; top: 0; margin: 0; z-index: 1000; pointer-events: none;
+    max-width: min(320px, calc(100vw - 12px)); padding: .32rem .65rem; border-radius: 5px; overflow: visible;
     background: var(--hull-2); border: 1px solid var(--brass-deep); color: var(--bone);
-    font: 600 .78rem/1.2 var(--sans); letter-spacing: .01em; text-transform: none;
+    font: 600 .78rem/1.3 var(--sans); letter-spacing: .01em; text-transform: none; text-align: left;
     box-shadow: 0 6px 18px rgba(0, 0, 0, .45);
+    opacity: 0; transform: translateY(4px); transition: opacity .14s var(--ease), transform .18s var(--ease);
 }
-.tip::before {
-    content: ""; bottom: calc(100% + 5px); width: 8px; height: 8px; margin-left: -4px;
-    background: var(--hull-2); border: solid var(--brass-deep); border-width: 0 1px 1px 0;
-    transform: translateY(4px) rotate(45deg);
+.tooltip.is-below { transform: translateY(-4px); }
+.tooltip.is-visible { opacity: 1; transform: translateY(0); }
+.tooltip::after {
+    content: ""; position: absolute; top: 100%; left: var(--arrow, 50%); width: 8px; height: 8px; margin: -4px 0 0 -4px;
+    background: var(--hull-2); border: solid var(--brass-deep); border-width: 0 1px 1px 0; transform: rotate(45deg);
 }
-.tip:hover::after, .tip:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
-.tip:hover::before, .tip:focus-visible::before { opacity: 1; transform: translateY(0) rotate(45deg); }
-@media (prefers-reduced-motion: reduce) { .tip::before, .tip::after { transition: none; } }
+.tooltip.is-below::after { top: auto; bottom: 100%; margin: 0 0 -4px -4px; transform: rotate(225deg); }
+@media (prefers-reduced-motion: reduce) { .tooltip { transition: none; } }
 .pbranch { display: inline-flex; vertical-align: -.12em; margin-left: .3em; cursor: help; }
 .pbranch svg { width: 1em; height: 1em; }
 .pbranch-trader { color: #e2b65a; }

@@ -2,6 +2,10 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.18.1 (15.12.2026)
+
+- Alle Hinweise beim Überfahren (Datum und Uhrzeit bei den Zeiten, Ablauf, Trümmerfeld, Übergangspunkt, Sektoren und mehr) nutzen jetzt den Tooltip im Stil der Seite. Er wird in Tabellen und Fenstern nicht mehr abgeschnitten
+
 ## 1.18.0 (15.12.2026)
 
 - Profil: Astronomie-Stufe (mit Sichtweite) und Zweig Händler oder Krieger

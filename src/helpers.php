@@ -42,7 +42,7 @@ function age_badge(?string $utc, string $prefix = ''): string
     }
     $age = Age::between($date, new DateTimeImmutable('now'));
     return sprintf(
-        '<span class="age age-%s" title="%s">%s%s</span>',
+        '<span class="age age-%s" data-tip="%s">%s%s</span>',
         e($age->level),
         e($date->format('d.m.Y, H:i:s')),
         e($prefix),
@@ -171,7 +171,7 @@ function expiry_badge(?string $utc): string
     $seconds = $date->getTimestamp() - time();
     if ($seconds <= 0) {
         $age = App\Support\Age::between($date, new DateTimeImmutable('now'));
-        return sprintf('<span class="age age-stale" title="%s">abgelaufen %s</span>', e($date->format('d.m.Y, H:i')), e($age->text));
+        return sprintf('<span class="age age-stale" data-tip="%s">abgelaufen %s</span>', e($date->format('d.m.Y, H:i')), e($age->text));
     }
     $minutes = intdiv($seconds, 60);
     $text = match (true) {
@@ -180,7 +180,7 @@ function expiry_badge(?string $utc): string
         default => 'noch ' . intdiv($minutes, 1440) . (intdiv($minutes, 1440) === 1 ? ' Tag' : ' Tage'),
     };
     return sprintf(
-        '<span class="age age-%s" title="läuft ab am %s">%s</span>',
+        '<span class="age age-%s" data-tip="läuft ab am %s">%s</span>',
         $seconds < 86400 ? 'aging' : 'fresh',
         e($date->format('d.m.Y, H:i')),
         e($text)

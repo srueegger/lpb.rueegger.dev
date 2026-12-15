@@ -22,7 +22,7 @@ $label = static fn (array $sec): string => sprintf('%02d–%02d : %02d–%02d', 
                 $isOpen = $openSector !== null && $openSector['sx'] === $sx && $openSector['sy'] === $sy; ?>
                 <a role="listitem" href="/systems?sector=<?= e("{$sx}:{$sy}") ?>#sektor"
                    class="cov-cell cov-<?= e((int) floor($pct / 10)) ?><?= $isOpen ? ' is-open' : '' ?>"
-                   title="Sektor <?= e($label($sec)) ?>: <?= e($sec['done']) ?> von <?= e($sec['size']) ?> eingelesen"><?= e($pct) ?></a>
+                   data-tip="Sektor <?= e($label($sec)) ?>: <?= e($sec['done']) ?> von <?= e($sec['size']) ?> eingelesen"><?= e($pct) ?></a>
             <?php endforeach; ?>
         <?php endforeach; ?>
     </div>
@@ -45,9 +45,9 @@ $label = static fn (array $sec): string => sprintf('%02d–%02d : %02d–%02d', 
                         <?php foreach ($openSector['xs'] as $x):
                             $key = sprintf('%02d:%02d', $x, $y); ?>
                             <?php if (isset($missingKeys["{$x}:{$y}"])): ?>
-                                <a class="sys-cell is-missing" href="<?= e(game_system_url($galaxy, $x, $y)) ?>" target="_blank" rel="noopener noreferrer" title="<?= e($key) ?> fehlt, im Spiel öffnen"><?= e($key) ?></a>
+                                <a class="sys-cell is-missing" href="<?= e(game_system_url($galaxy, $x, $y)) ?>" target="_blank" rel="noopener noreferrer" data-tip="<?= e($key) ?> fehlt, im Spiel öffnen"><?= e($key) ?></a>
                             <?php else: ?>
-                                <a class="sys-cell is-done" href="/map?<?= e(http_build_query(['g' => $galaxy, 'system' => "{$x}:{$y}"])) ?>" title="<?= e($key) ?> eingelesen, auf der Karte öffnen"><?= e($key) ?></a>
+                                <a class="sys-cell is-done" href="/map?<?= e(http_build_query(['g' => $galaxy, 'system' => "{$x}:{$y}"])) ?>" data-tip="<?= e($key) ?> eingelesen, auf der Karte öffnen"><?= e($key) ?></a>
                             <?php endif; ?>
                         <?php endforeach; ?>
                     <?php endforeach; ?>

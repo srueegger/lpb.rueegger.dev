@@ -28,7 +28,7 @@ $scannedAt = $scan['scan']['scanned_at'] ?? null;
             <span class="system-actions">
                 <?php $hasPlayers = array_filter($rows, static fn (array $r): bool => $r['planet'] !== null && $r['planet']['player_id'] !== null) !== []; ?>
                 <?php if (!$hasPlayers): ?>
-                    <form method="post" action="/systems/mark-empty" class="mark-empty" title="Im Spiel nachgeschaut und hier wohnt niemand? Ein Klick genügt, ohne Einfügen.">
+                    <form method="post" action="/systems/mark-empty" class="mark-empty" data-tip="Im Spiel nachgeschaut und hier wohnt niemand? Ein Klick genügt, ohne Einfügen.">
                         <?= csrf_field() ?>
                         <input type="hidden" name="g" value="<?= e($galaxy) ?>">
                         <input type="hidden" name="x" value="<?= e($x) ?>">
@@ -80,8 +80,8 @@ $scannedAt = $scan['scan']['scanned_at'] ?? null;
                         <?php elseif ($pl === null && $row['anomalies'] === [] && $slot !== null && $slot['kind'] === 'empty'): ?>
                             <span class="muted">leer, Planet mit Voyager erschaffen</span>
                         <?php endif; ?>
-                        <?php if ($slot !== null && (int) $slot['debris'] === 1): ?><span class="tag tag-debris" title="Trümmerfeld">TF</span><?php endif; ?>
-                        <?php if ($pos === 8): ?><span class="pos-transfer" title="Flüge in andere Systeme laufen immer über Position 8">Übergangspunkt</span><?php endif; ?>
+                        <?php if ($slot !== null && (int) $slot['debris'] === 1): ?><span class="tag tag-debris" data-tip="Trümmerfeld">TF</span><?php endif; ?>
+                        <?php if ($pos === 8): ?><span class="pos-transfer" data-tip="Flüge in andere Systeme laufen immer über Position 8">Übergangspunkt</span><?php endif; ?>
                     </td>
                     <td><?php if ($pl !== null && $pl['player_id'] !== null): ?>
                             <?= player_link($pl['player_id'], $pl['player_name'], $pl['player_status'], $pl['player_branch']) ?>

@@ -10,12 +10,12 @@
             <td><strong><?= e(user_name($u['display_name'], $u['username'])) ?></strong> <span class="muted">@<?= e($u['username']) ?></span>
                 <?php if ((int) $u['is_admin'] === 1): ?><span class="tag">Admin</span><?php endif; ?></td>
             <td class="muted"><?= e($u['discord_id']) ?></td>
-            <td title="Letztes Einfügen, Bearbeiten, Bestätigen oder Anmelden"><?= $u['last_activity_at'] ? age_badge($u['last_activity_at']) : '–' ?></td>
+            <td data-tip="Letztes Einfügen, Bearbeiten, Bestätigen oder Anmelden"><?= $u['last_activity_at'] ? age_badge($u['last_activity_at']) : '–' ?></td>
             <td><?= $u['last_login_at'] ? age_badge($u['last_login_at']) : '–' ?></td>
             <td><?= $u['roles_checked_at'] ? age_badge($u['roles_checked_at']) : '–' ?></td>
             <td class="num"><?= e($u['report_count']) ?></td>
             <td class="num"><?= e(fmt_number($u['system_count'])) ?>
-                <?php if ((int) $u['system_manual_count'] > 0): ?><div class="muted small-num" title="Mit einem Klick als leer bestätigt, ohne Einfügen">davon <?= e(fmt_number($u['system_manual_count'])) ?> leer bestätigt</div><?php endif; ?></td>
+                <?php if ((int) $u['system_manual_count'] > 0): ?><div class="muted small-num" data-tip="Mit einem Klick als leer bestätigt, ohne Einfügen">davon <?= e(fmt_number($u['system_manual_count'])) ?> leer bestätigt</div><?php endif; ?></td>
             <td><?= (int) $u['is_banned'] === 1 ? '<span class="tag tag-warn">gesperrt</span>' : 'aktiv' ?></td>
             <td>
                 <?php if ((int) $u['id'] !== (int) $currentUser['id']): ?>

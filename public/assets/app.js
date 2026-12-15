@@ -816,3 +816,83 @@ if (mapWrap) {
         openSystem(initial.x, initial.y);
     }
 }
+
+// Tooltip in the site's style for every element with data-tip="…". One shared
+// element in the top layer (popover), so table scrolling and dialogs never clip it.
+(() => {
+    const tip = document.createElement('div');
+    tip.className = 'tooltip';
+    tip.id = 'tooltip';
+    tip.setAttribute('role', 'tooltip');
+    const usesPopover = typeof tip.showPopover === 'function';
+    if (usesPopover) {
+        tip.popover = 'manual';
+    }
+    document.body.append(tip);
+    let anchor = null;
+
+    const hide = () => {
+        if (!anchor) {
+            return;
+        }
+        anchor.removeAttribute('aria-describedby');
+        anchor = null;
+        tip.classList.remove('is-visible');
+        if (usesPopover && tip.matches(':popover-open')) {
+            tip.hidePopover();
+        }
+    };
+
+    const show = (el) => {
+        const text = el.dataset.tip;
+        if (!text || el === anchor) {
+            return;
+        }
+        hide();
+        anchor = el;
+        tip.textContent = text;
+        if (usesPopover) {
+            tip.showPopover();
+        }
+        const box = el.getBoundingClientRect();
+        const gap = 9;
+        const width = tip.offsetWidth;
+        const height = tip.offsetHeight;
+        let left = box.left + box.width / 2 - width / 2;
+        left = Math.max(6, Math.min(left, window.innerWidth - width - 6));
+        let top = box.top - height - gap;
+        const below = top < 6;
+        if (below) {
+            top = box.bottom + gap;
+        }
+        tip.classList.toggle('is-below', below);
+        tip.style.left = `${Math.round(left)}px`;
+        tip.style.top = `${Math.round(top)}px`;
+        tip.style.setProperty('--arrow', `${Math.round(box.left + box.width / 2 - left)}px`);
+        el.setAttribute('aria-describedby', tip.id);
+        tip.classList.add('is-visible');
+    };
+
+    document.addEventListener('mouseover', (event) => {
+        const el = event.target instanceof Element ? event.target.closest('[data-tip]') : null;
+        if (el) {
+            show(el);
+        } else {
+            hide();
+        }
+    });
+    document.addEventListener('focusin', (event) => {
+        const el = event.target instanceof Element ? event.target.closest('[data-tip]') : null;
+        if (el && el.matches(':focus-visible')) {
+            show(el);
+        }
+    });
+    document.addEventListener('focusout', hide);
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            hide();
+        }
+    });
+    window.addEventListener('scroll', hide, { capture: true, passive: true });
+    window.addEventListener('resize', hide);
+})();

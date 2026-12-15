@@ -30,7 +30,7 @@
                 <?php if ($kind === 'anomaly' && ($knownAnomalies[$pos] ?? []) === []): ?>
                     <a class="small-link" href="/anomalies?system=<?= e("{$x}:{$y}:{$pos}") ?>">als Anomalie erfassen</a>
                 <?php endif; ?>
-                <?php if ($slot['debris']): ?><span class="tag tag-debris" title="Trümmerfeld">TF</span><?php endif; ?>
+                <?php if ($slot['debris']): ?><span class="tag tag-debris" data-tip="Trümmerfeld">TF</span><?php endif; ?>
             </td>
             <td><?php if ($slot['player_name'] !== null): ?><?= e($slot['player_name']) ?><?php if ($slot['status_code'] !== null): ?> <span class="muted">(<?= e($slot['status_code']) ?>)</span><?php endif; ?><?php endif; ?>
                 <?php if ($isMe): ?><span class="tag tag-me">Du</span><?php endif; ?></td>

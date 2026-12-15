@@ -25,13 +25,13 @@ $nav = [
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta name="theme-color" content="#17151a">
-    <link rel="stylesheet" href="/assets/app.css?v=48">
-    <script src="/assets/app.js?v=19" defer></script>
+    <link rel="stylesheet" href="/assets/app.css?v=49">
+    <script src="/assets/app.js?v=20" defer></script>
 </head>
 <body>
 <header class="topbar">
 <div class="topbar-inner">
-    <a class="brand" href="/" aria-label="LPB Allianzdatenbank, zur Übersicht" title="LPB Allianzdatenbank"><span class="brand-mark">LPB</span><span class="brand-flag" aria-hidden="true">🏴‍☠️</span></a>
+    <a class="brand" href="/" aria-label="LPB Allianzdatenbank, zur Übersicht" data-tip="LPB Allianzdatenbank"><span class="brand-mark">LPB</span><span class="brand-flag" aria-hidden="true">🏴‍☠️</span></a>
     <?php if ($currentUser !== null): ?>
         <form class="topsearch" action="/search" method="get" role="search">
             <input type="search" name="q" placeholder="Suche nach Spieler, Allianz oder Koordinaten (z.B. Artos, IW, 70:46, 70:46:3)" aria-label="Suche" data-suggest autocomplete="off"
@@ -52,7 +52,7 @@ $nav = [
         </nav>
         <div class="userbox">
             <?php if (!empty($currentUser['avatar'])): ?>
-                <img class="avatar" alt="" title="<?= e(user_name($currentUser['display_name'], $currentUser['username'])) ?>" src="https://cdn.discordapp.com/avatars/<?= e($currentUser['discord_id']) ?>/<?= e($currentUser['avatar']) ?>.png?size=64">
+                <img class="avatar" alt="" data-tip="<?= e(user_name($currentUser['display_name'], $currentUser['username'])) ?>" src="https://cdn.discordapp.com/avatars/<?= e($currentUser['discord_id']) ?>/<?= e($currentUser['avatar']) ?>.png?size=64">
             <?php endif; ?>
             <span class="username"><?= e(user_name($currentUser['display_name'], $currentUser['username'])) ?></span>
             <a href="/me" class="<?= $currentPath === '/me' ? 'active' : '' ?>">Mein Profil</a>

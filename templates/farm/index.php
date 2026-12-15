@@ -2,7 +2,7 @@
 /** @var list<array> $targets @var int $total @var string $sort @var bool $safeOnly @var App\Service\FreighterCalculator $freighters @var int $lootPercent */
 $guard = static function (?array $known, string $what): string {
     if ($known === null) {
-        return '<span class="muted" title="In keinem Bericht sichtbar. Mit mehr Sonden spionieren.">unbekannt</span>';
+        return '<span class="muted" data-tip="In keinem Bericht sichtbar. Mit mehr Sonden spionieren.">unbekannt</span>';
     }
     $age = age_badge($known['at']);
     if ($known['units'] === 0) {
