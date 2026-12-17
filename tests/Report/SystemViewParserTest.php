@@ -62,6 +62,19 @@ final class SystemViewParserTest extends TestCase
         self::assertCount(13, $system->ofKind(SlotKind::Empty));
     }
 
+    public function testEmbassyIsHubNotPlayer(): void
+    {
+        $text = self::fixture('system_26_57');
+        $pos = strpos($text, "Marauder");
+        $text = substr_replace($text, 'Embassy', $pos, strlen('Marauder'));
+        $system = $this->parser->parse($text);
+
+        $hub = $system->slot(2);
+        self::assertSame(SlotKind::Hub, $hub?->kind);
+        self::assertSame('Embassy', $hub->playerName);
+        self::assertCount(0, array_filter($system->ofKind(SlotKind::Player), static fn ($s): bool => $s->playerName === 'Embassy'));
+    }
+
     public function testMarauderIsNpcAndPlayerWithoutAlliance(): void
     {
         $system = $this->parser->parse(self::fixture('system_26_57'));

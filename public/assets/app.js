@@ -343,6 +343,9 @@ if (mapWrap) {
         title.textContent = `${pad(cell.x)}:${pad(cell.y)}`;
         tip.append(title);
         const lines = [];
+        if (info?.hub) {
+            lines.push(`Embassy Hub: ${info.hub}, kein Spieler`);
+        }
         if (info?.me) {
             lines.push('Hier hast du einen Planeten');
         }
@@ -496,7 +499,7 @@ if (mapWrap) {
     const selected = new Set();
     let selecting = false;
     let drag = null;
-    const selectable = (key) => !(data[key]?.planets > 0);
+    const selectable = (key) => !(data[key]?.planets > 0) && !data[key]?.hub;
 
     const renderSelection = () => {
         selectLayer.replaceChildren();

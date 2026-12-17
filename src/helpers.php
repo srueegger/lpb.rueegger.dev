@@ -305,6 +305,7 @@ function slot_kind_text(array $slot, string $observedUtc): string
         'free' => '<span class="tag tag-free">unbewohnt</span> <span class="muted">kolonisierbar</span>',
         'none' => '<span class="muted">kein Spieler</span>',
         'npc' => $planet . '<span class="tag tag-npc">NPC</span> ' . npc_expiry_text($observedUtc),
+        'hub' => $planet . '<span class="tag tag-hub" data-tip="Station des Spiels für Dienste der Embassy, Schiffshandel und Allianzkasse. Kein Spieler.">Embassy Hub</span>',
         'anomaly' => '<span class="tag tag-anomaly">Anomalie</span>'
             . ($slot['alliance_tag'] === null ? '' : ' <span class="muted">gehalten von [' . e($slot['alliance_tag']) . ']</span>'),
         default => $planet,

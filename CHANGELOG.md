@@ -2,6 +2,11 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.19.0 (17.12.2026)
+
+- Embassy Hubs sind keine Spieler mehr. Beim Einfügen eines Systems werden sie als «Embassy Hub» erkannt, der Scheinspieler «Embassy» und seine Planeten sind entfernt
+- Karte: die 9 Embassy Hubs (Systeme 17, 50 und 83 in beide Richtungen) haben ein eigenes Zeichen und stehen in der Legende. Systeme mit Hub lassen sich nicht als leer bestätigen
+
 ## 1.18.1 (15.12.2026)
 
 - Alle Hinweise beim Überfahren (Datum und Uhrzeit bei den Zeiten, Ablauf, Trümmerfeld, Übergangspunkt, Sektoren und mehr) nutzen jetzt den Tooltip im Stil der Seite. Er wird in Tabellen und Fenstern nicht mehr abgeschnitten

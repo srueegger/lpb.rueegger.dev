@@ -117,6 +117,9 @@ final class SystemImporter
     public function markEmpty(int $galaxy, int $x, int $y, int $userId): ?string
     {
         return $this->db->transaction(function () use ($galaxy, $x, $y, $userId): ?string {
+            if (\App\Game\EmbassyHub::at($x, $y) !== null) {
+                return sprintf('In System %d:%d liegt ein Embassy Hub. Bitte füge das System ein.', $x, $y);
+            }
             $owners = array_filter(
                 $this->planets->findByCoordinateQuery($galaxy, $x, $y, null),
                 static fn (array $p): bool => $p['player_id'] !== null

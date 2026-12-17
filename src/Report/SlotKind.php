@@ -14,6 +14,8 @@ enum SlotKind: string
     case Player = 'player';
     /** NPC such as Marauder; disappears again after 48 to 72 hours. */
     case Npc = 'npc';
+    /** Embassy hub: a station of the game, owner "Embassy", not a player. */
+    case Hub = 'hub';
     case Anomaly = 'anomaly';
     /** No player, confirmed by hand without pasting: free or empty is not known. */
     case None = 'none';
@@ -25,6 +27,7 @@ enum SlotKind: string
             self::Free => 'unbewohnt, kolonisierbar',
             self::Player => 'Spieler',
             self::Npc => 'NPC',
+            self::Hub => 'Embassy Hub',
             self::Anomaly => 'Anomalie',
             self::None => 'kein Spieler',
         };

@@ -28,6 +28,10 @@ foreach ($systems as $key => $s) {
         ] : null,
     ];
 }
+foreach (\App\Game\EmbassyHub::HUBS as $key => $hubName) {
+    $mapData[$key] ??= ['planets' => 0, 'players' => '', 'alliances' => '', 'anomalies' => [], 'me' => false, 'scan' => null];
+    $mapData[$key]['hub'] = $hubName;
+}
 ?>
 <div class="map-layout">
 <aside class="card map-side">
@@ -58,6 +62,7 @@ foreach ($systems as $key => $s) {
             <span><i class="sw sw-protected"></i>Verbündet / NAP</span>
             <span><i class="sw sw-anomaly"></i>Anomalie</span>
             <span><i class="sw sw-npc"></i>Marauder (NPC)</span>
+            <span><i class="sw sw-hub"></i>Embassy Hub</span>
             <label class="map-toggle"><input type="checkbox" data-toggle-scanned checked>
                 Eingelesene Systeme ohne Spieler zeigen:</label>
             <span class="map-legend-sub"><i class="sw sw-scanned"></i>Stand bis 7 Tage</span>
@@ -119,6 +124,10 @@ foreach ($systems as $key => $s) {
                 <?php if ($s['anomalies'] !== []): ?>
                     <circle cx="<?= $x + .5 ?>" cy="<?= $y + .5 ?>" r=".62" class="sys-anomaly"/>
                 <?php endif; ?>
+            <?php endforeach; ?>
+            <?php foreach (\App\Game\EmbassyHub::HUBS as $key => $hubName):
+                [$hx, $hy] = array_map('intval', explode(':', $key)); ?>
+                <path d="M<?= $hx + .5 ?> <?= $hy - .25 ?> L<?= $hx + 1.15 ?> <?= $hy + .12 ?> L<?= $hx + 1.15 ?> <?= $hy + .88 ?> L<?= $hx + .5 ?> <?= $hy + 1.25 ?> L<?= $hx - .15 ?> <?= $hy + .88 ?> L<?= $hx - .15 ?> <?= $hy + .12 ?> Z" class="sys-hub"/>
             <?php endforeach; ?>
             <g class="map-planner" data-x="<?= $min ?>" data-y="<?= $min ?>" data-size="<?= $end - $min ?>"></g>
             <g class="map-selection"></g>

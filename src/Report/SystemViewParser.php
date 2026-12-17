@@ -316,7 +316,11 @@ final class SystemViewParser
             $status = $code === null ? null : self::statusFromCode($code);
         }
 
-        $kind = in_array($player, self::NPC_NAMES, true) ? SlotKind::Npc : SlotKind::Player;
+        $kind = match (true) {
+            in_array($player, self::NPC_NAMES, true) => SlotKind::Npc,
+            \App\Game\EmbassyHub::isOwner($player) => SlotKind::Hub,
+            default => SlotKind::Player,
+        };
         return new SystemSlot($position, $kind, $tag, $planet, $player, $status, $code, $debris);
     }
 

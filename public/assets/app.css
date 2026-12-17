@@ -20,6 +20,7 @@
     --orange: #f0883e;
     --red: #ef5b5b;
     --violet: #b48cff;
+    --teal: #5fb8b0;
     --own: #7aa2f7;          /* own alliance */
     --slate: #8fa6b2;
 
@@ -389,6 +390,7 @@ tr.expired td { opacity: .5; }
 .sw-protected { background: var(--green); }
 .sw-anomaly { border: 2px solid var(--violet); border-radius: 50%; }
 .sw-npc { border: 2px solid var(--orange); transform: rotate(45deg) scale(.85); border-radius: 1px; }
+.sw-hub { border: 2px solid var(--teal); border-radius: 3px; }
 .sw-scanned { background: #4b5a63; }
 .sw-scanned.is-stale { background: #7a4a2c; }
 .map-legend-sub { padding-left: 1.4rem; }
@@ -429,6 +431,7 @@ tr.expired td { opacity: .5; }
 .sys-scanned { fill: #4b5a63; }
 .sys-scanned.is-stale { fill: #7a4a2c; }
 .sys-npc { fill: none; stroke: var(--orange); stroke-width: .16; pointer-events: none; }
+.sys-hub { fill: rgba(95, 184, 176, .18); stroke: var(--teal); stroke-width: .16; pointer-events: none; }
 .sys-anomaly { fill: none; stroke: var(--violet); stroke-width: .18; transform-box: fill-box; transform-origin: center; animation: anomaly 3s ease-in-out infinite; }
 .galaxy-map a:hover .sys { transform: scale(1.6); }
 @keyframes anomaly { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(1.15); } }
@@ -635,7 +638,7 @@ td.gain { color: var(--green); }
 .planner-gain { display: block; font-variant-numeric: tabular-nums; font-size: .9rem; }
 .planner-note { display: block; color: var(--driftwood); font-size: .82rem; }
 .map-wrap.is-planning .sys:not(.sys-me), .map-wrap.is-planning .sys-scanned,
-.map-wrap.is-planning .sys-npc, .map-wrap.is-planning .sys-anomaly { opacity: 0; pointer-events: none; animation: none; }
+.map-wrap.is-planning .sys-npc, .map-wrap.is-planning .sys-anomaly, .map-wrap.is-planning .sys-hub { opacity: 0; pointer-events: none; animation: none; }
 .map-wrap .sys, .map-wrap .sys-scanned, .map-wrap .sys-npc, .map-wrap .sys-anomaly { transition: opacity .25s var(--ease); }
 .planner-fog { fill: #4d4a5c; opacity: .92; pointer-events: none; }
 .planner-ring { fill: none; stroke: #6f7fb8; stroke-width: .22; pointer-events: none; }
@@ -782,6 +785,7 @@ h1 .pstat { font-family: var(--sans); font-size: .6em; vertical-align: middle; }
 .change-list li { margin: .2rem 0; }
 .tag-free { color: var(--green); border-color: rgba(111, 207, 143, .45); }
 .tag-npc { color: var(--orange); border-color: rgba(240, 136, 62, .5); }
+.tag-hub { color: var(--teal); border-color: rgba(95, 184, 176, .5); }
 .tag-debris { color: var(--slate); border-color: rgba(143, 166, 178, .45); }
 .system-table tr.slot-empty td { color: #5d5562; }
 .system-table tr.slot-empty td.pos { font-weight: 400; }

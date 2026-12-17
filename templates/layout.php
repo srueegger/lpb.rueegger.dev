@@ -25,8 +25,8 @@ $nav = [
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta name="theme-color" content="#17151a">
-    <link rel="stylesheet" href="/assets/app.css?v=49">
-    <script src="/assets/app.js?v=20" defer></script>
+    <link rel="stylesheet" href="/assets/app.css?v=50">
+    <script src="/assets/app.js?v=21" defer></script>
 </head>
 <body>
 <header class="topbar">
