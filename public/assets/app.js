@@ -899,3 +899,71 @@ if (mapWrap) {
     window.addEventListener('scroll', hide, { capture: true, passive: true });
     window.addEventListener('resize', hide);
 })();
+
+// Copy buttons: data-copy="text". Inside a <summary> the click must not toggle the details.
+document.addEventListener('click', async (event) => {
+    const button = event.target instanceof Element ? event.target.closest('[data-copy]') : null;
+    if (!button) {
+        return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+    } catch {
+        const area = document.createElement('textarea');
+        area.value = button.dataset.copy;
+        document.body.append(area);
+        area.select();
+        document.execCommand('copy');
+        area.remove();
+    }
+    button.classList.add('is-copied');
+    const hasText = button.textContent.trim() !== '';
+    const oldText = button.textContent;
+    const oldTip = button.dataset.tip;
+    if (hasText) {
+        button.textContent = 'Kopiert';
+    }
+    if (oldTip !== undefined) {
+        button.dataset.tip = 'Kopiert';
+        button.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+    }
+    setTimeout(() => {
+        button.classList.remove('is-copied');
+        if (hasText) {
+            button.textContent = oldText;
+        }
+        if (oldTip !== undefined) {
+            button.dataset.tip = oldTip;
+        }
+    }, 1400);
+});
+
+// "Alle aufklappen": opens or closes every <details> of a list.
+document.querySelectorAll('[data-expand-all]').forEach((button) => {
+    const list = document.getElementById(button.dataset.expandAll);
+    if (!list) {
+        return;
+    }
+    const rows = () => [...list.querySelectorAll(':scope > details')];
+    const sync = () => {
+        const allOpen = rows().every((d) => d.open);
+        button.textContent = allOpen ? 'Alle zuklappen' : 'Alle aufklappen';
+        button.setAttribute('aria-pressed', String(allOpen));
+    };
+    button.addEventListener('click', () => {
+        const open = !rows().every((d) => d.open);
+        rows().forEach((d) => { d.open = open; });
+        sync();
+    });
+    list.addEventListener('toggle', sync, true);
+});
+
+// A link to #planet-… opens that planet row.
+if (location.hash.startsWith('#planet-')) {
+    const row = document.getElementById(location.hash.slice(1));
+    if (row instanceof HTMLDetailsElement) {
+        row.open = true;
+    }
+}

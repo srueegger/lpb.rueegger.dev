@@ -2,6 +2,11 @@
 
 Alle wichtigen Änderungen an der LPB Allianzdatenbank. Neueste Version zuoberst.
 
+## 1.20.0 (17.12.2026)
+
+- Spielerseite: Planeten als kompakte Liste mit Koordinaten, Name, Alter des Berichts und Ressourcen. Den ganzen Bericht klappt man pro Planet oder mit «Alle aufklappen» auf
+- Koordinaten mit einem Klick kopieren, einzeln oder alle auf einmal (eine Zeile pro Planet), z.B. für Spionagesonden
+
 ## 1.19.0 (17.12.2026)
 
 - Embassy Hubs sind keine Spieler mehr. Beim Einfügen eines Systems werden sie als «Embassy Hub» erkannt, der Scheinspieler «Embassy» und seine Planeten sind entfernt
